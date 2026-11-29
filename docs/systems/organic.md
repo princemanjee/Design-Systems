@@ -30,7 +30,7 @@ Soft blobs, uneven rounding and paper fibre. Organic is made of shapes that look
 <script src="components/bundle.js"></script>
 ```
 
-3. The components are on `window.Organic`. Every component's props are in `api/components/<Name>.md` and the types in `components/index.d.ts`.
+3. The components are on `window.Organic`. Every component's props are in `api/components/<Name>.md`.
 4. Every value is a CSS custom property from `tokens.css` (`tokens.json` holds the same values with usage notes). Never hard-code a colour.
 
 ## Palette

@@ -861,6 +861,7 @@
    }
   ],
   "assets": [],
+  "types": true,
   "intro": "Aurora Mesh is a brand-neutral design system built on a mesh of neighbouring hues glowing into each other across the whole room, seen through light veils. Set the hue in the Prism control panel and the whole mesh moves with it."
  },
  {
@@ -1601,6 +1602,7 @@
    "Icons",
    "Logos"
   ],
+  "types": true,
   "intro": "Prism is the design language of princerehman.com, the personal-brand portal of P. R. Manjee. It is skeuomorphic glass: thick frosted surfaces with wet bevel highlights and a royal-blue glow over a deep navy gradient, with a matte, sand-colored neomorphic alternative. Build every page from the primitives below and every value from a token."
  },
  {
@@ -2336,6 +2338,7 @@
   "assets": [
    "Motifs"
   ],
+  "types": false,
   "intro": "Chicago 2026 is a civic theme built on the colors, typefaces and flag symbolism of the Chicago Design System (CDS) style guide, revised 2023. It adds two themes, a type scale, semantic tokens and a small component set. It is an independent theme, not an official City of Chicago identity: it carries no City logo lockup and no municipal seal, and nothing built with it should claim to be issued by the City."
  },
  {
@@ -3151,6 +3154,7 @@
    }
   ],
   "assets": [],
+  "types": true,
   "intro": "Claymorphic is a brand-neutral design system of puffy clay: thick, soft, inflated objects in a coloured room. Set the hue in the Prism control panel and the clay and the room re-colour together."
  },
  {
@@ -3880,6 +3884,7 @@
    }
   ],
   "assets": [],
+  "types": true,
   "intro": "Cyberpunk is the neon rim and its glow, on a night that makes neon possible. Spend the boldness on that one idea and keep everything else disciplined. It is one of a family of 16 systems that share only the Prism control panel."
  },
  {
@@ -4575,6 +4580,7 @@
    }
   ],
   "assets": [],
+  "types": true,
   "intro": "Dark Luxury is depth: layers receding into black, trimmed in gold. Spend the boldness on that one idea and keep everything else disciplined. It is one of a family of 16 systems that share only the Prism control panel."
  },
  {
@@ -5428,6 +5434,7 @@
   "assets": [
    "notes"
   ],
+  "types": true,
   "intro": "Glass is one of a family of 16 design systems that share a single control surface, the Prism control panel, and nothing else. Its idea: **light passing through frosted panes**. A viewer should remember coloured light behind glass, softened by the pane in front of it. Boldness is spent on that; everything else is disciplined."
  },
  {
@@ -6288,6 +6295,7 @@
    }
   ],
   "assets": [],
+  "types": true,
   "intro": "Hyperreal 3D is a brand-neutral design system of light on physical objects: every panel, card and control is a slab with visible depth, standing in a lit studio. Set the hue in the Prism control panel and the room and the objects re-colour together."
  },
  {
@@ -6979,6 +6987,7 @@
    }
   ],
   "assets": [],
+  "types": true,
   "intro": "The ink border and the hard offset shadow. Flat colour, thick lines, nothing blurred. Spend the boldness on that one idea and keep everything else disciplined."
  },
  {
@@ -7785,6 +7794,7 @@
    }
   ],
   "assets": [],
+  "types": true,
   "intro": "Neomorphic is a brand-neutral design system of soft extrusion: every panel, card and control is moulded from one matte ground and modelled only by light. Set the hue in the Prism control panel and it becomes any project's system."
  },
  {
@@ -8642,6 +8652,7 @@
    }
   ],
   "assets": [],
+  "types": false,
   "intro": "Soft blobs, uneven rounding and paper fibre. Organic is made of shapes that look grown or cut by hand, never ruled. Spend the boldness on that one idea and keep everything else disciplined."
  },
  {
@@ -9574,6 +9585,7 @@
    }
   ],
   "assets": [],
+  "types": true,
   "intro": "Prism is a brand-neutral design system of thick bevelled glass in a graded room under two coloured lights: deep, wet and lit. It is the system the Prism control panel comes from. Set the hue and the room, the lights and the glass re-colour together."
  },
  {
@@ -10470,6 +10482,7 @@
    }
   ],
   "assets": [],
+  "types": false,
   "intro": "A metallic rim catching light. Soft Luxe is quiet, warm, expensive paper with one glint on each edge. Spend the boldness on that one idea and keep everything else disciplined."
  },
  {
@@ -11064,6 +11077,7 @@
    }
   ],
   "assets": [],
+  "types": true,
   "intro": "Phosphor and scanlines. One colour of light at three brightnesses on one black. Spend the boldness on that one idea and keep everything else disciplined."
  }
 ]

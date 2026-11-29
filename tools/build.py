@@ -136,7 +136,7 @@ def readme_body(text: str) -> tuple[str, str]:
     return intro, rest.strip()
 
 
-def usage_section(sys_name: str, ns: str, react: bool, has_js: bool, assets: list[str]) -> str:
+def usage_section(sys_name: str, ns: str, react: bool, has_js: bool, assets: list[str], has_dts: bool) -> str:
     lines = [
         f"1. Download [`{sys_name}.zip`]({RAW}{urllib.parse.quote(sys_name)}.zip) and unzip it next to your page.",
         "2. Load the tokens, then the component styles:",
@@ -155,7 +155,7 @@ def usage_section(sys_name: str, ns: str, react: bool, has_js: bool, assets: lis
             f"3. The components are on `window.{ns}`"
             + (" and render with React 18." if react else ".")
             + " Every component's props are in `api/components/<Name>.md`"
-            + (" and the types in `components/index.d.ts`." if True else ".")
+            + (" and the types in `components/index.d.ts`." if has_dts else ".")
         )
     else:
         lines.append(
@@ -291,6 +291,7 @@ def main() -> None:
                 for c in comps
             ],
             "assets": assets,
+            "types": (sd / "components" / "index.d.ts").exists(),
         }
         systems.append(info)
         write_system_page(info, guide, react, has_js)
@@ -333,7 +334,7 @@ def write_system_page(s: dict, guide: str, react: bool, has_js: bool) -> None:
     ]
     if s["assets"]:
         L.append(f"| Assets | {', '.join(s['assets'])} |")
-    L += ["", "## How to use it", "", usage_section(s["name"], s["namespace"], react, has_js, s["assets"]), ""]
+    L += ["", "## How to use it", "", usage_section(s["name"], s["namespace"], react, has_js, s["assets"], s["types"]), ""]
 
     L += ["## Palette", "", "Values as shipped in `tokens.json` (references resolved).", ""]
     L.append("| Token | " + " | ".join(t["name"] for t in themes) + " | Use |")
