@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Systems</title>
+<meta name="description" content="Fourteen complete design systems by Prince Rehman Manjee: explore their covers, palettes, type and live components, and download each as a zip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f4f2ee; --bg-2:#ebe8e2; --card:#fffdf9; --ink:#17161a; --ink-2:#4a4750; --muted:#6d6974;
+  --line:#dcd7cf; --line-2:#c9c3b9; --accent:#2f4bd8; --accent-ink:#ffffff; --focus:#2f4bd8;
+  --shadow:0 1px 2px rgb(23 22 26/.06),0 8px 24px -12px rgb(23 22 26/.18);
+  --radius:14px; --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121115; --bg-2:#1a191e; --card:#1d1c21; --ink:#f2f0ec; --ink-2:#c9c5ce; --muted:#9a95a1;
+    --line:#2e2c33; --line-2:#3d3a43; --accent:#8fa2ff; --accent-ink:#0e0f1a; --focus:#8fa2ff;
+    --shadow:0 1px 2px rgb(0 0 0/.3),0 10px 30px -14px rgb(0 0 0/.6);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* Masthead */
+header.top{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow{font:500 12px/1 var(--mono);color:var(--muted);letter-spacing:.04em;margin:0 0 18px}
+h1{font:400 clamp(44px,7vw,84px)/.95 var(--serif);margin:0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{max-width:640px;margin:18px 0 0;color:var(--ink-2);font-size:17px}
+.toplinks{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:14px}
+.toplinks a{color:var(--ink-2);text-underline-offset:3px}
+.toplinks a:hover{color:var(--ink)}
+
+/* Toolbar */
+.toolbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toolbar .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;height:42px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:inherit;padding:0 16px 0 40px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font:500 13px/1 var(--sans);cursor:pointer}
+.chip:hover{border-color:var(--ink-2);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font:400 13px/1 var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+
+/* Grid */
+main{padding:28px 0 72px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px)}
+.card .shot{display:block;aspect-ratio:10/3;background:var(--bg-2);border-bottom:1px solid var(--line);cursor:pointer;padding:0;border-top:0;border-left:0;border-right:0;width:100%}
+.card .shot img{display:block;width:100%;height:100%;object-fit:cover}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h2{margin:0;font:400 28px/1.05 var(--serif)}
+.card p{margin:0;color:var(--ink-2);font-size:14px}
+.swatches{display:flex;height:18px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.swatches span{flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:500 11px/1 var(--mono);padding:5px 8px;border-radius:999px;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line)}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;font:500 14px/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line-2);background:transparent;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+
+/* Detail */
+.detail{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+.detail.open{display:block}
+.detail .bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.detail .bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.detail .bar strong{font:400 24px/1 var(--serif);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero{padding:28px 0 8px}
+.hero img{width:100%;display:block;border-radius:var(--radius);border:1px solid var(--line);aspect-ratio:10/3;object-fit:cover;background:var(--bg-2)}
+.hero h2{font:400 clamp(38px,5vw,60px)/1 var(--serif);margin:26px 0 10px}
+.hero .tagline{font-size:18px;color:var(--ink-2);margin:0 0 14px;max-width:760px}
+.hero .intro{color:var(--ink-2);max-width:760px;margin:0 0 18px}
+.hero .actions{flex-wrap:wrap}
+section.block{padding:30px 0;border-top:1px solid var(--line);margin-top:26px}
+section.block h3{font:400 30px/1 var(--serif);margin:0 0 6px}
+section.block .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.sw i{display:block;height:64px;border-bottom:1px solid var(--line);background-image:linear-gradient(45deg,#0000 25%,#8881 25% 50%,#0000 50% 75%,#8881 75%);background-size:12px 12px}
+.sw i b{display:block;height:100%}
+.sw div{padding:8px 10px}
+.sw code{display:block;font:500 12px/1.3 var(--mono);color:var(--ink)}
+.sw small{display:block;font:400 11px/1.35 var(--mono);color:var(--muted);word-break:break-all;margin-top:3px}
+.fam{display:grid;gap:12px}
+.fam .row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fam .row code{font:500 12px/1 var(--mono);color:var(--muted)}
+.fam .row .sample{font-size:30px;line-height:1.2;margin:8px 0 6px;overflow-wrap:anywhere}
+.fam .row small{color:var(--muted);font:400 12px/1.4 var(--mono);overflow-wrap:anywhere;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px/1.3 var(--mono);color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td code{font:500 12px/1.4 var(--mono)}
+.scales{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.scale-row{display:grid;grid-template-columns:120px 1fr 56px;align-items:center;gap:10px;font:400 12px/1.3 var(--mono);color:var(--ink-2);padding:5px 0}
+.scale-row .bar-s{height:10px;background:var(--accent);border-radius:3px;max-width:100%}
+.scale-row .rad{width:36px;height:36px;border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.comps{display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:18px;align-items:start}
+@media (max-width:820px){.comps{grid-template-columns:1fr}.comp-list{max-height:260px}}
+.detail .bar .btn{white-space:nowrap}
+@media (max-width:600px){.detail .bar strong{display:none}.detail .bar .wrap{justify-content:space-between}.stage iframe{height:460px}}
+.comp-list{display:flex;flex-direction:column;gap:2px;max-height:600px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px}
+.comp-list .grp{font:500 11px/1 var(--mono);color:var(--muted);padding:12px 10px 6px}
+.comp-list button{all:unset;cursor:pointer;padding:8px 10px;border-radius:7px;font-size:14px;color:var(--ink-2)}
+.comp-list button:hover{background:var(--bg-2);color:var(--ink)}
+.comp-list button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.comp-list button:focus-visible{outline:2px solid var(--focus)}
+.stage{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.stage header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.stage header strong{font:400 22px/1 var(--serif)}
+.stage header span{color:var(--muted);font-size:13px;flex:1;min-width:200px}
+.stage header a{font-size:13px;color:var(--ink-2)}
+.stage iframe{display:block;width:100%;height:560px;border:0;background:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px}
+footer a{color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">PRINCE REHMAN MANJEE · DESIGN SYSTEMS</p>
+    <h1>Design <em>systems</em>,<br>ready to download.</h1>
+    <p class="lede" id="lede">Complete design systems: a design guide, tokens for every theme, a component library with live previews and an API for each component. Browse, open one to explore it, and download the zip.</p>
+    <nav class="toplinks" aria-label="Project links">
+      <a href="https://github.com/princemanjee/Design-Systems">GitHub repository</a>
+      <a href="https://github.com/princemanjee/Design-Systems/blob/main/docs/README.md">Docs library</a>
+      <a href="https://princerehman.com">princerehman.com</a>
+    </nav>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <label class="search">
+      <span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search design systems</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search by name, mood or component" autocomplete="off">
+    </label>
+    <div class="chips" role="group" aria-label="Filter" id="chips"></div>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No system matches that. Try another word or clear the filter.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Every preview on this page is rendered from the system's own files inside its zip. Source: <a href="https://github.com/princemanjee/Design-Systems">princemanjee/Design-Systems</a>.</div>
+</footer>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+  <div class="bar"><div class="wrap">
+    <button class="btn" id="back" type="button">← All systems</button>
+    <strong id="d-bar-title"></strong>
+    <a class="btn primary" id="d-bar-dl" href="#">Download</a>
+  </div></div>
+  <div class="wrap" id="d-body"></div>
+</div>
+
+<script src="data/systems.js"></script>
+<script>
+(function(){
+  var DATA = window.DESIGN_SYSTEMS || [];
+  var FILTERS = [
+    {id:'all', label:'All', test:function(){return true;}},
+    {id:'modes', label:'Light & dark', test:function(s){return s.themes.length>1;}},
+    {id:'dark', label:'Dark only', test:function(s){return s.themes.length===1;}},
+    {id:'react', label:'React components', test:function(s){return s.runtime==='React 18';}},
+    {id:'css', label:'No React needed', test:function(s){return s.runtime!=='React 18';}},
+    {id:'branded', label:'Branded examples', test:function(s){return s.branded;}}
+  ];
+  var state = {q:'', f:'all'};
+  var $ = function(id){return document.getElementById(id);};
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function colorOf(s, name, theme){
+    for (var i=0;i<s.colors.length;i++){ if (s.colors[i].name===name) return s.colors[i].values[theme||s.themes[0].id]; }
+    return 'transparent';
+  }
+  function safeColor(v){ return (window.CSS && CSS.supports && CSS.supports('color', v)) ? v : 'transparent'; }
+  function kb(n){return Math.round(n/1024)+' KB';}
+
+  /* Chips */
+  $('chips').innerHTML = FILTERS.map(function(f){
+    return '<button class="chip" type="button" data-f="'+f.id+'" aria-pressed="'+(f.id===state.f)+'">'+esc(f.label)+'</button>';
+  }).join('');
+  $('chips').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-f]'); if(!b) return;
+    state.f = b.getAttribute('data-f');
+    Array.prototype.forEach.call(this.children, function(c){c.setAttribute('aria-pressed', String(c===b));});
+    render();
+  });
+  $('q').addEventListener('input', function(){ state.q = this.value.trim().toLowerCase(); render(); });
+
+  function haystack(s){
+    return [s.name, s.tagline, s.intro, s.runtime, s.themes.map(function(t){return t.name;}).join(' '),
+            s.components.map(function(c){return c.name+' '+(c.group||'');}).join(' ')].join(' ').toLowerCase();
+  }
+
+  function card(s){
+    var sw = s.swatches.map(function(n){return '<span style="background:'+esc(safeColor(colorOf(s,n)))+'" title="'+esc(n)+'"></span>';}).join('');
+    return '<article class="card">'+
+      '<button class="shot" type="button" data-open="'+esc(s.slug)+'" aria-label="Explore '+esc(s.name)+'"><img src="'+esc(s.preview)+'" alt="'+esc(s.name)+' cover, rendered from the system\'s own Cover preview" loading="lazy" width="960" height="288"></button>'+
+      '<div class="body">'+
+        '<h2>'+esc(s.name)+'</h2>'+
+        '<p>'+esc(s.tagline)+'</p>'+
+        '<div class="swatches" aria-hidden="true">'+sw+'</div>'+
+        '<div class="meta"><span class="tag">'+esc(s.themes.map(function(t){return t.name;}).join(' · '))+'</span>'+
+          '<span class="tag">'+s.components.length+' components</span><span class="tag">'+esc(s.runtime)+'</span></div>'+
+        '<div class="actions"><button class="btn" type="button" data-open="'+esc(s.slug)+'">Explore</button>'+
+          '<a class="btn primary" href="'+esc(s.download)+'" download>Download <span style="opacity:.7;font-weight:400">'+kb(s.size)+'</span></a></div>'+
+      '</div></article>';
+  }
+
+  function render(){
+    var f = FILTERS.filter(function(x){return x.id===state.f;})[0];
+    var list = DATA.filter(function(s){ return f.test(s) && (!state.q || haystack(s).indexOf(state.q)!==-1); });
+    $('grid').innerHTML = list.map(card).join('');
+    $('empty').hidden = list.length>0;
+    $('count').textContent = list.length+' of '+DATA.length+' systems';
+  }
+  $('grid').addEventListener('click', function(e){
+    var b = e.target.closest('[data-open]'); if(!b) return;
+    location.hash = b.getAttribute('data-open');
+  });
+
+  /* Detail view */
+  var lastFocus = null;
+  function paletteHTML(s, theme){
+    return s.colors.map(function(c){
+      var v = c.values[theme];
+      return '<div class="sw"><i><b style="background:'+esc(safeColor(v))+'"></b></i><div><code>'+esc(c.name)+'</code><small>'+esc(v)+'</small></div></div>';
+    }).join('');
+  }
+  function famHTML(s){
+    return Object.keys(s.families).map(function(k){
+      var stack = s.families[k];
+      return '<div class="row"><code>'+esc(k)+'</code><div class="sample" style="font-family:'+esc(stack)+'">The quick brown fox jumps over 0123456789</div><small>'+esc(stack)+'</small></div>';
+    }).join('');
+  }
+  function stylesHTML(s){
+    if(!s.styles.length) return '';
+    return '<div class="tablewrap"><table><thead><tr><th>Style</th><th>Size / leading</th><th>Weight</th><th>Family</th><th>Use</th></tr></thead><tbody>'+
+      s.styles.map(function(st){
+        return '<tr><td><code>'+esc(st.name)+'</code></td><td>'+esc(st.fontSize)+' / '+esc(st.lineHeight)+'</td><td>'+esc(st.fontWeight)+'</td><td>'+esc(st.family)+'</td><td>'+esc(st.usage)+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+  }
+  function scalesHTML(s){
+    var out = '';
+    var sp = (s.scales.spacing||[]), ra = (s.scales.radius||[]);
+    if (sp.length) out += '<div><h4 style="font:500 12px/1 var(--mono);color:var(--muted);margin:0 0 10px">SPACING</h4>'+sp.map(function(t){
+      var px = parseFloat(t.value); var w = isFinite(px)? Math.min(px*3,100):0;
+      return '<div class="scale-row" title="'+esc(t.usage)+'"><span>'+esc(t.name)+'</span><span><span class="bar-s" style="display:block;width:'+w+'%"></span></span><span>'+esc(t.value)+'</span></div>';
+    }).join('')+'</div>';
+    if (ra.length) out += '<div><h4 style="font:500 12px/1 var(--mono);color:var(--muted);margin:0 0 10px">RADII</h4>'+ra.map(function(t){
+      return '<div class="scale-row" title="'+esc(t.usage)+'"><span>'+esc(t.name)+'</span><span><span class="rad" style="display:block;border-radius:'+esc(t.value)+'"></span></span><span>'+esc(t.value)+'</span></div>';
+    }).join('')+'</div>';
+    return out;
+  }
+  function compsHTML(s){
+    var groups = {}, order = [];
+    s.components.forEach(function(c){ var g = c.group||'Other'; if(!groups[g]){groups[g]=[];order.push(g);} groups[g].push(c); });
+    return order.map(function(g){
+      return '<div class="grp">'+esc(g.toUpperCase())+'</div>'+groups[g].map(function(c){
+        return '<button type="button" data-comp="'+esc(c.name)+'">'+esc(c.name)+'</button>';
+      }).join('');
+    }).join('');
+  }
+  function showComp(s, name){
+    var c = s.components.filter(function(x){return x.name===name;})[0]; if(!c) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.comp-list button'), function(b){ b.setAttribute('aria-current', String(b.getAttribute('data-comp')===name)); });
+    var st = $('stage');
+    st.innerHTML = '<header><strong>'+esc(c.name)+'</strong><span>'+esc(c.summary||'')+'</span>'+
+      (c.live? '<a href="'+esc(c.live)+'" target="_blank" rel="noopener">Open in a new tab ↗</a>' : '')+'</header>'+
+      (c.live? '<iframe src="'+esc(c.live)+'" title="'+esc(s.name+' '+c.name+' preview')+'" loading="lazy"></iframe>'
+             : '<p style="padding:20px;color:var(--muted)">This component ships without a rendered preview; its props are in api/components/'+esc(c.name)+'.md inside the zip.</p>');
+  }
+  function open(slug){
+    var s = DATA.filter(function(x){return x.slug===slug;})[0];
+    if(!s){ close(); return; }
+    lastFocus = lastFocus || document.activeElement;
+    document.title = s.name+' · Design Systems';
+    $('d-bar-title').textContent = s.name;
+    $('d-bar-dl').href = s.download;
+    $('d-bar-dl').textContent = window.matchMedia('(max-width:600px)').matches ? 'Download' : 'Download '+s.zip;
+    var themeTabs = s.themes.map(function(t,i){return '<button class="chip" type="button" data-theme="'+esc(t.id)+'" aria-pressed="'+(i===0)+'">'+esc(t.name)+'</button>';}).join('');
+    $('d-body').innerHTML =
+      '<div class="hero"><img src="'+esc(s.preview)+'" alt="'+esc(s.name)+' cover">'+
+        '<h2 id="d-title">'+esc(s.name)+'</h2><p class="tagline">'+esc(s.tagline)+'</p><p class="intro">'+esc(s.intro)+'</p>'+
+        '<div class="meta" style="margin-bottom:18px"><span class="tag">'+esc(s.themes.map(function(t){return t.name;}).join(' · '))+'</span><span class="tag">'+s.components.length+' components</span><span class="tag">'+esc(s.runtime)+'</span>'+(s.namespace? '<span class="tag">window.'+esc(s.namespace)+'</span>':'')+'<span class="tag">'+s.colors.length+' colour tokens</span></div>'+
+        '<div class="actions"><a class="btn primary" href="'+esc(s.download)+'" download>Download '+esc(s.zip)+' ('+kb(s.size)+')</a>'+
+          '<a class="btn" href="'+esc(s.docs)+'">Read the docs</a>'+
+          '<a class="btn" href="'+esc(s.cover)+'" target="_blank" rel="noopener">Live cover ↗</a></div></div>'+
+      '<section class="block"><h3>Components</h3><p class="sub">Each preview is the system\'s own preview file, running live with its tokens and bundle.</p>'+
+        '<div class="comps"><nav class="comp-list" aria-label="Components">'+compsHTML(s)+'</nav><div class="stage" id="stage"></div></div></section>'+
+      '<section class="block"><h3>Palette</h3><p class="sub">Every colour token, per theme, as shipped in tokens.json.</p><div class="tabs" id="themeTabs">'+themeTabs+'</div><div class="palette" id="palette">'+paletteHTML(s, s.themes[0].id)+'</div></section>'+
+      '<section class="block"><h3>Typography</h3><p class="sub">Font stacks and the type scale. Samples use the stack as declared; hosted faces load with the system\'s bundle.css.</p><div class="fam">'+famHTML(s)+'</div>'+stylesHTML(s)+'</section>'+
+      ((s.scales.spacing||s.scales.radius)? '<section class="block"><h3>Spacing and radii</h3><p class="sub">Hover a row for its use.</p><div class="scales">'+scalesHTML(s)+'</div></section>' : '')+
+      '<section class="block"><h3>How to use it</h3><p class="sub">Unzip next to your page, then load:</p>'+
+        '<div class="tablewrap" style="padding:14px 16px"><pre style="margin:0;font:400 13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere">'+esc(usage(s))+'</pre></div>'+
+        '<p class="sub" style="margin-top:14px">Full guide, every token with its use, and the component reference: <a href="'+esc(s.docs)+'">'+esc(s.name)+' docs</a>.</p></section>';
+    $('themeTabs').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-theme]'); if(!b) return;
+      Array.prototype.forEach.call(this.children, function(c){c.setAttribute('aria-pressed', String(c===b));});
+      $('palette').innerHTML = paletteHTML(s, b.getAttribute('data-theme'));
+    });
+    document.querySelector('.comp-list').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-comp]'); if(b) showComp(s, b.getAttribute('data-comp'));
+    });
+    var first = s.components.filter(function(c){return c.name==='Button'||c.name==='GlassButton';})[0] || s.components[0];
+    if(first) showComp(s, first.name);
+    var d = $('detail'); d.hidden = false; d.classList.add('open'); d.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    $('back').focus();
+  }
+  function usage(s){
+    var l = ['<link rel="stylesheet" href="tokens.css">','<link rel="stylesheet" href="components/bundle.css">'];
+    if (s.runtime==='React 18') l.push('<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"><\/script>','<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"><\/script>');
+    if (s.runtime!=='CSS only') l.push('<script src="components/bundle.js"><\/script>');
+    l.push('');
+    l.push(s.runtime==='CSS only' ? '<!-- Components are CSS classes: copy the markup from components/<Name>/preview.html -->'
+                                  : '<!-- Components are on window.'+s.namespace+'; props are in api/components/<Name>.md -->');
+    return l.join('\n');
+  }
+  function close(){
+    var d = $('detail'); d.classList.remove('open'); d.hidden = true; $('d-body').innerHTML='';
+    document.body.style.overflow = ''; document.title = 'Design Systems';
+    if (lastFocus && lastFocus.focus) { try{lastFocus.focus();}catch(e){} } lastFocus = null;
+  }
+  $('back').addEventListener('click', function(){ history.pushState('', document.title, location.pathname+location.search); close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && $('detail').classList.contains('open')) $('back').click(); });
+  function route(){ var h = decodeURIComponent(location.hash.slice(1)); if(h) open(h); else close(); }
+  window.addEventListener('hashchange', route);
+
+  $('lede').textContent = DATA.length+' complete design systems: a design guide, tokens for every theme, a component library with live previews and an API for each component. Browse, open one to explore it, and download the zip.';
+  render(); route();
+})();
+</script>
+</body>
+</html>

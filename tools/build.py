@@ -298,6 +298,9 @@ def main() -> None:
 
     public = [{k: v for k, v in s.items() if k != "intro"} | {"intro": s["intro"]} for s in systems]
     (DOCS / "data" / "systems.json").write_text(json.dumps(public, indent=1, ensure_ascii=False), encoding="utf-8")
+    # The same data as a script, so index.html also works when opened straight from disk.
+    js = json.dumps(public, ensure_ascii=False).replace("</", "<\\/")
+    (DOCS / "data" / "systems.js").write_text(f"window.DESIGN_SYSTEMS = {js};\n", encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     write_docs_index(systems)
     write_readme(systems)
