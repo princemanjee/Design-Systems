@@ -1,0 +1,12 @@
+<!-- @dsCard group="Containers" height=575 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Card preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover', pressed: 'Pressed', focus: 'Focus', disabled: 'Disabled', selected: 'Selected' }, render: function (s) { return h(D.Card, { interactive: true, state: s, title: 'Tower suite', body: 'Floor twelve, west light, a reading room.', footer: h(D.Badge, { tone: 'accent' }, 'Available') }); } }));
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Containers" height=420 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ListRow preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.Cyberpunk, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover', pressed: 'Pressed', focus: 'Focus', disabled: 'Disabled', selected: 'Selected (current)' }, render: function (s) { return h(D.ListRow, { state: s, lead: 'V', title: 'vanta-7', meta: 'Harbor run, 2 drops left', trail: '00:42' }); } }));
+</script>
+</body>
+</html>

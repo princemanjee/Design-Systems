@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Big+Shoulders+Text:wght@500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=Roboto:wght@400;500;700&display=swap");
+
+/* Chicago 2026 component styles. Every value comes from tokens.css. */
+
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-body); }
+
+.c26-star { display: inline-block; fill: var(--accent); }
+
+/* FlagBand */
+.c26-flagband { display: grid; grid-template-rows: 1fr 1fr 2fr 1fr 1fr; background: var(--surface); width: 100%; aspect-ratio: 3 / 2; }
+.c26-flagband--strip { aspect-ratio: auto; height: calc(var(--space-16) * 2); }
+.c26-flagband__bar { background: var(--flag-blue); }
+.c26-flagband__stars { display: flex; align-items: center; justify-content: space-evenly; padding: 0 12%; }
+.c26-flagband__stars svg { height: 76%; fill: var(--accent); }
+.c26-flagband--night { background: var(--surface-inverse); }
+
+/* SectionHeading */
+.c26-heading { margin: 0 0 var(--space-6); }
+.c26-heading__eyebrow { display: block; margin-bottom: var(--space-2); color: var(--accent-text); text-transform: uppercase; }
+.c26-heading__title { margin: 0; padding-bottom: var(--space-2); border-bottom: var(--border-rule) solid var(--accent); color: var(--ink); text-transform: uppercase; }
+
+/* Button */
+.c26-btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-3) var(--space-6); border: var(--border-hairline) solid transparent; border-radius: var(--radius-0); font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.c26-btn:focus-visible { outline: var(--border-focus) solid var(--focus); outline-offset: 2px; }
+.c26-btn--primary { background: var(--primary); color: var(--on-primary); }
+.c26-btn--primary:hover { background: var(--primary-hover); }
+.c26-btn--secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.c26-btn--secondary:hover { background: var(--surface-subtle); }
+.c26-btn--danger { background: var(--danger); color: var(--on-danger); }
+.c26-btn--danger:hover { background: var(--red-dark); }
+.c26-btn--text { background: transparent; color: var(--link); padding-left: 0; padding-right: 0; text-decoration: underline; text-underline-offset: 3px; }
+.c26-btn[disabled] { background: var(--gray-lightest); color: var(--gray-dark); border-color: var(--gray-lighter); cursor: not-allowed; }
+
+/* Tag */
+.c26-tag { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-2); border: var(--border-hairline) solid var(--border-control); border-radius: var(--radius-1); background: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: 13px; line-height: 16px; font-weight: 500; }
+.c26-tag__dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: currentColor; }
+.c26-tag--info { color: var(--info); border-color: var(--info); }
+.c26-tag--success { color: var(--success); border-color: var(--success); }
+.c26-tag--warning { color: var(--warning); border-color: var(--warning); }
+.c26-tag--danger { color: var(--danger-text); border-color: var(--danger-text); }
+
+/* Alert */
+.c26-alert { display: grid; grid-template-columns: 24px 1fr; gap: var(--space-3); padding: var(--space-4) var(--space-6); border: var(--border-hairline) solid; color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 24px; }
+.c26-alert__icon { width: 24px; height: 24px; }
+.c26-alert__title { display: block; font-weight: 700; }
+.c26-alert p { margin: 0; }
+.c26-alert--info { background: var(--info-bg); border-color: var(--info); }
+.c26-alert--info .c26-alert__icon { color: var(--info); }
+.c26-alert--success { background: var(--success-bg); border-color: var(--success); }
+.c26-alert--success .c26-alert__icon { color: var(--success); }
+.c26-alert--warning { background: var(--warning-bg); border-color: var(--warning); }
+.c26-alert--warning .c26-alert__icon { color: var(--warning); }
+.c26-alert--danger { background: var(--danger-bg); border-color: var(--danger-text); }
+.c26-alert--danger .c26-alert__icon { color: var(--danger-text); }
+
+/* Card */
+.c26-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6); background: var(--surface-raised); border: var(--border-hairline) solid var(--border); border-top: var(--border-rule) solid var(--flag-blue); border-radius: var(--radius-0); color: var(--ink); }
+.c26-card__eyebrow { color: var(--ink-muted); text-transform: uppercase; }
+.c26-card__title { margin: 0; color: var(--ink); }
+.c26-card__body { margin: 0; color: var(--ink-muted); }
+.c26-card__link { margin-top: var(--space-2); color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.c26-card__link:hover { color: var(--link-hover); }
+.c26-card__link:focus-visible { outline: var(--border-focus) solid var(--focus); outline-offset: 2px; }
+
+/* TextField */
+.c26-field { display: flex; flex-direction: column; gap: var(--space-1); max-width: 360px; font-family: var(--font-body); }
+.c26-field__label { color: var(--ink); font-size: 14px; line-height: 20px; font-weight: 500; }
+.c26-field__hint { color: var(--ink-muted); font-size: 13px; line-height: 18px; }
+.c26-field__input { min-height: 44px; padding: 0 var(--space-3); border: var(--border-hairline) solid var(--border-control); border-radius: var(--radius-1); background: var(--surface-raised); color: var(--ink); font: inherit; font-size: 16px; }
+.c26-field__input:focus-visible { outline: var(--border-focus) solid var(--focus); outline-offset: 2px; }
+.c26-field--error .c26-field__input { border-color: var(--danger-text); border-width: var(--border-focus); }
+.c26-field__error { color: var(--danger-text); font-size: 13px; line-height: 18px; font-weight: 500; }

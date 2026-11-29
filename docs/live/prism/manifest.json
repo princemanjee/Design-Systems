@@ -1,0 +1,164 @@
+{
+  "manifestVersion": 3,
+  "name": "Prism",
+  "namespace": "Prism",
+  "files": [
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/Checkbox/README.md",
+    "components/Dialog/README.md",
+    "components/List/README.md",
+    "components/ListRow/README.md",
+    "components/NavBar/README.md",
+    "components/Panel/README.md",
+    "components/PrismPanel/README.md",
+    "components/Radio/README.md",
+    "components/Section/README.md",
+    "components/SegmentedControl/README.md",
+    "components/Select/README.md",
+    "components/Showcase/README.md",
+    "components/Slider/README.md",
+    "components/Switch/README.md",
+    "components/Table/README.md",
+    "components/Tabs/README.md",
+    "components/TextInput/README.md",
+    "components/Textarea/README.md",
+    "components/Toast/README.md",
+    "components/Tooltip/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18.3.1",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18.3.1",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "A pressable action in four variants: primary, secondary, ghost and danger."
+    },
+    {
+      "name": "TextInput",
+      "group": "Forms",
+      "summary": "A single-line text field with a visible label, an optional hint and an invalid state."
+    },
+    {
+      "name": "Textarea",
+      "group": "Forms",
+      "summary": "A multi-line text field with the same label, hint and invalid rules as TextInput."
+    },
+    {
+      "name": "Select",
+      "group": "Forms",
+      "summary": "A native select dressed in the field material."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Forms",
+      "summary": "An independent on/off choice with its label."
+    },
+    {
+      "name": "Radio",
+      "group": "Forms",
+      "summary": "One choice from a small set; group radios with the same name."
+    },
+    {
+      "name": "Switch",
+      "group": "Forms",
+      "summary": "An immediate on/off setting with role=\"switch\"."
+    },
+    {
+      "name": "Slider",
+      "group": "Forms",
+      "summary": "A range input with a live readout."
+    },
+    {
+      "name": "SegmentedControl",
+      "group": "Forms",
+      "summary": "A radio group drawn as segments; the selected one carries the three-stop primary gradient and white text."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Switches between views of the same object, with full tablist semantics."
+    },
+    {
+      "name": "NavBar",
+      "group": "Navigation",
+      "summary": "The top-level navigation strip: brand name, links and actions."
+    },
+    {
+      "name": "Card",
+      "group": "Containers",
+      "summary": "A self-contained object: one title, a short body, an optional footer."
+    },
+    {
+      "name": "Panel",
+      "group": "Containers",
+      "summary": "The largest object: a surface with a title bar and a body."
+    },
+    {
+      "name": "Section",
+      "group": "Containers",
+      "summary": "A grouped region inside a panel; nested marks a section within a section."
+    },
+    {
+      "name": "List",
+      "summary": "The container for ListRow, with list semantics."
+    },
+    {
+      "name": "ListRow",
+      "group": "Containers",
+      "summary": "One row in a list: a leading disc, a title, metadata and a trailing slot."
+    },
+    {
+      "name": "Table",
+      "group": "Containers",
+      "summary": "A data table with a header rule, row hover and a selected row."
+    },
+    {
+      "name": "Badge",
+      "group": "Feedback",
+      "summary": "A short status label with a dot, in five tones."
+    },
+    {
+      "name": "Tooltip",
+      "group": "Feedback",
+      "summary": "A short description that appears on hover and keyboard focus."
+    },
+    {
+      "name": "Dialog",
+      "group": "Feedback",
+      "summary": "A modal with a title bar, a body and actions; traps focus and closes on Escape."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "A transient message in four tones, announced politely (danger is announced assertively)."
+    },
+    {
+      "name": "PrismPanel",
+      "group": "Theme",
+      "summary": "The live theme control every page of the family carries."
+    },
+    {
+      "name": "Showcase",
+      "group": "Showcase",
+      "summary": "The system as a product: a composed screen, the live tokens, every component and the Prism control panel.",
+      "page": true
+    }
+  ],
+  "assetGroups": []
+}

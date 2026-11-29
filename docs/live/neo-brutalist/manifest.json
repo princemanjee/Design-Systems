@@ -1,0 +1,146 @@
+{
+  "manifestVersion": 3,
+  "name": "Neo Brutalist",
+  "namespace": "NeoBrutalist",
+  "files": [
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/Checkbox/README.md",
+    "components/Dialog/README.md",
+    "components/ListRow/README.md",
+    "components/NavigationBar/README.md",
+    "components/Panel/README.md",
+    "components/PrismPanel/README.md",
+    "components/Radio/README.md",
+    "components/Section/README.md",
+    "components/SegmentedControl/README.md",
+    "components/Select/README.md",
+    "components/Slider/README.md",
+    "components/Switch/README.md",
+    "components/Table/README.md",
+    "components/Tabs/README.md",
+    "components/TextInput/README.md",
+    "components/Textarea/README.md",
+    "components/Toast/README.md",
+    "components/Tooltip/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Badge",
+      "group": "Feedback",
+      "summary": "A short status label; the filter form is a button."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Buttons start an action; four variants, each in six states."
+    },
+    {
+      "name": "Card",
+      "group": "Containers",
+      "summary": "A summary of one item; the whole card can be a link."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Forms",
+      "summary": "An independent on or off choice with its label."
+    },
+    {
+      "name": "Dialog",
+      "group": "Feedback",
+      "summary": "A modal decision drawn as a panel over a scrim."
+    },
+    {
+      "name": "ListRow",
+      "group": "Data",
+      "summary": "One row in a list of items you can open or select."
+    },
+    {
+      "name": "NavigationBar",
+      "group": "Navigation",
+      "summary": "The top bar: product name, primary links and one action."
+    },
+    {
+      "name": "Panel",
+      "group": "Containers",
+      "summary": "The main container: an edge you can trace, with a title bar."
+    },
+    {
+      "name": "PrismPanel",
+      "group": "Theme",
+      "summary": "The Prism control panel: the live theme control every page of the family carries."
+    },
+    {
+      "name": "Radio",
+      "group": "Forms",
+      "summary": "One choice from a short, visible set."
+    },
+    {
+      "name": "Section",
+      "group": "Containers",
+      "summary": "A titled group on the page, with an optional collapse control."
+    },
+    {
+      "name": "SegmentedControl",
+      "group": "Forms",
+      "summary": "Two to five mutually exclusive options shown side by side."
+    },
+    {
+      "name": "Select",
+      "group": "Forms",
+      "summary": "A native select with the system indicator drawn by its wrapper."
+    },
+    {
+      "name": "Showcase",
+      "group": "Showcase",
+      "page": true
+    },
+    {
+      "name": "Slider",
+      "group": "Forms",
+      "summary": "A native range input for an approximate value."
+    },
+    {
+      "name": "Switch",
+      "group": "Forms",
+      "summary": "An instant on or off setting; no save step."
+    },
+    {
+      "name": "Table",
+      "group": "Data",
+      "summary": "Tabular data with row states for selection and focus."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Switches between sibling views inside one panel."
+    },
+    {
+      "name": "TextInput",
+      "group": "Forms",
+      "summary": "A single-line text field with its label and help text."
+    },
+    {
+      "name": "Textarea",
+      "group": "Forms",
+      "summary": "A multi-line text field for notes and messages."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "A brief, non-blocking message about something that just happened."
+    },
+    {
+      "name": "Tooltip",
+      "group": "Feedback",
+      "summary": "A short label shown on hover and focus of its trigger."
+    }
+  ],
+  "assetGroups": []
+}

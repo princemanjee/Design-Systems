@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script><meta charset="utf-8"><title>Toast preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.Cyberpunk, h = React.createElement;
+  function Demo() {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 16 } },
+      h(D.Toast, { tone: 'info', title: 'Run assigned', onClose: function () {} }, 'vanta-7 takes the harbor run.'),
+      h(D.Toast, { tone: 'success', title: 'Drop confirmed' }, 'Pier 9, signed by recipient.'),
+      h(D.Toast, { tone: 'warning', title: 'Rain incoming' }, 'Expect delays after 01:20.'),
+      h(D.Toast, { tone: 'danger', title: 'Signal lost', onClose: function () {} }, 'Last seen in the Spire district.'));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

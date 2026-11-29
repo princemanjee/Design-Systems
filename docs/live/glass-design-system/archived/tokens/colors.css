@@ -1,0 +1,112 @@
+/* Glass colour system. Everything derives from --hue in OKLCH.
+   Axes: --hue (0-360), --accent-shift (35 analogous / 150 split / 180 complement),
+   --chroma (multiplier), data-mode (light | dark | hybrid; absent = system), data-contrast="aaa". */
+/* --sd: 1 when System mode resolves to dark, else 0. */
+:root{color-scheme:light dark;--sd:0;/* @kind other */--hue:263;/* @kind other */--accent-shift:35;/* @kind other */--chroma:1;/* @kind other */--k:0;/* @kind other */}
+@media (prefers-color-scheme:dark){:root{--sd:1;/* @kind other */}}
+[data-mode]{--sd:0;/* @kind other */}
+[data-contrast="aaa"]{--k:1;/* @kind other */}
+
+/* Mode knobs: lightness and alpha only. */
+[data-mode="light"]{color-scheme:light}
+:root,[data-mode="light"]{
+--l-bg:calc((.985)*(1 - var(--sd)) + (.16)*var(--sd));/* @kind other */
+--c-bg:calc((.012)*(1 - var(--sd)) + (.03)*var(--sd));/* @kind other */
+--l-surface-1:calc((.97)*(1 - var(--sd)) + (.2)*var(--sd));/* @kind other */
+--l-surface-2:calc((.945)*(1 - var(--sd)) + (.235)*var(--sd));/* @kind other */
+--l-surface-3:calc((.915)*(1 - var(--sd)) + (.27)*var(--sd));/* @kind other */
+--c-surface:calc((.014)*(1 - var(--sd)) + (.03)*var(--sd));/* @kind other */
+--l-text:calc((.24 - .07*var(--k))*(1 - var(--sd)) + (.97 + .02*var(--k))*var(--sd));/* @kind other */
+--l-text-2:calc((.36 - .09*var(--k))*(1 - var(--sd)) + (.86 + .08*var(--k))*var(--sd));/* @kind other */
+--l-text-3:calc((.44 - .1*var(--k))*(1 - var(--sd)) + (.78 + .1*var(--k))*var(--sd));/* @kind other */
+--l-fill:calc((.5 - .09*var(--k))*(1 - var(--sd)) + (.76 + .08*var(--k))*var(--sd));/* @kind other */
+--l-fill-strong:calc((.43 - .08*var(--k))*(1 - var(--sd)) + (.83 + .07*var(--k))*var(--sd));/* @kind other */
+--l-on-fill:calc((1)*(1 - var(--sd)) + (.18)*var(--sd));/* @kind other */
+--l-tone-text:calc((.44 - .1*var(--k))*(1 - var(--sd)) + (.84 + .08*var(--k))*var(--sd));/* @kind other */
+--l-veil:calc((1)*(1 - var(--sd)) + (.22)*var(--sd));/* @kind other */
+--c-veil:calc((.01)*(1 - var(--sd)) + (.03)*var(--sd));/* @kind other */
+--a-panel:calc((.5 + .3*var(--k))*(1 - var(--sd)) + (.4 + .34*var(--k))*var(--sd));/* @kind other */
+--a-card:calc((.64 + .24*var(--k))*(1 - var(--sd)) + (.52 + .3*var(--k))*var(--sd));/* @kind other */
+--a-control:calc((.56 + .3*var(--k))*(1 - var(--sd)) + (.36 + .34*var(--k))*var(--sd));/* @kind other */
+--a-edge:calc((.35)*(1 - var(--sd)) + (.18)*var(--sd));/* @kind other */
+--a-spec:calc((.7)*(1 - var(--sd)) + (.6)*var(--sd));/* @kind other */
+--a-lamp:calc((.72 - .2*var(--k))*(1 - var(--sd)) + (.7 - .2*var(--k))*var(--sd));/* @kind other */
+--l-border:calc((.32)*(1 - var(--sd)) + (.92)*var(--sd));/* @kind other */
+--a-border:calc((.14)*(1 - var(--sd)) + (.16)*var(--sd));/* @kind other */
+--a-border-strong:calc((.72 + .2*var(--k))*(1 - var(--sd)) + (.5 + .3*var(--k))*var(--sd));/* @kind other */
+--a-shadow:calc((.16)*(1 - var(--sd)) + (.5)*var(--sd));/* @kind other */
+}
+[data-mode="dark"]{color-scheme:dark;
+--l-bg:.16;/* @kind other */--c-bg:.03;/* @kind other */
+--l-surface-1:.2;/* @kind other */--l-surface-2:.235;/* @kind other */--l-surface-3:.27;/* @kind other */--c-surface:.03;/* @kind other */
+--l-text:calc(.97 + .02*var(--k));/* @kind other */--l-text-2:calc(.86 + .08*var(--k));/* @kind other */--l-text-3:calc(.78 + .1*var(--k));/* @kind other */
+--l-fill:calc(.76 + .08*var(--k));/* @kind other */--l-fill-strong:calc(.83 + .07*var(--k));/* @kind other */--l-on-fill:.18;/* @kind other */
+--l-tone-text:calc(.84 + .08*var(--k));/* @kind other */
+--l-veil:.22;/* @kind other */--c-veil:.03;/* @kind other */--a-panel:calc(.4 + .34*var(--k));/* @kind other */--a-card:calc(.52 + .3*var(--k));/* @kind other */--a-control:calc(.36 + .34*var(--k));/* @kind other */
+--a-edge:.18;/* @kind other */--a-spec:.6;/* @kind other */--a-lamp:calc(.7 - .2*var(--k));/* @kind other */
+--l-border:.92;/* @kind other */--a-border:.16;/* @kind other */--a-border-strong:calc(.5 + .3*var(--k));/* @kind other */
+--a-shadow:.5;/* @kind other */}
+
+[data-mode="hybrid"]{color-scheme:dark;
+--l-bg:.4;/* @kind other */--c-bg:.07;/* @kind other */
+--l-surface-1:.44;/* @kind other */--l-surface-2:.48;/* @kind other */--l-surface-3:.52;/* @kind other */--c-surface:.06;/* @kind other */
+--l-text:calc(.98 + .01*var(--k));/* @kind other */--l-text-2:calc(.92 + .05*var(--k));/* @kind other */--l-text-3:calc(.86 + .08*var(--k));/* @kind other */
+--l-fill:calc(.86 + .06*var(--k));/* @kind other */--l-fill-strong:calc(.92 + .04*var(--k));/* @kind other */--l-on-fill:.2;/* @kind other */
+--l-tone-text:calc(.9 + .05*var(--k));/* @kind other */
+--l-veil:.27;/* @kind other */--c-veil:.05;/* @kind other */--a-panel:calc(.42 + .36*var(--k));/* @kind other */--a-card:calc(.54 + .32*var(--k));/* @kind other */--a-control:calc(.38 + .36*var(--k));/* @kind other */
+--a-edge:.22;/* @kind other */--a-spec:.6;/* @kind other */--a-lamp:calc(.7 - .2*var(--k));/* @kind other */
+--l-border:.95;/* @kind other */--a-border:.18;/* @kind other */--a-border-strong:calc(.55 + .3*var(--k));/* @kind other */
+--a-shadow:.4;/* @kind other */}
+
+/* Derived roles. Re-declared on any [data-mode] scope so nested modes re-resolve. */
+:root,[data-mode]{
+--hue-primary:var(--palette-hue-primary,var(--hue));/* @kind other */
+--hue-accent:var(--palette-hue-accent,calc(var(--hue) + var(--accent-shift)));/* @kind other */
+--hue-companion:var(--palette-hue-companion,calc(var(--hue) - 55));/* @kind other */
+--hue-ground:calc(var(--hue-primary) - 18);/* @kind other */
+--chroma-primary:calc(.16*var(--chroma));/* @kind other */
+--chroma-accent:calc(.16*var(--palette-chroma-accent,var(--chroma)));/* @kind other */
+--hue-success:calc(145*.92 + var(--hue-primary)*.08);/* @kind other */
+--hue-warning:calc(75*.94 + var(--hue-primary)*.06);/* @kind other */
+--hue-danger:calc(27*.96 + var(--hue-primary)*.04);/* @kind other */
+
+--bg:oklch(var(--l-bg) var(--c-bg) var(--hue-ground));
+--surface-1:oklch(var(--l-surface-1) var(--c-surface) var(--hue-ground));
+--surface-2:oklch(var(--l-surface-2) var(--c-surface) var(--hue-ground));
+--surface-3:oklch(var(--l-surface-3) var(--c-surface) var(--hue-ground));
+--border:oklch(var(--l-border) .04 var(--hue-primary) / var(--a-border));
+--border-strong:oklch(var(--l-border) .06 var(--hue-primary) / var(--a-border-strong));
+
+--text:oklch(var(--l-text) .03 var(--hue-primary));
+--text-secondary:oklch(var(--l-text-2) .03 var(--hue-primary));
+--text-muted:oklch(var(--l-text-3) .025 var(--hue-primary));
+
+--primary:oklch(var(--l-fill) var(--chroma-primary) var(--hue-primary));
+--primary-strong:oklch(var(--l-fill-strong) var(--chroma-primary) var(--hue-primary));
+--primary-soft:oklch(var(--l-fill) var(--chroma-primary) var(--hue-primary) / .16);
+--primary-text:oklch(var(--l-tone-text) var(--chroma-primary) var(--hue-primary));
+--on-primary:oklch(var(--l-on-fill) .02 var(--hue-primary));
+--primary-gradient:linear-gradient(180deg,oklch(.56 var(--chroma-primary) var(--hue-primary)),oklch(.48 var(--chroma-primary) var(--hue-primary)) 55%,oklch(.4 var(--chroma-primary) var(--hue-primary)));
+--on-primary-gradient:oklch(1 0 0);
+
+--accent:oklch(var(--l-fill) var(--chroma-accent) var(--hue-accent));
+--accent-soft:oklch(var(--l-fill) var(--chroma-accent) var(--hue-accent) / .16);
+--accent-text:oklch(var(--l-tone-text) var(--chroma-accent) var(--hue-accent));
+--on-accent:oklch(var(--l-on-fill) .02 var(--hue-accent));
+
+--success:oklch(var(--l-fill) .14 var(--hue-success));
+--success-soft:oklch(var(--l-fill) .14 var(--hue-success) / .16);
+--success-text:oklch(var(--l-tone-text) .13 var(--hue-success));
+--on-success:oklch(var(--l-on-fill) .02 var(--hue-success));
+--warning:oklch(var(--l-fill) .13 var(--hue-warning));
+--warning-soft:oklch(var(--l-fill) .13 var(--hue-warning) / .18);
+--warning-text:oklch(var(--l-tone-text) .11 var(--hue-warning));
+--on-warning:oklch(var(--l-on-fill) .02 var(--hue-warning));
+--danger:oklch(var(--l-fill) .19 var(--hue-danger));
+--danger-strong:oklch(var(--l-fill-strong) .19 var(--hue-danger));
+--danger-soft:oklch(var(--l-fill) .19 var(--hue-danger) / .16);
+--danger-text:oklch(var(--l-tone-text) .17 var(--hue-danger));
+--on-danger:oklch(var(--l-on-fill) .02 var(--hue-danger));
+
+--focus-ring:var(--primary-text);
+}

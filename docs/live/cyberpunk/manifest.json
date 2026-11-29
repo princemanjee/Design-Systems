@@ -1,0 +1,157 @@
+{
+  "manifestVersion": 3,
+  "name": "Cyberpunk",
+  "namespace": "Cyberpunk",
+  "files": [
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/Checkbox/README.md",
+    "components/Dialog/README.md",
+    "components/ListRow/README.md",
+    "components/NavBar/README.md",
+    "components/Panel/README.md",
+    "components/Prism/README.md",
+    "components/Radio/README.md",
+    "components/Section/README.md",
+    "components/SegmentedControl/README.md",
+    "components/Select/README.md",
+    "components/Slider/README.md",
+    "components/Switch/README.md",
+    "components/Table/README.md",
+    "components/Tabs/README.md",
+    "components/TextInput/README.md",
+    "components/Textarea/README.md",
+    "components/Toast/README.md",
+    "components/Tooltip/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "A control for actions: neon text on dark inside a 2px neon edge, glowing only on hover."
+    },
+    {
+      "name": "TextInput",
+      "group": "Inputs",
+      "summary": "A single-line field: a sunken well with a 2px quiet border that turns neon on hover and glows on focus."
+    },
+    {
+      "name": "Textarea",
+      "group": "Inputs",
+      "summary": "A multi-line field with the same well, edge and focus as TextInput."
+    },
+    {
+      "name": "Select",
+      "group": "Inputs",
+      "summary": "A native select dressed as the field well, with a small neon chevron as its only mark."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Inputs",
+      "summary": "A sharp 22px box with a 2px neon edge that fills with the neon and an on-primary check when checked."
+    },
+    {
+      "name": "Radio",
+      "group": "Inputs",
+      "summary": "A round box (one of the few round shapes, shared with the family mark) with a neon edge; checked fills with the neon and an on-primary dot."
+    },
+    {
+      "name": "Switch",
+      "group": "Inputs",
+      "summary": "An immediate on/off setting: a sharp track with a neon edge and a square knob that slides right and turns neon when on."
+    },
+    {
+      "name": "Slider",
+      "group": "Inputs",
+      "summary": "A range on a sharp track: the filled part is neon, the thumb a dark bar with a neon edge that glows on hover."
+    },
+    {
+      "name": "SegmentedControl",
+      "group": "Inputs",
+      "summary": "A radio group of two to four short options in one sharp track; the selected segment is the three-stop primary gradient with white text."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Switches between views of one subject."
+    },
+    {
+      "name": "Card",
+      "group": "Containers",
+      "summary": "A sharp pane for one item, edged with a plain 2px accent line and no light at all."
+    },
+    {
+      "name": "Panel",
+      "group": "Containers",
+      "summary": "The neon object: an opaque pane one step lighter than the ground, a 1px neon edge, and the glow."
+    },
+    {
+      "name": "Section",
+      "group": "Containers",
+      "summary": "A titled region: a display heading, an optional lead, a plain 2px accent line, then content."
+    },
+    {
+      "name": "NavBar",
+      "group": "Navigation",
+      "summary": "The app bar: the brand in the display face beside a small neon square, a row of links, and an end slot for one action."
+    },
+    {
+      "name": "ListRow",
+      "group": "Containers",
+      "summary": "One selectable item: a square monogram, a title, a meta line and a trailing value."
+    },
+    {
+      "name": "Badge",
+      "group": "Feedback",
+      "summary": "A short status word in a sharp tag, edged in its tone, never glowing."
+    },
+    {
+      "name": "Tooltip",
+      "group": "Feedback",
+      "summary": "A short label above its trigger on hover and keyboard focus: a sharp surface-raised tag with a 1px neon edge and the float glow."
+    },
+    {
+      "name": "Dialog",
+      "group": "Feedback",
+      "summary": "A modal panel for one decision: the panel material with its glow and a drop, over a dark scrim."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "A brief message about something that just happened: a square tone mark, a title, one line, an optional dismiss."
+    },
+    {
+      "name": "Table",
+      "group": "Containers",
+      "summary": "Rows of comparable records in a sharp pane edged with the accent line; the header sits in a sunken band over an accent rule."
+    },
+    {
+      "name": "Prism",
+      "group": "Theme",
+      "summary": "The family's live theme control, drawn in Cyberpunk's panel material."
+    },
+    {
+      "name": "Showcase",
+      "group": "Showcase",
+      "page": true
+    }
+  ],
+  "assetGroups": []
+}

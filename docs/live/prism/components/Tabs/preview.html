@@ -1,0 +1,30 @@
+<!-- @dsCard group="Navigation" height=330 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Tabs preview</title>
+<style>
+html,body{margin:0;min-height:100%}
+.pv{padding:32px;display:flex;flex-wrap:wrap;gap:24px 28px;align-items:flex-start}
+.pv-grid{display:grid;gap:22px 26px;align-items:start}
+.pv-col{display:flex;flex-direction:column;gap:22px;align-items:flex-start;width:100%}
+.pv-row{display:flex;flex-wrap:wrap;gap:24px 28px;align-items:center}
+.pv-cell{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:0}
+.pv-cap{font:500 12px/1.3 var(--font-body);color:var(--text-muted);align-self:center}
+.pv-cell > .pv-cap{align-self:flex-start}
+</style>
+</head>
+<body class="pri-env">
+<div id="root" class="pv pri-page"></div>
+<script>
+var N=window.Prism,h=React.createElement,PFX="pri";
+function cell(c,el){return h('div',{className:'pv-cell'},h('span',{className:'pv-cap'},c),el);}
+function render(el){ReactDOM.createRoot(document.getElementById('root')).render(el);}
+var t=[{id:'o',label:'Overview',content:'Three reviews are waiting on you this week.'},{id:'a',label:'Activity',content:'Eight changes since Monday.'},{id:'s',label:'Settings',content:'Notifications and access.'},{id:'x',label:'Archive',disabled:true,content:''}];
+render(h('div',{className:'pv-col'},
+  cell('Rest, Overview selected',h(N.Tabs,{label:'Project',tabs:t})),
+  cell('Hover on Activity, focus shown on Settings',h('div',{className:'pv-row'},h(N.Tabs,{label:'Project',tabs:t,state:'hover',stateIndex:1}),h(N.Tabs,{label:'Project',tabs:t,defaultTab:'s',state:'focus',stateIndex:2})))));
+</script>
+</body>
+</html>

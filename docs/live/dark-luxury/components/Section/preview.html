@@ -1,0 +1,12 @@
+<!-- @dsCard group="Containers" height=300 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Section preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(D.Section, { title: 'The collection', lead: 'Eleven suites, each with its own light and its own quiet. Choose by the view, then by the hour.' }, h('div', { className: 'cm-row-flex' }, h(D.Badge, null, 'Eleven suites'), h(D.Badge, { tone: 'accent' }, 'Three available tonight'))));
+</script>
+</body>
+</html>

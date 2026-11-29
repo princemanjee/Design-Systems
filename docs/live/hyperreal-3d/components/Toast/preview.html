@@ -1,0 +1,31 @@
+<!-- @dsCard group="Feedback" height=360 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Toast preview</title>
+<style>
+html,body{margin:0;min-height:100%}
+.pv{padding:32px;display:flex;flex-wrap:wrap;gap:24px 28px;align-items:flex-start}
+.pv-grid{display:grid;gap:22px 26px;align-items:start}
+.pv-col{display:flex;flex-direction:column;gap:22px;align-items:flex-start;width:100%}
+.pv-row{display:flex;flex-wrap:wrap;gap:24px 28px;align-items:center}
+.pv-cell{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:0}
+.pv-cap{font:500 12px/1.3 var(--font-body);color:var(--text-muted);align-self:center}
+.pv-cell > .pv-cap{align-self:flex-start}
+</style>
+</head>
+<body class="hyp-env">
+<div id="root" class="pv hyp-page"></div>
+<script>
+var N=window.Hyperreal3D,h=React.createElement,PFX="hyp";
+function cell(c,el){return h('div',{className:'pv-cell'},h('span',{className:'pv-cap'},c),el);}
+function render(el){ReactDOM.createRoot(document.getElementById('root')).render(el);}
+render(h('div',{className:'pv-col'},
+  h(N.Toast,{title:'Link copied',onClose:function(){}},'Anyone in the workspace can open it.'),
+  h(N.Toast,{tone:'success',title:'Review submitted',onClose:function(){}},'The owner has been told.'),
+  h(N.Toast,{tone:'warning',title:'Storage almost full',onClose:function(){}},'92% of your plan is in use.'),
+  h(N.Toast,{tone:'danger',title:'Upload failed',onClose:function(){}},'The file is over 20 MB.')));
+</script>
+</body>
+</html>

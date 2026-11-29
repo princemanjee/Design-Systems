@@ -1,0 +1,12 @@
+<!-- @dsCard group="Inputs" height=290 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Select preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover', pressed: 'Pressed', focus: 'Focus', disabled: 'Disabled', selected: 'Selected' }, render: function (s) { return h(D.Select, { label: 'Suite', options: ['Garden suite', 'Tower suite', 'Penthouse'], defaultValue: s === 'selected' ? 'Penthouse' : undefined, state: s, style: { width: '100%' } }); } }));
+</script>
+</body>
+</html>

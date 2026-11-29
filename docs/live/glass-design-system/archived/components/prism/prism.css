@@ -1,0 +1,19 @@
+/* Prism control panel. Structure is fixed across the family; the surface uses Glass materials. */
+.gl-prism-trigger{position:fixed;left:20px;bottom:20px;z-index:90;width:48px;height:48px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--panel-edge);background:var(--overlay-fill);color:var(--text);box-shadow:var(--panel-highlight),var(--card-shadow);-webkit-backdrop-filter:var(--panel-blur);backdrop-filter:var(--panel-blur);cursor:pointer;transition:transform var(--dur) var(--ease-out),background var(--dur-fast)}
+.gl-prism-trigger:hover{transform:translateY(-2px)}
+.gl-prism-trigger:active{transform:translateY(0);background:var(--control-fill-pressed)}
+.gl-prism{position:fixed;left:20px;bottom:80px;z-index:90;width:min(360px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--overlay-fill);border:1px solid var(--panel-edge);box-shadow:var(--panel-highlight),var(--panel-shadow);-webkit-backdrop-filter:var(--panel-blur);backdrop-filter:var(--panel-blur);border-radius:var(--radius-lg);color:var(--text);transform-origin:bottom left;animation:gl-rise var(--dur) var(--ease-out)}
+.gl-prism__head{display:flex;align-items:baseline;justify-content:space-between;padding:var(--space-4);border-bottom:1px solid var(--border)}
+.gl-prism__title{font:var(--weight-display) var(--text-lg)/1 var(--font-display);margin:0}
+.gl-prism__sub{font:var(--type-caption);color:var(--text-muted)}
+.gl-prism__sec{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border);transition:opacity var(--dur)}
+.gl-prism__sec[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.gl-prism__label{display:flex;justify-content:space-between;font:var(--type-caption);color:var(--text-muted)}
+.gl-prism__readout{font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+.gl-prism__chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.gl-prism__chip{width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--glass-edge);cursor:pointer;transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast)}
+.gl-prism__chip:hover{transform:scale(1.1)}
+.gl-prism__chip[aria-pressed="true"]{box-shadow:0 0 0 2px var(--overlay-fill),0 0 0 4px var(--primary-text)}
+.gl-prism__foot{padding:var(--space-3) var(--space-4)}
+.gl-prism .gl-seg__item{padding:0 var(--space-2);font-size:var(--text-xs)}
+@media (max-width:767px){.gl-prism-trigger{left:16px;bottom:16px;width:44px;height:44px}.gl-prism{left:16px;bottom:72px}}

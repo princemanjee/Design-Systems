@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script>
+<meta charset="utf-8">
+<title>Switch preview</title>
+<style>
+html,body{margin:0;min-height:100%}
+.pv{padding:32px;display:flex;flex-wrap:wrap;gap:24px 28px;align-items:flex-start}
+.pv-grid{display:grid;gap:22px 26px;align-items:start}
+.pv-col{display:flex;flex-direction:column;gap:22px;align-items:flex-start;width:100%}
+.pv-row{display:flex;flex-wrap:wrap;gap:24px 28px;align-items:center}
+.pv-cell{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:0}
+.pv-cap{font:500 12px/1.3 var(--font-body);color:var(--text-muted);align-self:center}
+.pv-cell > .pv-cap{align-self:flex-start}
+</style>
+</head>
+<body class="clay-env">
+<div id="root" class="pv clay-page"></div>
+<script>
+var N=window.Claymorphic,h=React.createElement,PFX="clay";
+function cell(c,el){return h('div',{className:'pv-cell'},h('span',{className:'pv-cap'},c),el);}
+function render(el){ReactDOM.createRoot(document.getElementById('root')).render(el);}
+render(h('div',{className:'pv-grid',style:{gridTemplateColumns:'repeat(5,max-content)'}},
+  cell('Rest',h(N.Switch,{label:'Autosave'})),
+  cell('Hover',h(N.Switch,{label:'Autosave',state:'hover'})),
+  cell('Focus',h(N.Switch,{label:'Autosave',state:'focus'})),
+  cell('Selected (on)',h(N.Switch,{label:'Autosave',defaultChecked:true})),
+  cell('Disabled',h(N.Switch,{label:'Autosave',disabled:true}))));
+</script>
+</body>
+</html>

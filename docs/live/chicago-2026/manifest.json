@@ -1,0 +1,91 @@
+{
+  "manifestVersion": 3,
+  "name": "Chicago 2026",
+  "namespace": "Chicago2026",
+  "files": [
+    "assets/Motifs/README.md",
+    "components/Alert/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/FlagBand/README.md",
+    "components/SectionHeading/README.md",
+    "components/Tag/README.md",
+    "components/TextField/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Alert",
+      "group": "Status",
+      "summary": "A bordered message block for info, success, warning and error, with an icon and a bold title."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Square, uppercase action buttons with a 44px minimum height: primary, secondary, danger, text and disabled."
+    },
+    {
+      "name": "Card",
+      "group": "Content",
+      "summary": "A square content card for services and links: eyebrow, title, short body and one link, with a 3px flag-blue top edge."
+    },
+    {
+      "name": "FlagBand",
+      "group": "Brand",
+      "summary": "The Chicago flag drawn from tokens: two flag-blue bars and four accent six-pointed stars on surface, for headers, hero bands and dividers."
+    },
+    {
+      "name": "SectionHeading",
+      "group": "Brand",
+      "summary": "A page or section title set in Big Shoulders, uppercase, over a 3px accent rule, with an optional eyebrow."
+    },
+    {
+      "name": "Tag",
+      "group": "Status",
+      "summary": "A small label for metadata and status, with an optional status dot."
+    },
+    {
+      "name": "TextField",
+      "group": "Forms",
+      "summary": "A labeled text input with optional hint and error message, 44px tall."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Motifs",
+      "order": [
+        "star-red.svg",
+        "flag.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Motifs/star-red.svg",
+          "id": "4db6e2ae971bb9275972cd1735fddfd4"
+        },
+        {
+          "path": "assets/Motifs/flag.svg",
+          "id": "906c99a7018e269e3552619a3cc63c5b"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Motifs/flag.svg": {
+        "store": "blob",
+        "id": "906c99a7018e269e3552619a3cc63c5b",
+        "bytes": 1128,
+        "type": "image/svg+xml"
+      },
+      "assets/Motifs/star-red.svg": {
+        "store": "blob",
+        "id": "4db6e2ae971bb9275972cd1735fddfd4",
+        "bytes": 319,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 1447
+  }
+}

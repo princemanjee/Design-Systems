@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=1070 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Button preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null, h('h3', { className: 'cm-variant-title' }, "Primary"), h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover', pressed: 'Pressed', focus: 'Focus', disabled: 'Disabled', selected: 'Selected' }, render: function (s) { return h(D.Button, { variant: 'primary', state: s }, 'Reserve'); } }), h('h3', { className: 'cm-variant-title' }, "Secondary: the gold-line default"), h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover', pressed: 'Pressed', focus: 'Focus', disabled: 'Disabled', selected: 'Selected' }, render: function (s) { return h(D.Button, { state: s }, 'View suite'); } }), h('h3', { className: 'cm-variant-title' }, "Ghost"), h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover', pressed: 'Pressed', focus: 'Focus', disabled: 'Disabled', selected: 'Selected' }, render: function (s) { return h(D.Button, { variant: 'ghost', state: s }, 'Later'); } }), h('h3', { className: 'cm-variant-title' }, "Danger"), h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover', pressed: 'Pressed', focus: 'Focus', disabled: 'Disabled', selected: 'Selected' }, render: function (s) { return h(D.Button, { variant: 'danger', state: s }, 'Cancel booking'); } })));
+</script>
+</body>
+</html>

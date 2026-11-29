@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script>
+<meta charset="utf-8">
+<title>Glass</title>
+<style>
+  html, body { margin:0; height:100%; min-height:0; }
+  body { background:var(--bg); color:var(--text); font-family:var(--font-display); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .lamp-primary { fill:var(--primary); }
+  .lamp-accent { fill:var(--accent); }
+  .lamp-companion { fill:var(--lamp-3); }
+  .tint { fill:var(--primary-soft); rx:var(--radius-lg); }
+  .ink { fill:var(--text); }
+  /* a frosted pane: the card veil with the white glass edge, corners at the control radius */
+  .pane { fill:var(--card-fill); stroke:var(--glass-edge); stroke-width:1; rx:var(--radius-md); }
+  .words { position:absolute; left:var(--space-6); right:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-size:120px; line-height:.9; font-weight:var(--weight-display); letter-spacing:-.02em; color:var(--text); }
+  .tag { margin:var(--space-2) 0 0 6px; font-family:var(--font-sans); font-size:14px; line-height:20px; color:var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      primary disc r112 bled off the top (the brand hue, largest) · accent disc r80 · lamp-3 disc r40 (the companion lamp) · primary-soft 112×64 slab bleeding off the right edge (the tint) · text pill 96×16 (the ink)
+  arrangement three lamps as overlapping discs stepping down to the right, the way the environment sets them behind every page; tint and ink as satellites
+  pattern     tiles cut by the radius tokens, from "light passing through frosted panes": twelve space-12 + space-2 panes in card-fill with the glass-edge stroke at a space-16 pitch, staggered over the lamps so colour shows through and between them
+  scales      disc radii in space-2 multiples; pane 56 (space-12 + space-2), gap space-2, pitch space-16; corners radius-md (panes), radius-lg (tint), pill rx space-2 (half of space-4)
+-->
+<circle class="lamp-primary" cx="136" cy="88" r="112"/>
+<circle class="lamp-accent" cx="328" cy="176" r="80"/>
+<circle class="lamp-companion" cx="196" cy="236" r="40"/>
+<rect class="tint" x="392" y="24" width="112" height="64" rx="20"/>
+<rect class="ink" x="40" y="256" width="96" height="16" rx="8"/>
+<rect class="pane" x="160" y="40" width="56" height="56" rx="14"/>
+<rect class="pane" x="224" y="40" width="56" height="56" rx="14"/>
+<rect class="pane" x="288" y="40" width="56" height="56" rx="14"/>
+<rect class="pane" x="96" y="104" width="56" height="56" rx="14"/>
+<rect class="pane" x="160" y="104" width="56" height="56" rx="14"/>
+<rect class="pane" x="224" y="104" width="56" height="56" rx="14"/>
+<rect class="pane" x="288" y="104" width="56" height="56" rx="14"/>
+<rect class="pane" x="352" y="104" width="56" height="56" rx="14"/>
+<rect class="pane" x="160" y="168" width="56" height="56" rx="14"/>
+<rect class="pane" x="224" y="168" width="56" height="56" rx="14"/>
+<rect class="pane" x="288" y="168" width="56" height="56" rx="14"/>
+<rect class="pane" x="352" y="168" width="56" height="56" rx="14"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Glass</h1>
+<p class="tag">Light passing through frosted panes.</p>
+</div>
+</div>
+</body>
+</html>

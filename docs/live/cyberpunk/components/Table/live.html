@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script><meta charset="utf-8"><title>Table preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.Cyberpunk, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(D.Table, { caption: 'Runs', selectable: true, selectedIndex: 4, rowStates: ['rest', 'hover', 'pressed', 'focus', 'selected', 'disabled'],
+      columns: [{ key: 'c', label: 'Courier' }, { key: 'r', label: 'Run' }, { key: 's', label: 'State' }, { key: 'd', label: 'Drops', numeric: true }],
+      rows: [
+        { c: 'Rest: vanta-7', r: 'Harbor', s: 'Live', d: 6 },
+        { c: 'Hover: kite-2', r: 'Old town', s: 'Live', d: 3 },
+        { c: 'Pressed: moth-9', r: 'Spire', s: 'Delayed', d: 4 },
+        { c: 'Focus: rook-1', r: 'Harbor', s: 'Idle', d: 0 },
+        { c: 'Selected: lumen-4', r: 'Old town', s: 'Live', d: 2 },
+        { c: 'Disabled: echo-3', r: 'Spire', s: 'Offline', d: 0 }] }));
+</script>
+</body>
+</html>

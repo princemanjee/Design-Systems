@@ -1,0 +1,41 @@
+/* Glass materials: fill (veil), edge (white hairline), highlight (specular top line), shadow, blur. */
+:root,[data-mode]{
+--glass-edge:oklch(1 0 0 / var(--a-edge));
+--glass-highlight:inset 0 1px 0 0 oklch(1 0 0 / var(--a-spec));
+--shadow-tint:.25 .08 var(--hue-primary);/* @kind other */
+
+--panel-fill:oklch(var(--l-veil) var(--c-veil) var(--hue-ground) / var(--a-panel));
+--panel-edge:var(--glass-edge);
+--panel-highlight:var(--glass-highlight);
+--panel-shadow:0 1px 2px oklch(var(--shadow-tint) / calc(var(--a-shadow)*.5)),0 24px 56px -16px oklch(var(--shadow-tint) / calc(var(--a-shadow)*1.5));
+--panel-blur:blur(24px) saturate(1.15);/* @kind other */
+
+--card-fill:oklch(var(--l-veil) var(--c-veil) var(--hue-ground) / var(--a-card));
+--card-edge:var(--glass-edge);
+--card-highlight:var(--glass-highlight);
+--card-shadow:0 1px 2px oklch(var(--shadow-tint) / calc(var(--a-shadow)*.5)),0 12px 28px -12px oklch(var(--shadow-tint) / var(--a-shadow));
+--card-blur:blur(18px) saturate(1.15);/* @kind other */
+
+--control-fill:oklch(var(--l-veil) var(--c-veil) var(--hue-ground) / var(--a-control));
+--control-fill-hover:oklch(var(--l-veil) var(--c-veil) var(--hue-ground) / calc(var(--a-control) + .18));
+--control-fill-pressed:oklch(var(--l-veil) var(--c-veil) var(--hue-ground) / calc(var(--a-control) - .14));
+--control-edge:var(--glass-edge);
+--control-highlight:var(--glass-highlight);
+--control-shadow:0 1px 2px oklch(var(--shadow-tint) / calc(var(--a-shadow)*.6)),0 4px 10px -4px oklch(var(--shadow-tint) / calc(var(--a-shadow)*.7));
+--control-blur:blur(12px) saturate(1.15);/* @kind other */
+
+--titlebar-fill:oklch(var(--l-veil) var(--c-veil) var(--hue-ground) / .22);
+--titlebar-edge:var(--border);
+--titlebar-highlight:var(--glass-highlight);
+--titlebar-shadow:none;
+
+--overlay-fill:oklch(var(--l-veil) var(--c-veil) var(--hue-ground) / calc(var(--a-card) + .2));
+--scrim:oklch(.2 .05 var(--hue-primary) / .32);
+
+/* The lit room: three lamps centred inside the viewport, over the ground. */
+--lamp-chroma:var(--palette-lamp-chroma,max(.12,calc(.15*var(--chroma))));/* @kind other */
+--lamp-1:oklch(.58 var(--lamp-chroma) var(--hue-primary) / var(--a-lamp));
+--lamp-2:oklch(.58 var(--lamp-chroma) var(--hue-accent) / var(--a-lamp));
+--lamp-3:oklch(.58 var(--lamp-chroma) var(--hue-companion) / var(--a-lamp));
+--environment:radial-gradient(circle at 22% 26%,var(--lamp-1) 0,transparent 44vmax),radial-gradient(circle at 76% 34%,var(--lamp-2) 0,transparent 40vmax),radial-gradient(circle at 50% 82%,var(--lamp-3) 0,transparent 42vmax),var(--bg);
+}

@@ -1,0 +1,202 @@
+/* Chicago 2026 — generated from tokens.json */
+:root, [data-theme="light"] {
+  --black: #000000; /* CDS primary Black (PMS Black). Ink in Lakefront; the ground of Night Skyline. */
+  --star-red: #e4002b; /* CDS Star Red (PMS 185). The six-pointed star and danger fills only. Text use: 4.85:1 on white, fails 4.5:1 on black (4.33:1), so in Night Skyline use it for stars and large marks, never small text. */
+  --flag-blue: #41b6e6; /* CDS Flag Blue (PMS 298). Flag bars, the primary button fill, wide bands. Never as text on white (2.3:1); black text on it reads 9.1:1. */
+  --white: #ffffff; /* CDS White. Ground of Lakefront; ink in Night Skyline. */
+  --bahama-blue: #005899; /* CDS secondary blue. Links, focus ring and info text in Lakefront (7.4:1 on white, 6.4:1 on lake-michigan). */
+  --malibu: #0075bb; /* CDS secondary blue. Hover state of bahama-blue links; text on white only (4.9:1), fails on lake-michigan. */
+  --lochmara: #0092d1; /* CDS secondary blue. Charts and illustration fills only; not a text color on white (3.5:1); black text on it reads 6.0:1. */
+  --cornflower: #a4d5ee; /* CDS secondary blue. Selected rows, chart fills, tint behind black text (13.3:1). */
+  --lake-michigan: #e1f3f8; /* CDS secondary blue. Subtle section ground in Lakefront. */
+  --gray-dark: #4d4d4d; /* CDS gray. Muted text in Lakefront (8.5:1 on white). */
+  --gray-light: #b3b3b3; /* CDS gray. Muted text in Night Skyline (10.0:1 on black). */
+  --gray-lighter: #d9d9d9; /* CDS gray. Decorative hairlines in Lakefront. */
+  --gray-lightest: #f1f1f1; /* CDS gray. Disabled fills, table stripes in Lakefront. */
+  --red-darkest: #981b1e; /* CDS tertiary red. Danger text and icons in Lakefront (8.4:1 on white, 6.4:1 on red-lightest). */
+  --red-dark: #cc393e; /* CDS tertiary red. Danger hover fill. */
+  --red-light: #e59393; /* CDS tertiary red. Danger and accent text in Night Skyline (8.9:1 on black). */
+  --red-lightest: #fbd9df; /* CDS tertiary red. Danger alert ground in Lakefront. */
+  --gold: #fdb81e; /* CDS tertiary gold. Warning marks, and the focus ring in Night Skyline (12:1 on black). */
+  --gold-light: #f9c642; /* CDS tertiary gold. Chart fills. */
+  --gold-lighter: #fad980; /* CDS tertiary gold. Chart fills, highlight behind black text. */
+  --gold-lightest: #fff1d2; /* CDS tertiary gold. Warning alert ground in Lakefront. */
+  --green: #2e8540; /* CDS tertiary green. Success text and icons in Lakefront (4.6:1 on white only; 4.1:1 on green-lightest, so success text inside a green alert uses ink). */
+  --green-light: #4aa564; /* CDS tertiary green. Success text and icons in Night Skyline (6.9:1 on black). */
+  --green-lighter: #94bfa2; /* CDS tertiary green. Chart fills. */
+  --green-lightest: #e7f4e4; /* CDS tertiary green. Success alert ground in Lakefront. */
+  --bkgd-gray-dark: #323a45; /* CDS background. Raised surfaces (cards, inputs) in Night Skyline. */
+  --bkgd-gray: #5b616b; /* CDS background. Control borders in Lakefront (6.2:1 on white). */
+  --bkgd-gray-light: #aeb0b5; /* CDS background. Control borders in Night Skyline (9.7:1 on black, 5.3:1 on bkgd-gray-dark). */
+  --bkgd-gray-lighter: #d6d7d9; /* CDS background. Neutral panels in Lakefront. */
+  --bkgd-gray-warm-dark: #494440; /* CDS background. Warm dark panels; white text 9.6:1. */
+  --bkgd-gray-warm-light: #e4e2e0; /* CDS background. Warm light panels. */
+  --bkgd-gray-cool-dark: #112e51; /* CDS background (name truncated in the guide; read as cool-dark). Subtle section ground in Night Skyline, the lake at night. */
+  --bkgd-gray-cool-light: #dce4ef; /* CDS background (name truncated in the guide; read as cool-light). Cool light panels. */
+  --surface: var(--white); /* Page ground. Lakefront is white; Night Skyline is black, as in the skyline-at-night flag art. */
+  --surface-subtle: var(--lake-michigan); /* Alternate section ground and the cover tint. */
+  --surface-raised: var(--white); /* Cards, inputs, menus. In Lakefront it is set apart by border, not shade. */
+  --surface-inverse: var(--black); /* Reversed bands (the night band in Lakefront, a daylight band in Night Skyline). */
+  --ink: var(--black); /* Body and heading text on surface, surface-subtle and surface-raised (21:1, 18.4:1, 21:1 Lakefront; 21:1, 13.7:1, 11.5:1 Night Skyline). */
+  --ink-muted: var(--gray-dark); /* Secondary text and captions on surface, surface-subtle, surface-raised (at least 5.4:1 in both themes). */
+  --ink-inverse: var(--white); /* Text on surface-inverse. */
+  --link: var(--bahama-blue); /* Links and text buttons on every surface (at least 4.9:1 in both themes). */
+  --link-hover: var(--malibu); /* Link hover, on surface only. */
+  --accent: var(--star-red); /* The star, the heading rule, active indicators. A mark, not a text color in Night Skyline. */
+  --accent-text: var(--star-red); /* Red text such as a kicker, on surface only (4.85:1 Lakefront, 8.9:1 Night Skyline; 4.2:1 on lake-michigan, so not on surface-subtle). */
+  --primary: var(--flag-blue); /* Primary button fill. Its edge against white is 2.3:1, so its label (on-primary) carries it; never use it as a lone outline. */
+  --on-primary: var(--black); /* Label on primary (9.1:1). */
+  --primary-hover: var(--lochmara); /* Primary button hover fill; black label stays above 6:1. */
+  --danger: var(--star-red); /* Destructive button fill. */
+  --on-danger: var(--white); /* Label on danger (4.85:1). */
+  --border: var(--gray-lighter); /* Decorative dividers and card edges. Not for controls. */
+  --border-control: var(--bkgd-gray); /* Input and checkbox borders (6.2:1 Lakefront, 9.7:1 Night Skyline on surface). */
+  --focus: var(--bahama-blue); /* 2px solid focus ring, offset 2px (at least 6:1 on every surface in its theme). */
+  --success: var(--green); /* Success icon and text on surface. */
+  --success-bg: var(--green-lightest); /* Success alert ground; text on it is ink. */
+  --warning: var(--bkgd-gray-warm-dark); /* Warning icon and text on surface (gold fails on white, so Lakefront uses warm dark). */
+  --warning-bg: var(--gold-lightest); /* Warning alert ground; text on it is ink. Warning mark color: gold. */
+  --danger-text: var(--red-darkest); /* Error messages and danger icons on surface and danger-bg. */
+  --danger-bg: var(--red-lightest); /* Danger alert ground; text on it is ink. */
+  --info: var(--bahama-blue); /* Info icon and text on surface. */
+  --info-bg: var(--lake-michigan); /* Info alert ground; text on it is ink. */
+  --shadow-raised: 0 1px 3px rgba(0,0,0,0.16); /* Menus and popovers only. Cards use border. */
+}
+[data-theme="dark"] {
+  --surface: var(--black);
+  --surface-subtle: var(--bkgd-gray-cool-dark);
+  --surface-raised: var(--bkgd-gray-dark);
+  --surface-inverse: var(--white);
+  --ink: var(--white);
+  --ink-muted: var(--gray-light);
+  --ink-inverse: var(--black);
+  --link: var(--flag-blue);
+  --link-hover: var(--cornflower);
+  --accent: var(--star-red);
+  --accent-text: var(--red-light);
+  --primary: var(--flag-blue);
+  --on-primary: var(--black);
+  --primary-hover: var(--cornflower);
+  --danger: var(--star-red);
+  --on-danger: var(--white);
+  --border: var(--bkgd-gray);
+  --border-control: var(--bkgd-gray-light);
+  --focus: var(--gold);
+  --success: var(--green-light);
+  --success-bg: var(--bkgd-gray-dark);
+  --warning: var(--gold);
+  --warning-bg: var(--bkgd-gray-dark);
+  --danger-text: var(--red-light);
+  --danger-bg: var(--bkgd-gray-dark);
+  --info: var(--flag-blue);
+  --info-bg: var(--bkgd-gray-cool-dark);
+  --shadow-raised: none;
+}
+:root {
+  --space-1: 4px; /* Icon to label gap. */
+  --space-2: 8px; /* Tag padding, tight stacks. */
+  --space-3: 12px; /* Button vertical padding, input padding. */
+  --space-4: 16px; /* Card padding on mobile, default stack gap. */
+  --space-6: 24px; /* Card padding, gutter. */
+  --space-8: 32px; /* Between related sections. */
+  --space-12: 48px; /* Between page sections. */
+  --space-16: 64px; /* Hero padding, band height unit. */
+  --radius-0: 0px; /* Default for everything: buttons, cards, bands. The system is square like the flag. */
+  --radius-1: 2px; /* Inputs and tags only, to soften small controls. */
+  --radius-full: 9999px; /* Status dots only. */
+  --border-hairline: 1px; /* Card edges, dividers, input borders. */
+  --border-rule: 3px; /* The accent rule under a page or section heading. */
+  --border-focus: 2px; /* Focus ring width. */
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-heading: "Big Shoulders Text", "Arial Narrow", sans-serif;
+  --font-body: Roboto, system-ui, sans-serif;
+  --font-serif: Lora, Georgia, serif;
+  --text-display-xl: 800 96px/0.92 var(--font-display); /* Hero headline, banners, signage. Uppercase. One per view. */
+  --text-display-lg: 800 64px/0.95 var(--font-display); /* Section openers and poster titles. */
+  --text-heading-1: 700 40px/1.05 var(--font-heading); /* Page title. Followed by the accent rule (SectionHeading). */
+  --text-heading-2: 700 28px/1.1 var(--font-heading); /* Section heading. */
+  --text-heading-3: 700 20px/1.2 var(--font-heading); /* Card titles, sub-sections. */
+  --text-eyebrow: 700 13px/16px var(--font-body); /* Kicker above a heading, uppercase, in ink-muted or accent-text. */
+  --text-body-lg: 400 18px/28px var(--font-body); /* Lead paragraph under a page title. */
+  --text-body: 400 16px/24px var(--font-body); /* Default body copy, form labels. */
+  --text-label: 500 14px/20px var(--font-body); /* Form labels, buttons, tags. */
+  --text-caption: 400 13px/18px var(--font-body); /* Captions, footnotes, metadata in ink-muted. */
+  --text-serif-body: 400 18px/30px var(--font-serif); /* Long-form reading: reports, letters, essays. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 0.92;
+  font-weight: 800;
+  letter-spacing: 0px;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.heading-1 {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.heading-2 {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.heading-3 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.serif-body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

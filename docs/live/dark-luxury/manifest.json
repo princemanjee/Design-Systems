@@ -1,0 +1,157 @@
+{
+  "manifestVersion": 3,
+  "name": "Dark Luxury",
+  "namespace": "DarkLuxury",
+  "files": [
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/Checkbox/README.md",
+    "components/Dialog/README.md",
+    "components/ListRow/README.md",
+    "components/NavBar/README.md",
+    "components/Panel/README.md",
+    "components/Prism/README.md",
+    "components/Radio/README.md",
+    "components/Section/README.md",
+    "components/SegmentedControl/README.md",
+    "components/Select/README.md",
+    "components/Slider/README.md",
+    "components/Switch/README.md",
+    "components/Table/README.md",
+    "components/Tabs/README.md",
+    "components/TextInput/README.md",
+    "components/Textarea/README.md",
+    "components/Toast/README.md",
+    "components/Tooltip/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "A gold-line control for actions; the secondary (outline, no fill) is the default and the primary is the one jewel fill per view."
+    },
+    {
+      "name": "TextInput",
+      "group": "Inputs",
+      "summary": "A single-line field in a sunken well with a hairline edge that turns gold on hover and focus."
+    },
+    {
+      "name": "Textarea",
+      "group": "Inputs",
+      "summary": "A multi-line field with the same well, hairline and gold focus as TextInput."
+    },
+    {
+      "name": "Select",
+      "group": "Inputs",
+      "summary": "A native select dressed as the field well, with a fine gold chevron as its only mark."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Inputs",
+      "summary": "A 20px square well with a gold rim that fills with the primary jewel and an on-primary check when checked."
+    },
+    {
+      "name": "Radio",
+      "group": "Inputs",
+      "summary": "A round well with a gold rim; the checked radio fills with primary and carries an on-primary dot."
+    },
+    {
+      "name": "Switch",
+      "group": "Inputs",
+      "summary": "An immediate on/off setting: a soft-cornered track with a gold rim and a square knob that slides right when on."
+    },
+    {
+      "name": "Slider",
+      "group": "Inputs",
+      "summary": "A range on a 3px line: the filled part is the gold border-strong line, the rest the dim border; the thumb is a small round pane."
+    },
+    {
+      "name": "SegmentedControl",
+      "group": "Inputs",
+      "summary": "A radio group of two to four short options in one sunken track; the selected segment is the three-stop primary gradient with white text."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Switches between views of one subject."
+    },
+    {
+      "name": "Card",
+      "group": "Containers",
+      "summary": "A hairline pane for one item: title in the display face, a line of copy, an optional footer."
+    },
+    {
+      "name": "Panel",
+      "group": "Containers",
+      "summary": "The main pane of depth: opaque, one step lighter than the ground, with a gold hairline rim, a 1px lighter inner line and a lacquer gloss across its top."
+    },
+    {
+      "name": "Section",
+      "group": "Containers",
+      "summary": "A titled region of a page: a display-face heading, an optional lead, a single hairline, then content."
+    },
+    {
+      "name": "NavBar",
+      "group": "Navigation",
+      "summary": "The site bar: the brand in the display face, a row of links, and an end slot for one action."
+    },
+    {
+      "name": "ListRow",
+      "group": "Containers",
+      "summary": "One selectable item in a list: an optional monogram, a title, a meta line and a trailing note."
+    },
+    {
+      "name": "Badge",
+      "group": "Feedback",
+      "summary": "A short status word in a small soft-cornered pane, outlined in its tone."
+    },
+    {
+      "name": "Tooltip",
+      "group": "Feedback",
+      "summary": "A short label that appears above its trigger on hover and keyboard focus."
+    },
+    {
+      "name": "Dialog",
+      "group": "Feedback",
+      "summary": "A modal pane for one decision: the panel material at the deepest layer, over a dark scrim."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "A brief message about something that just happened: a tone lozenge, a title, one line, an optional dismiss."
+    },
+    {
+      "name": "Table",
+      "group": "Containers",
+      "summary": "Rows of comparable records inside a hairline pane; the header is set off by a gold rule, the rows by dim hairlines."
+    },
+    {
+      "name": "Prism",
+      "group": "Theme",
+      "summary": "The family's live theme control, drawn in Dark Luxury's panel material."
+    },
+    {
+      "name": "Showcase",
+      "group": "Showcase",
+      "page": true
+    }
+  ],
+  "assetGroups": []
+}

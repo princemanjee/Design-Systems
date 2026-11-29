@@ -1,0 +1,147 @@
+{
+  "manifestVersion": 3,
+  "name": "Soft Luxe",
+  "namespace": "SoftLuxe",
+  "files": [
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/Checkbox/README.md",
+    "components/Dialog/README.md",
+    "components/ListRow/README.md",
+    "components/NavigationBar/README.md",
+    "components/Panel/README.md",
+    "components/Prism/README.md",
+    "components/Radio/README.md",
+    "components/Section/README.md",
+    "components/SegmentedControl/README.md",
+    "components/Select/README.md",
+    "components/Showcase/README.md",
+    "components/Slider/README.md",
+    "components/Switch/README.md",
+    "components/Table/README.md",
+    "components/Tabs/README.md",
+    "components/TextInput/README.md",
+    "components/Textarea/README.md",
+    "components/Toast/README.md",
+    "components/Tooltip/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Badge",
+      "group": "Status",
+      "summary": "One or two words of status in a small pill with the rim."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "A pill with the rim."
+    },
+    {
+      "name": "Card",
+      "group": "Surfaces",
+      "summary": "An opaque pane with radius-card corners, the 1px rim, and shadow-card."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Forms",
+      "summary": "A 24px rounded square with the rim; checked, it fills with primary and takes a cream tick."
+    },
+    {
+      "name": "Dialog",
+      "group": "Overlays",
+      "summary": "A panel with a title bar, centred on the scrim."
+    },
+    {
+      "name": "ListRow",
+      "group": "Data",
+      "summary": "A row inside a card: a main line, an optional muted second line, and a right-hand value."
+    },
+    {
+      "name": "NavigationBar",
+      "group": "Navigation",
+      "summary": "A pill bar on the panel material."
+    },
+    {
+      "name": "Panel",
+      "group": "Surfaces",
+      "summary": "The largest pane: radius-panel corners, a 1.5px rim, and shadow-panel."
+    },
+    {
+      "name": "Prism",
+      "group": "Theme",
+      "summary": "The live theme control shared by the whole family."
+    },
+    {
+      "name": "Radio",
+      "group": "Forms",
+      "summary": "A 24px disc with the rim; selected, it fills with primary and takes a cream dot."
+    },
+    {
+      "name": "Section",
+      "group": "Surfaces",
+      "summary": "A quiet grouping inside a panel: a pane on section-fill with the 1px rim, a fainter glint, and no shadow of its own."
+    },
+    {
+      "name": "SegmentedControl",
+      "group": "Navigation",
+      "summary": "A pill track holding two to four choices."
+    },
+    {
+      "name": "Select",
+      "group": "Forms",
+      "summary": "A native select inside the pill well, with a drawn chevron."
+    },
+    {
+      "name": "Showcase",
+      "group": "Pages",
+      "summary": "The whole system on one page: a composed screen (navigation bar, hero panel, three cards, a form and a table), then the tokens, then every component in every s…",
+      "page": true
+    },
+    {
+      "name": "Slider",
+      "group": "Forms",
+      "summary": "A native range input: an 8px pill track that fills with primary up to the value, and a cream thumb with the rim and a soft halo."
+    },
+    {
+      "name": "Switch",
+      "group": "Forms",
+      "summary": "A pill track with a cream thumb."
+    },
+    {
+      "name": "Table",
+      "group": "Data",
+      "summary": "A plain table inside a card."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Pill tabs over a hairline."
+    },
+    {
+      "name": "TextInput",
+      "group": "Forms",
+      "summary": "A pill well with the rim."
+    },
+    {
+      "name": "Textarea",
+      "group": "Forms",
+      "summary": "The text input's taller sibling: same well and rim, with radius-card corners instead of a pill."
+    },
+    {
+      "name": "Toast",
+      "group": "Overlays",
+      "summary": "A card pane on shadow-panel that reports what just happened."
+    },
+    {
+      "name": "Tooltip",
+      "group": "Overlays",
+      "summary": "A small inverted pane (tooltip-fill with tooltip-text) with radius-sm corners and the rim."
+    }
+  ],
+  "assetGroups": []
+}

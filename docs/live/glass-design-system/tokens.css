@@ -1,0 +1,266 @@
+/* Glass Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --bg: oklch(0.985 0.012 245); /* Page ground under the environment; near-colourless, 18° cooler than the brand hue. Computed from --hue. */
+  --surface-1: oklch(0.97 0.014 245); /* Opaque surface, first step above the ground. */
+  --surface-2: oklch(0.945 0.014 245); /* Opaque surface, second step. */
+  --surface-3: oklch(0.915 0.014 245); /* Opaque surface, third step. */
+  --border: oklch(0.32 0.04 263 / 0.14); /* Hairline dividers; the edge under title bars. */
+  --border-strong: oklch(0.32 0.06 263 / 0.72); /* Form-control edges that need 3:1; a tinted translucent stroke, never grey. */
+  --text: oklch(0.24 0.03 263); /* Body text and headings on `bg`, `surface-1` to `surface-3` and the glass veils (`panel-fill`, `card-fill`, `control-fill`). */
+  --text-secondary: oklch(0.36 0.03 263); /* Secondary text and descriptions on `bg`, `surface-1` to `surface-3` and the glass veils (`panel-fill`, `card-fill`, `control-fill`). */
+  --text-muted: oklch(0.44 0.025 263); /* Hints, captions and metadata on `bg`, `surface-1` to `surface-3` and the glass veils (`panel-fill`, `card-fill`, `control-fill`). */
+  --primary: oklch(0.5 0.16 263); /* Primary fill: primary buttons, selected rings. Text on it uses `on-primary`. */
+  --primary-strong: oklch(0.43 0.16 263); /* Hover state of the primary fill. Text on it uses `on-primary`. */
+  --primary-soft: oklch(0.5 0.16 263 / 0.16); /* Selected and tinted backgrounds; text selection. */
+  --primary-text: oklch(0.44 0.16 263); /* Links and primary-toned text on `bg`, `surface-1` to `surface-3` and the glass veils (`panel-fill`, `card-fill`, `control-fill`); the focus ring. */
+  --on-primary: oklch(1 0.02 263); /* Text on `primary` and `primary-strong`. */
+  --on-primary-gradient: oklch(1 0 0); /* Text on the three-stop primary gradient (--primary-gradient in the stylesheet), as on the selected segmented-control item. */
+  --accent: oklch(0.5 0.16 298); /* Accent fill, analogous at hue + 35°. Text on it uses `on-accent`. */
+  --accent-soft: oklch(0.5 0.16 298 / 0.16); /* Accent-tinted backgrounds, as on accent badges. */
+  --accent-text: oklch(0.44 0.16 298); /* Accent-toned text on `bg`, `surface-1` to `surface-3` and the glass veils (`panel-fill`, `card-fill`, `control-fill`) and on `accent-soft`. */
+  --on-accent: oklch(1 0.02 298); /* Text on `accent`. */
+  --success: oklch(0.5 0.14 154.44); /* Success fill, near 145°. Text on it uses `on-success`. */
+  --success-soft: oklch(0.5 0.14 154.44 / 0.16); /* Success-tinted backgrounds. */
+  --success-text: oklch(0.44 0.13 154.44); /* Success-toned text on `bg`, `surface-1` to `surface-3` and the glass veils (`panel-fill`, `card-fill`, `control-fill`) and on `success-soft`. */
+  --on-success: oklch(1 0.02 154.44); /* Text on `success`. */
+  --warning: oklch(0.5 0.13 86.28); /* Warning fill, near 75°. Text on it uses `on-warning`. */
+  --warning-soft: oklch(0.5 0.13 86.28 / 0.18); /* Warning-tinted backgrounds. */
+  --warning-text: oklch(0.44 0.11 86.28); /* Warning-toned text on `bg`, `surface-1` to `surface-3` and the glass veils (`panel-fill`, `card-fill`, `control-fill`) and on `warning-soft`. */
+  --on-warning: oklch(1 0.02 86.28); /* Text on `warning`. */
+  --danger: oklch(0.5 0.19 36.44); /* Danger fill, near 27°: destructive buttons. Text on it uses `on-danger`. */
+  --danger-strong: oklch(0.43 0.19 36.44); /* Hover state of the danger fill. Text on it uses `on-danger`. */
+  --danger-soft: oklch(0.5 0.19 36.44 / 0.16); /* Danger-tinted backgrounds. */
+  --danger-text: oklch(0.44 0.17 36.44); /* Error messages and danger-toned text on `bg`, `surface-1` to `surface-3` and the glass veils (`panel-fill`, `card-fill`, `control-fill`) and on `danger-soft`. */
+  --on-danger: oklch(1 0.02 36.44); /* Text on `danger` and `danger-strong`. */
+  --focus-ring: var(--primary-text); /* The 2px focus ring, offset 2px, on every surface. */
+  --glass-edge: oklch(1 0 0 / 0.35); /* The 1px white edge around every glass surface. */
+  --panel-fill: oklch(1 0.01 245 / 0.5); /* The veil at panel alpha: panels and the NavBar strip. */
+  --panel-edge: var(--glass-edge); /* Edge of panels. */
+  --card-fill: oklch(1 0.01 245 / 0.64); /* The veil at card alpha: cards. */
+  --card-edge: var(--glass-edge); /* Edge of cards. */
+  --control-fill: oklch(1 0.01 245 / 0.56); /* The veil at control alpha: secondary buttons, inputs and other controls at rest. */
+  --control-fill-hover: oklch(1 0.01 245 / 0.74); /* Controls on hover: a denser veil. */
+  --control-fill-pressed: oklch(1 0.01 245 / 0.42); /* Controls when pressed: a thinner veil. */
+  --control-edge: var(--glass-edge); /* Edge of controls. */
+  --titlebar-fill: oklch(1 0.01 245 / 0.22); /* Title bars: a lighter veil, never a colour fill. */
+  --titlebar-edge: var(--border); /* The hairline beneath a title bar. */
+  --overlay-fill: oklch(1 0.01 245 / 0.84); /* Overlays: dialogs, toasts, tooltips, the Prism panel and its trigger. */
+  --scrim: oklch(0.2 0.05 263 / 0.32); /* The scrim behind a dialog. */
+  --lamp-1: oklch(0.58 0.15 263 / 0.72); /* Environment lamp in the primary hue. Background light only, never under text without glass in front. */
+  --lamp-2: oklch(0.58 0.15 298 / 0.72); /* Environment lamp in the accent hue. */
+  --lamp-3: oklch(0.58 0.15 208 / 0.72); /* Environment lamp in the companion hue (hue − 55°). */
+  --glass-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.7); /* The specular line along the top edge of every glass surface. */
+  --panel-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.7); /* Specular top line of panels. */
+  --panel-shadow: 0 1px 2px oklch(0.25 0.08 263 / 0.08), 0 24px 56px -16px oklch(0.25 0.08 263 / 0.24); /* Panels: the deepest of the three depths, tinted with the brand hue. */
+  --card-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.7); /* Specular top line of cards. */
+  --card-shadow: 0 1px 2px oklch(0.25 0.08 263 / 0.08), 0 12px 28px -12px oklch(0.25 0.08 263 / 0.16); /* Cards: the middle depth. */
+  --control-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.7); /* Specular top line of controls. */
+  --control-shadow: 0 1px 2px oklch(0.25 0.08 263 / 0.096), 0 4px 10px -4px oklch(0.25 0.08 263 / 0.112); /* Controls: the shallowest depth. */
+  --titlebar-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.7); /* Specular top line of title bars. */
+  --titlebar-shadow: none; /* Title bars cast no shadow. */
+}
+[data-theme="dark"] {
+  --bg: oklch(0.16 0.03 245);
+  --surface-1: oklch(0.2 0.03 245);
+  --surface-2: oklch(0.235 0.03 245);
+  --surface-3: oklch(0.27 0.03 245);
+  --border: oklch(0.92 0.04 263 / 0.16);
+  --border-strong: oklch(0.92 0.06 263 / 0.5);
+  --text: oklch(0.97 0.03 263);
+  --text-secondary: oklch(0.86 0.03 263);
+  --text-muted: oklch(0.78 0.025 263);
+  --primary: oklch(0.76 0.16 263);
+  --primary-strong: oklch(0.83 0.16 263);
+  --primary-soft: oklch(0.76 0.16 263 / 0.16);
+  --primary-text: oklch(0.84 0.16 263);
+  --on-primary: oklch(0.18 0.02 263);
+  --accent: oklch(0.76 0.16 298);
+  --accent-soft: oklch(0.76 0.16 298 / 0.16);
+  --accent-text: oklch(0.84 0.16 298);
+  --on-accent: oklch(0.18 0.02 298);
+  --success: oklch(0.76 0.14 154.44);
+  --success-soft: oklch(0.76 0.14 154.44 / 0.16);
+  --success-text: oklch(0.84 0.13 154.44);
+  --on-success: oklch(0.18 0.02 154.44);
+  --warning: oklch(0.76 0.13 86.28);
+  --warning-soft: oklch(0.76 0.13 86.28 / 0.18);
+  --warning-text: oklch(0.84 0.11 86.28);
+  --on-warning: oklch(0.18 0.02 86.28);
+  --danger: oklch(0.76 0.19 36.44);
+  --danger-strong: oklch(0.83 0.19 36.44);
+  --danger-soft: oklch(0.76 0.19 36.44 / 0.16);
+  --danger-text: oklch(0.84 0.17 36.44);
+  --on-danger: oklch(0.18 0.02 36.44);
+  --focus-ring: var(--primary-text);
+  --glass-edge: oklch(1 0 0 / 0.18);
+  --panel-fill: oklch(0.22 0.03 245 / 0.4);
+  --panel-edge: var(--glass-edge);
+  --card-fill: oklch(0.22 0.03 245 / 0.52);
+  --card-edge: var(--glass-edge);
+  --control-fill: oklch(0.22 0.03 245 / 0.36);
+  --control-fill-hover: oklch(0.22 0.03 245 / 0.54);
+  --control-fill-pressed: oklch(0.22 0.03 245 / 0.22);
+  --control-edge: var(--glass-edge);
+  --titlebar-fill: oklch(0.22 0.03 245 / 0.22);
+  --titlebar-edge: var(--border);
+  --overlay-fill: oklch(0.22 0.03 245 / 0.72);
+  --lamp-1: oklch(0.58 0.15 263 / 0.7);
+  --lamp-2: oklch(0.58 0.15 298 / 0.7);
+  --lamp-3: oklch(0.58 0.15 208 / 0.7);
+  --glass-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.6);
+  --panel-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.6);
+  --panel-shadow: 0 1px 2px oklch(0.25 0.08 263 / 0.25), 0 24px 56px -16px oklch(0.25 0.08 263 / 0.75);
+  --card-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.6);
+  --card-shadow: 0 1px 2px oklch(0.25 0.08 263 / 0.25), 0 12px 28px -12px oklch(0.25 0.08 263 / 0.5);
+  --control-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.6);
+  --control-shadow: 0 1px 2px oklch(0.25 0.08 263 / 0.3), 0 4px 10px -4px oklch(0.25 0.08 263 / 0.35);
+  --titlebar-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.6);
+}
+[data-theme="hybrid"] {
+  --bg: oklch(0.4 0.07 245);
+  --surface-1: oklch(0.44 0.06 245);
+  --surface-2: oklch(0.48 0.06 245);
+  --surface-3: oklch(0.52 0.06 245);
+  --border: oklch(0.95 0.04 263 / 0.18);
+  --border-strong: oklch(0.95 0.06 263 / 0.55);
+  --text: oklch(0.98 0.03 263);
+  --text-secondary: oklch(0.92 0.03 263);
+  --text-muted: oklch(0.86 0.025 263);
+  --primary: oklch(0.86 0.16 263);
+  --primary-strong: oklch(0.92 0.16 263);
+  --primary-soft: oklch(0.86 0.16 263 / 0.16);
+  --primary-text: oklch(0.9 0.16 263);
+  --on-primary: oklch(0.2 0.02 263);
+  --accent: oklch(0.86 0.16 298);
+  --accent-soft: oklch(0.86 0.16 298 / 0.16);
+  --accent-text: oklch(0.9 0.16 298);
+  --on-accent: oklch(0.2 0.02 298);
+  --success: oklch(0.86 0.14 154.44);
+  --success-soft: oklch(0.86 0.14 154.44 / 0.16);
+  --success-text: oklch(0.9 0.13 154.44);
+  --on-success: oklch(0.2 0.02 154.44);
+  --warning: oklch(0.86 0.13 86.28);
+  --warning-soft: oklch(0.86 0.13 86.28 / 0.18);
+  --warning-text: oklch(0.9 0.11 86.28);
+  --on-warning: oklch(0.2 0.02 86.28);
+  --danger: oklch(0.86 0.19 36.44);
+  --danger-strong: oklch(0.92 0.19 36.44);
+  --danger-soft: oklch(0.86 0.19 36.44 / 0.16);
+  --danger-text: oklch(0.9 0.17 36.44);
+  --on-danger: oklch(0.2 0.02 36.44);
+  --focus-ring: var(--primary-text);
+  --glass-edge: oklch(1 0 0 / 0.22);
+  --panel-fill: oklch(0.27 0.05 245 / 0.42);
+  --panel-edge: var(--glass-edge);
+  --card-fill: oklch(0.27 0.05 245 / 0.54);
+  --card-edge: var(--glass-edge);
+  --control-fill: oklch(0.27 0.05 245 / 0.38);
+  --control-fill-hover: oklch(0.27 0.05 245 / 0.56);
+  --control-fill-pressed: oklch(0.27 0.05 245 / 0.24);
+  --control-edge: var(--glass-edge);
+  --titlebar-fill: oklch(0.27 0.05 245 / 0.22);
+  --titlebar-edge: var(--border);
+  --overlay-fill: oklch(0.27 0.05 245 / 0.74);
+  --lamp-1: oklch(0.58 0.15 263 / 0.7);
+  --lamp-2: oklch(0.58 0.15 298 / 0.7);
+  --lamp-3: oklch(0.58 0.15 208 / 0.7);
+  --glass-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.6);
+  --panel-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.6);
+  --panel-shadow: 0 1px 2px oklch(0.25 0.08 263 / 0.2), 0 24px 56px -16px oklch(0.25 0.08 263 / 0.6);
+  --card-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.6);
+  --card-shadow: 0 1px 2px oklch(0.25 0.08 263 / 0.2), 0 12px 28px -12px oklch(0.25 0.08 263 / 0.4);
+  --control-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.6);
+  --control-shadow: 0 1px 2px oklch(0.25 0.08 263 / 0.24), 0 4px 10px -4px oklch(0.25 0.08 263 / 0.28);
+  --titlebar-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.6);
+}
+:root {
+  --space-1: 4px; /* 4px base scale, step 1. */
+  --space-2: 8px; /* 4px base scale, step 2. */
+  --space-3: 12px; /* 4px base scale, step 3. */
+  --space-4: 16px; /* 4px base scale, step 4. */
+  --space-5: 20px; /* 4px base scale, step 5. */
+  --space-6: 24px; /* 4px base scale, step 6. */
+  --space-8: 32px; /* 4px base scale, step 8. */
+  --space-10: 40px; /* 4px base scale, step 10. */
+  --space-12: 48px; /* 4px base scale, step 12. */
+  --space-16: 64px; /* 4px base scale, step 16. */
+  --space-20: 80px; /* 4px base scale, step 20. */
+  --space-24: 96px; /* 4px base scale, step 24. */
+  --radius-xs: 6px; /* Smallest corners. */
+  --radius-sm: 10px; /* Small corners. */
+  --radius-md: 14px; /* Controls. */
+  --radius-lg: 20px; /* Cards. */
+  --radius-xl: 28px; /* Panels. */
+  --radius-pill: 999px; /* Badges and round marks. */
+  --control-h-sm: 32px; /* Small control height. */
+  --control-h: 40px; /* Default control height. */
+  --control-h-lg: 48px; /* Large control height. */
+  --content-max: 1120px; /* Content max width. */
+  --text-xs: .8rem; /* Type scale step xs. */
+  --text-sm: .894rem; /* Type scale step sm. */
+  --text-base: 1rem; /* Type scale step base. */
+  --text-lg: 1.25rem; /* Type scale step lg. */
+  --text-xl: 1.563rem; /* Type scale step xl. */
+  --text-2xl: 1.953rem; /* Type scale step 2xl. */
+  --text-3xl: 2.441rem; /* Type scale step 3xl. */
+  --text-4xl: 3.052rem; /* Type scale step 4xl. */
+  --text-5xl: 3.815rem; /* Type scale step 5xl. */
+  --weight-regular: 400; /* Body copy. */
+  --weight-medium: 500; /* Medium emphasis. */
+  --weight-display: 600; /* Display, headings, titles and labels. */
+  --leading-body: 1.5; /* Body copy. */
+  --leading-display: 1.15; /* Display and headings. */
+  --leading-ui: 1.25; /* Titles and labels. */
+  --tracking-display: -.01em; /* Display and headings. */
+  --font-sans: "Segoe UI Variable Text","Segoe UI","Open Sans",system-ui,sans-serif;
+  --font-display: "Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI","Open Sans",system-ui,sans-serif;
+  --font-mono: ui-monospace,monospace;
+  --text-type-display: 600 3.052rem/1.15 var(--font-display); /* Display lines. */
+  --text-type-h1: 600 2.441rem/1.15 var(--font-display); /* Heading one. */
+  --text-type-h2: 600 1.953rem/1.15 var(--font-display); /* Heading two. */
+  --text-type-h3: 600 1.563rem/1.15 var(--font-display); /* Heading three. */
+  --text-type-title: 600 1.25rem/1.25 var(--font-sans); /* Titles of cards, panels and dialogs. */
+  --text-type-body: 400 1rem/1.5 var(--font-sans); /* Body copy. */
+}
+.type-display {
+  font-family: var(--font-display);
+  font-size: 3.052rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: 2.441rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: 1.953rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: 1.563rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.type-title {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.type-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}

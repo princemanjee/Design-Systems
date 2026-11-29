@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body>
+<style>
+  .cv { position: relative; width: 960px; height: 320px; background: var(--surface); overflow: hidden; }
+  .cv svg { position: absolute; left: 0; top: 0; }
+  .flag { fill: var(--flag-blue); }
+  .night { fill: var(--surface-inverse); }
+  .star { fill: var(--star-red); }
+  .lake { fill: var(--lake-michigan); }
+  .bahama { fill: var(--bahama-blue); }
+  .cv__text { position: absolute; left: 48px; bottom: 40px; max-width: 420px; }
+  .cv__name { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 100px; line-height: 0.95; color: var(--ink); }
+  .cv__tag { margin: 16px 0 0; font-family: var(--font-body); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+</style>
+<div class="cv">
+  <svg width="960" height="320" viewBox="0 0 960 320" aria-hidden="true">
+    <!-- blocks: flag-blue 480x64 (space-16) and 480x48 (space-12); surface-inverse 480x128 (2 x space-16); star-red 96x80, lake-michigan 224x80, bahama-blue 160x80 -->
+    <!-- arrangement: a strip of unequal horizontal bands from x=480 bleeding right, read top to bottom like the flag -->
+    <!-- pattern: literal motif, four evenly spaced six-pointed stars on the inverse band, because the README makes the flag the grid and the star the one mark -->
+    <!-- scales: band heights space-16, space-12; star height 80 = space-16 + space-4; corners radius-0 throughout -->
+    <rect class="flag" x="480" y="0" width="480" height="64"/>
+    <rect class="night" x="480" y="64" width="480" height="128"/>
+    <polygon class="star" points="540.0,88.0 547.4,115.2 574.6,108.0 554.8,128.0 574.6,148.0 547.4,140.8 540.0,168.0 532.6,140.8 505.4,148.0 525.2,128.0 505.4,108.0 532.6,115.2"/>
+    <polygon class="star" points="660.0,88.0 667.4,115.2 694.6,108.0 674.8,128.0 694.6,148.0 667.4,140.8 660.0,168.0 652.6,140.8 625.4,148.0 645.2,128.0 625.4,108.0 652.6,115.2"/>
+    <polygon class="star" points="780.0,88.0 787.4,115.2 814.6,108.0 794.8,128.0 814.6,148.0 787.4,140.8 780.0,168.0 772.6,140.8 745.4,148.0 765.2,128.0 745.4,108.0 772.6,115.2"/>
+    <polygon class="star" points="900.0,88.0 907.4,115.2 934.6,108.0 914.8,128.0 934.6,148.0 907.4,140.8 900.0,168.0 892.6,140.8 865.4,148.0 885.2,128.0 865.4,108.0 892.6,115.2"/>
+    <rect class="flag" x="480" y="192" width="480" height="48"/>
+    <rect class="star" x="480" y="240" width="96" height="80"/>
+    <rect class="lake" x="576" y="240" width="224" height="80"/>
+    <rect class="bahama" x="800" y="240" width="160" height="80"/>
+  </svg>
+  <div class="cv__text">
+    <h1 class="cv__name">Chicago<br>2026</h1>
+    <p class="cv__tag">A civic theme from the flag: Flag Blue, Star Red and the city at night.</p>
+  </div>
+</div>
+
+</body>
+</html>

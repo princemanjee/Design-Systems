@@ -1,0 +1,12 @@
+<!-- @dsCard group="Inputs" height=255 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Switch preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(D.StateGrid, { labels: { rest: 'Rest (off)', hover: 'Hover', pressed: 'Pressed', focus: 'Focus', disabled: 'Disabled', selected: 'Selected (on)' }, render: function (s) { return h(D.Switch, { label: 'Turndown service', state: s }); } }));
+</script>
+</body>
+</html>

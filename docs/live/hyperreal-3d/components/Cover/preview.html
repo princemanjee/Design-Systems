@@ -1,0 +1,41 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hyperreal 3D cover</title>
+<style>
+html,body{margin:0;height:100%}
+body{background:var(--bg);overflow:hidden}
+.cv{position:relative;width:960px;height:288px;overflow:hidden;background:var(--bg)}
+.cv svg{position:absolute;inset:0}
+.b-primary{fill:var(--primary)}.b-accent{fill:var(--accent)}.b-text{fill:var(--text)}.b-soft{fill:var(--primary-soft)}.b-s3{fill:var(--surface-3)}
+.b-primary2{fill:var(--primary-strong)}
+.b-cut{fill:var(--bg)}.b-ring{fill:none;stroke:var(--surface-1);stroke-width:1.5}.b-rule{fill:none;stroke:var(--border-strong);stroke-width:1}
+.b-pside-top{fill:var(--primary-hover)}.b-pside-left{fill:var(--primary-strong)}
+.b-aside-top{fill:var(--accent)}.b-aside-left{fill:var(--text-2)}
+.b-tside-top{fill:var(--text-2)}.b-tside-left{fill:var(--text-muted)}
+.b-sside-top{fill:var(--surface-3)}.b-sside-left{fill:var(--border-strong)}
+.b-aside-top{fill:var(--primary-soft)}
+.name{position:absolute;left:40px;bottom:36px;max-width:440px;margin:0}
+.name h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:80px;line-height:1;color:var(--text)}
+.name p{margin:14px 0 0;font:400 14px/1.4 var(--font-body);color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="cv">
+<svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+<!-- blocks: primary slab 160x120, accent slab 200x88 bleeding right, text slab 96x96, primary-soft slab 128x72; each with top and left side faces
+     arrangement: slabs seen from high and to the left, each showing its top and left slivers, on a shared floor line
+     pattern: a row of control-depth plates (geometric, modular row: every object is a plate of a stated thickness)
+     steps: depths panel 8, card 6, control 4 (scaled x2 for the cover); radii radius-card 10, radius-control 8 -->
+<path class="b-pside-top" d="M504 24 H664 L680 40 H520 Z"/><path class="b-pside-left" d="M504 24 L520 40 V160 L504 144 Z"/><rect class="b-primary" x="520" y="40" width="160" height="120" rx="3"/>
+<path class="b-aside-top" d="M716 12 H976 L988 24 H728 Z"/><path class="b-aside-left" d="M716 12 L728 24 V112 L716 100 Z"/><rect class="b-accent" x="728" y="24" width="260" height="88" rx="3"/>
+<path class="b-tside-top" d="M716 140 H812 L824 152 H728 Z"/><path class="b-tside-left" d="M716 140 L728 152 V248 L716 236 Z"/><rect class="b-text" x="728" y="152" width="96" height="96" rx="3"/>
+<path class="b-sside-top" d="M848 160 H976 L984 168 H856 Z"/><path class="b-sside-left" d="M848 160 L856 168 V240 L848 232 Z"/><rect class="b-soft" x="856" y="168" width="128" height="72" rx="3"/>
+<path class="b-sside-top" d="M528 208 H552 L560 216 H536 Z"/><path class="b-sside-left" d="M528 208 L536 216 V240 L528 232 Z"/><rect class="b-soft" x="536" y="216" width="24" height="24" rx="3"/><path class="b-sside-top" d="M568 208 H592 L600 216 H576 Z"/><path class="b-sside-left" d="M568 208 L576 216 V240 L568 232 Z"/><rect class="b-soft" x="576" y="216" width="24" height="24" rx="3"/><path class="b-sside-top" d="M608 208 H632 L640 216 H616 Z"/><path class="b-sside-left" d="M608 208 L616 216 V240 L608 232 Z"/><rect class="b-soft" x="616" y="216" width="24" height="24" rx="3"/><path class="b-sside-top" d="M648 208 H672 L680 216 H656 Z"/><path class="b-sside-left" d="M648 208 L656 216 V240 L648 232 Z"/><rect class="b-soft" x="656" y="216" width="24" height="24" rx="3"/>
+</svg>
+<div class="name"><h1>Hyperreal<br>3D</h1><p>Light on a physical object. Every object has visible depth.</p></div>
+</div>
+</body>
+</html>

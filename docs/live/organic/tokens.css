@@ -1,0 +1,318 @@
+/* Organic — generated from tokens.json */
+:root, [data-theme="light"] {
+  --bg: oklch(0.94 0.05 120.2); /* Background role. The flat fallback for the ground. Paint the real ground with env-ground, the three blobs and the grain. */
+  --env-ground: oklch(0.94 0.05 120.2); /* Environment. Parchment: L 0.94, chroma 0.05, pulled 85% of the way from the brand hue to hue 95. Never lavender, never a cool grey. */
+  --env-blob-1: rgba(205, 223, 255, 0.9); /* Environment. The largest soft blob, in the soft primary at alpha 0.9, top left. */
+  --env-blob-2: rgba(242, 201, 246, 0.5); /* Environment. The accent blob at alpha 0.5, right. */
+  --env-blob-3: rgba(208, 224, 255, 0.6); /* Environment. A second soft primary blob at alpha 0.6, rising from the bottom. */
+  --surface-1: oklch(0.975 0.02 120.2); /* Surface step 1. Card and control faces in light; panel faces in dark and hybrid. Also the inside of every input well. */
+  --surface-2: oklch(0.96 0.026 120.2); /* Surface step 2. Panel faces in light; card faces in dark and hybrid. */
+  --surface-3: oklch(0.943 0.032 120.2); /* Surface step 3. Section faces in light, control faces in dark and hybrid, and the hover and pressed tint on rows, tabs and tracks. */
+  --border: oklch(0.8 0.05 160.1); /* The lighter wavy divider: between list rows and table rows. Decorative, never the only edge of a control. */
+  --border-strong: oklch(0.604 0.05 160.1); /* Strong border. Clears 3:1 (AAA setting: 4.5:1) on every pane. The wavy divider under title bars, section headings, tabs and table headers, and the hover rim of inputs. */
+  --leaf: oklch(0.55 0.1 160.1); /* The companion leaf tone, pulled 85% of the way from the brand hue to hue 142. The source of the rims, shadows, text and fibre. Use it directly only for small marks. */
+  --rim: oklch(0.7 0.07 160.1); /* The 1px leaf-tinted rim on panels, cards and sections. */
+  --rim-control: oklch(0.6 0.07 160.1); /* The 1px leaf rim on controls, solved to clear 3:1 on every pane. */
+  --grain-ink: oklch(0.34 0.05 160.1); /* The colour of the paper fibre, on the ground (alpha 0.5) and on panes (fainter). */
+  --glow: rgba(252, 255, 245, 0.6); /* The inner glow that stands in for a specular line on every pane and control. */
+  --text: oklch(0.26 0.035 160.1); /* Primary text. Body copy and titles on every pane, on the ground and over the blobs. */
+  --text-secondary: oklch(0.42 0.035 160.1); /* Secondary text on every pane, on the ground and over the blobs. */
+  --text-muted: oklch(0.51 0.035 160.1); /* Muted text on panes only. Not for text on the bare ground. */
+  --primary-bright: oklch(0.558 0.1242 263); /* Bright stop of the primary: hover on primary buttons and the first stop of a selected segment. Carries on-primary. */
+  --primary: oklch(0.513 0.1242 263); /* Primary fill: primary buttons, checked boxes, switches, slider fill. Carries on-primary. Muted to about 0.69 of standard chroma. */
+  --primary-strong: oklch(0.453 0.1242 263); /* Strong primary: pressed primary buttons and the deep stop of a selected segment. Carries on-primary-strong. */
+  --primary-soft: oklch(0.915 0.0399 263); /* Soft primary: selected rows, cards and nav links, ghost button hover. Carries on-primary-soft. */
+  --primary-ink: oklch(0.48 0.1242 263); /* Primary coloured text and marks on panes: links, ghost buttons, the selected tab, the focus-within rim of inputs. */
+  --accent: oklch(0.57 0.1179 323); /* Accent fill, the brand hue plus 60 degrees. Badges and small marks. Carries on-accent. */
+  --accent-ink: oklch(0.48 0.1179 323); /* Accent coloured text on panes. */
+  --success: oklch(0.544 0.11 153); /* Success fill near hue 145, leaning toward the brand hue. Always paired with a word. Carries on-success. */
+  --success-ink: oklch(0.48 0.11 153); /* Success coloured text on panes. */
+  --warning: oklch(0.8 0.12 67); /* Warning fill near hue 75, leaning toward the brand hue. Always paired with a word. Carries on-warning (dark). */
+  --warning-ink: oklch(0.48 0.1066 67); /* Warning coloured text on panes. */
+  --danger: oklch(0.56 0.15 19); /* Danger fill near hue 27, leaning toward the brand hue. Danger buttons and badges. Carries on-danger. */
+  --danger-ink: oklch(0.48 0.15 19); /* Danger coloured text on panes: field errors and the invalid rim. */
+  --on-primary: oklch(0.99 0.01 120.2); /* Text on primary-bright, primary and primary-strong. */
+  --on-primary-strong: var(--on-primary); /* Text on primary-strong. */
+  --on-primary-soft: oklch(0.4 0.1117 263); /* Text on primary-soft. */
+  --on-accent: oklch(0.99 0.01 120.2); /* Text on accent. */
+  --on-success: oklch(0.99 0.01 120.2); /* Text on success. */
+  --on-warning: oklch(0.22 0.04 67); /* Text on warning. */
+  --on-danger: oklch(0.99 0.01 120.2); /* Text on danger. */
+  --focus: oklch(0.48 0.1242 263); /* Focus ring: solid 2px, 3px off the control. Clears 3:1 on every pane, on the ground and over the blobs. */
+  --scrim: rgba(5, 22, 13, 0.5); /* The veil behind a dialog. */
+  --panel-fill: var(--surface-2); /* Panel material, fill. */
+  --panel-edge: var(--rim); /* Panel material, edge: the 1px leaf rim. */
+  --panel-highlight: var(--glow); /* Panel material, highlight: the inner glow. */
+  --section-fill: var(--surface-3); /* Section material, fill. */
+  --section-edge: var(--rim); /* Section material, edge: the 1px leaf rim. */
+  --section-highlight: var(--glow); /* Section material, highlight: the inner glow. */
+  --card-fill: var(--surface-1); /* Card material, fill. */
+  --card-edge: var(--rim); /* Card material, edge: the 1px leaf rim. */
+  --card-highlight: var(--glow); /* Card material, highlight: the inner glow. */
+  --control-fill: var(--surface-1); /* Control material, fill. */
+  --control-edge: var(--rim-control); /* Control material, edge: the solved leaf rim. */
+  --control-highlight: var(--glow); /* Control material, highlight: the inner glow. */
+  --titlebar-fill: oklch(0.944 0.032 120.2); /* Title bar material, fill: a slightly deeper strip of the panel. */
+  --titlebar-edge: var(--border-strong); /* Title bar material, edge: the wavy divider under the bar. */
+  --titlebar-highlight: var(--glow); /* Title bar material, highlight: the inner glow. */
+  --well-fill: var(--surface-1); /* The inside of inputs, textareas, selects, unchecked boxes and radios. */
+  --tooltip-fill: var(--text); /* Tooltip pane: the text colour, inverted. */
+  --tooltip-text: var(--surface-1); /* Text on tooltip-fill. */
+  --shadow-panel: 0 12px 32px rgba(12, 92, 60, 0.25); /* Panel material, shadow: diffuse and leaf green, 0 12px 32px at alpha 0.25. Panels, the navigation bar, toasts, dialogs. */
+  --shadow-card: 0 8px 24px rgba(12, 92, 60, 0.22); /* Card material, shadow. Cards, and buttons on hover. */
+  --shadow-control: 0 4px 12px rgba(12, 92, 60, 0.22); /* Control material, shadow. Buttons at rest, checked boxes, thumbs, the selected segment and tab. */
+  --shadow-titlebar: 0 8px 14px -10px rgba(12, 92, 60, 0.3); /* Title bar material, shadow: a soft shade tucked under the bar. */
+  --shadow-pressed: inset 0 2px 8px rgba(12, 92, 60, 0.3); /* The pressed state and the inside of wells and tracks. */
+  --glow-panel: inset 0 0 28px rgba(252, 255, 245, 0.6); /* The inner glow on panels, always paired with shadow-panel. */
+  --glow-card: inset 0 0 20px rgba(252, 255, 245, 0.6); /* The inner glow on cards, always paired with shadow-card. */
+  --glow-control: inset 0 0 6px rgba(252, 255, 245, 0.6); /* The inner glow on controls, always paired with shadow-control. */
+}
+[data-theme="dark"] {
+  --bg: oklch(0.22 0.022 120.2);
+  --env-ground: oklch(0.22 0.022 120.2);
+  --env-blob-1: rgba(30, 43, 68, 0.9);
+  --env-blob-2: rgba(63, 37, 66, 0.5);
+  --env-blob-3: rgba(25, 38, 63, 0.6);
+  --surface-1: oklch(0.255 0.02 120.2);
+  --surface-2: oklch(0.285 0.022 120.2);
+  --surface-3: oklch(0.315 0.024 120.2);
+  --border: oklch(0.4 0.04 160.1);
+  --border-strong: oklch(0.596 0.05 160.1);
+  --leaf: oklch(0.72 0.1 160.1);
+  --rim: oklch(0.44 0.06 160.1);
+  --rim-control: oklch(0.62 0.07 160.1);
+  --grain-ink: oklch(0.86 0.04 160.1);
+  --glow: rgba(90, 141, 114, 0.14);
+  --text: oklch(0.95 0.02 160.1);
+  --text-secondary: oklch(0.85 0.02 160.1);
+  --text-muted: oklch(0.74 0.02 160.1);
+  --primary-bright: oklch(0.558 0.1242 263);
+  --primary: oklch(0.513 0.1242 263);
+  --primary-strong: oklch(0.453 0.1242 263);
+  --primary-soft: oklch(0.34 0.0549 263);
+  --primary-ink: oklch(0.78 0.0993 263);
+  --accent: oklch(0.57 0.1179 323);
+  --accent-ink: oklch(0.78 0.0943 323);
+  --success: oklch(0.544 0.11 153);
+  --success-ink: oklch(0.78 0.088 153);
+  --warning: oklch(0.8 0.12 67);
+  --warning-ink: oklch(0.78 0.096 67);
+  --danger: oklch(0.56 0.15 19);
+  --danger-ink: oklch(0.78 0.12 19);
+  --on-primary: oklch(0.99 0.01 120.2);
+  --on-primary-strong: var(--on-primary);
+  --on-primary-soft: oklch(0.9 0.0483 263);
+  --on-accent: oklch(0.99 0.01 120.2);
+  --on-success: oklch(0.99 0.01 120.2);
+  --on-warning: oklch(0.22 0.04 67);
+  --on-danger: oklch(0.99 0.01 120.2);
+  --focus: oklch(0.8 0.1 263);
+  --scrim: rgba(5, 22, 13, 0.5);
+  --panel-fill: var(--surface-1);
+  --panel-edge: var(--rim);
+  --panel-highlight: var(--glow);
+  --section-fill: var(--surface-1);
+  --section-edge: var(--rim);
+  --section-highlight: var(--glow);
+  --card-fill: var(--surface-2);
+  --card-edge: var(--rim);
+  --card-highlight: var(--glow);
+  --control-fill: var(--surface-3);
+  --control-edge: var(--rim-control);
+  --control-highlight: var(--glow);
+  --titlebar-fill: oklch(0.285 0.026 120.2);
+  --titlebar-edge: var(--border-strong);
+  --titlebar-highlight: var(--glow);
+  --well-fill: var(--surface-1);
+  --tooltip-fill: var(--text);
+  --tooltip-text: var(--surface-1);
+  --shadow-panel: 0 12px 32px rgba(0, 1, 0, 0.25);
+  --shadow-card: 0 8px 24px rgba(0, 1, 0, 0.22);
+  --shadow-control: 0 4px 12px rgba(0, 1, 0, 0.22);
+  --shadow-titlebar: 0 8px 14px -10px rgba(0, 1, 0, 0.3);
+  --shadow-pressed: inset 0 2px 8px rgba(0, 1, 0, 0.3);
+  --glow-panel: inset 0 0 28px rgba(90, 141, 114, 0.14);
+  --glow-card: inset 0 0 20px rgba(90, 141, 114, 0.14);
+  --glow-control: inset 0 0 6px rgba(90, 141, 114, 0.14);
+}
+[data-theme="hybrid"] {
+  --bg: oklch(0.42 0.035 120.2);
+  --env-ground: oklch(0.42 0.035 120.2);
+  --env-blob-1: rgba(50, 64, 90, 0.9);
+  --env-blob-2: rgba(85, 58, 88, 0.5);
+  --env-blob-3: rgba(47, 61, 88, 0.6);
+  --surface-1: oklch(0.33 0.026 120.2);
+  --surface-2: oklch(0.355 0.027 120.2);
+  --surface-3: oklch(0.38 0.028 120.2);
+  --border: oklch(0.47 0.04 160.1);
+  --border-strong: oklch(0.66 0.05 160.1);
+  --leaf: oklch(0.78 0.09 160.1);
+  --rim: oklch(0.52 0.06 160.1);
+  --rim-control: oklch(0.7 0.07 160.1);
+  --grain-ink: oklch(0.9 0.03 160.1);
+  --glow: rgba(132, 177, 152, 0.14);
+  --text: oklch(0.975 0.014 160.1);
+  --text-secondary: oklch(0.9 0.014 160.1);
+  --text-muted: oklch(0.8 0.014 160.1);
+  --primary-bright: oklch(0.558 0.1242 263);
+  --primary: oklch(0.513 0.1242 263);
+  --primary-strong: oklch(0.453 0.1242 263);
+  --primary-soft: oklch(0.44 0.0599 263);
+  --primary-ink: oklch(0.85 0.0738 263);
+  --accent: oklch(0.57 0.1179 323);
+  --accent-ink: oklch(0.85 0.0766 323);
+  --success: oklch(0.544 0.11 153);
+  --success-ink: oklch(0.85 0.0715 153);
+  --warning: oklch(0.8 0.12 67);
+  --warning-ink: oklch(0.85 0.078 67);
+  --danger: oklch(0.56 0.15 19);
+  --danger-ink: oklch(0.85 0.0818 19);
+  --on-primary: oklch(0.99 0.01 120.2);
+  --on-primary-strong: var(--on-primary);
+  --on-primary-soft: oklch(0.94 0.0285 263);
+  --on-accent: oklch(0.99 0.01 120.2);
+  --on-success: oklch(0.99 0.01 120.2);
+  --on-warning: oklch(0.22 0.04 67);
+  --on-danger: oklch(0.99 0.01 120.2);
+  --focus: oklch(0.88 0.0584 263);
+  --scrim: rgba(5, 22, 13, 0.5);
+  --panel-fill: var(--surface-1);
+  --panel-edge: var(--rim);
+  --panel-highlight: var(--glow);
+  --section-fill: var(--surface-1);
+  --section-edge: var(--rim);
+  --section-highlight: var(--glow);
+  --card-fill: var(--surface-2);
+  --card-edge: var(--rim);
+  --card-highlight: var(--glow);
+  --control-fill: var(--surface-3);
+  --control-edge: var(--rim-control);
+  --control-highlight: var(--glow);
+  --titlebar-fill: oklch(0.358 0.032 120.2);
+  --titlebar-edge: var(--border-strong);
+  --titlebar-highlight: var(--glow);
+  --well-fill: var(--surface-1);
+  --tooltip-fill: var(--text);
+  --tooltip-text: var(--surface-1);
+  --shadow-panel: 0 12px 32px rgba(0, 13, 5, 0.25);
+  --shadow-card: 0 8px 24px rgba(0, 13, 5, 0.22);
+  --shadow-control: 0 4px 12px rgba(0, 13, 5, 0.22);
+  --shadow-titlebar: 0 8px 14px -10px rgba(0, 13, 5, 0.3);
+  --shadow-pressed: inset 0 2px 8px rgba(0, 13, 5, 0.3);
+  --glow-panel: inset 0 0 28px rgba(132, 177, 152, 0.14);
+  --glow-card: inset 0 0 20px rgba(132, 177, 152, 0.14);
+  --glow-control: inset 0 0 6px rgba(132, 177, 152, 0.14);
+}
+:root {
+  --space-1: 4px; /* Gap between nav links; small nudges. */
+  --space-2: 8px; /* Label to control; caption to specimen. */
+  --space-3: 12px; /* Row padding; gap between dialog buttons. */
+  --space-4: 16px; /* Row and toast padding; gap inside a title bar. */
+  --space-5: 24px; /* Card padding (vertical); button padding (horizontal); gap between fields. */
+  --space-6: 32px; /* Panel and card padding (horizontal); gap between cards. */
+  --space-7: 48px; /* Gap between page sections. */
+  --space-8: 64px; /* Page margins on wide screens. */
+  --space-9: 96px; /* Space above a hero. */
+  --radius-pill: 999px; /* Only the truly round things: radios, switches, slider tracks and thumbs, icon buttons, the Prism trigger and chips. */
+  --shape-panel: 28px 36px 24px 40px / 32px 26px 38px 24px; /* Panels. Eight different radii, so no two corners match. */
+  --shape-panel-2: 52px 24px 40px 18px / 22px 46px 20px 44px; /* Every second panel, and the navigation bar. */
+  --shape-panel-3: 18px 56px 26px 44px / 48px 20px 40px 22px; /* Every third panel, dialogs, and the Prism panel body. */
+  --shape-card: 18px 30px 14px 34px / 26px 14px 32px 12px; /* Cards, toasts, textareas: the same idea, smaller. */
+  --shape-card-2: 34px 14px 30px 12px / 12px 30px 14px 34px; /* The second card, toast or textarea in a run. */
+  --shape-card-3: 12px 36px 22px 28px / 32px 12px 26px 16px; /* The third in a run, and every second section. */
+  --shape-card-4: 26px 20px 38px 10px / 14px 34px 12px 28px; /* The fourth in a run. */
+  --shape-control: 20px 32px 14px 28px / 26px 14px 30px 18px; /* Controls: buttons, inputs, tabs, badges, nav links. A pebble, not a perfect pill. */
+  --shape-control-2: 32px 14px 28px 18px / 14px 28px 16px 30px; /* The second control in a run, and every segment track. */
+  --shape-control-3: 14px 24px 22px 36px / 30px 20px 24px 14px; /* The third control in a run, and every select. */
+  --shape-control-4: 34px 20px 14px 24px / 16px 26px 18px 28px; /* The fourth control in a run, and full-width buttons. */
+  --shape-small: 8px 14px 6px 15px / 12px 6px 14px 8px; /* Checkboxes, list rows, tooltips. */
+  --shape-small-2: 14px 6px 13px 8px / 6px 13px 8px 14px; /* The second small shape in a run. */
+  --shape-small-3: 5px 12px 15px 9px / 13px 8px 9px 15px; /* The third small shape in a run. */
+  --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-display: italic 400 48.83px/1.1 var(--font-serif); /* One per page: the hero line. Italic, so it reads as written. */
+  --text-heading-1: italic 400 39.06px/1.15 var(--font-serif); /* Page titles. Italic. */
+  --text-heading-2: italic 400 31.25px/1.2 var(--font-serif); /* Section titles on the ground. Italic. */
+  --text-heading-3: italic 400 25px/1.25 var(--font-serif); /* Card titles and the Prism title. Italic. */
+  --text-title: italic 400 20px/1.3 var(--font-serif); /* Title bars, section headings, the brand in the navigation bar. Italic, and never smaller than body. */
+  --text-body-large: 400 20px/1.6 var(--font-serif); /* Lead paragraphs. */
+  --text-body: 400 16px/1.6 var(--font-serif); /* Body copy, table cells, inputs. */
+  --text-label: 700 16px/1.6 var(--font-serif); /* Field labels, buttons, tabs, table headers. Upright bold. */
+  --text-small: 400 12.8px/1.6 var(--font-serif); /* Hints, captions, badges, the labels in the Prism panel. */
+  --text-readout: 400 13px/1.6 var(--font-mono); /* Numeric readouts with tabular figures: the Prism hue value. */
+}
+.display {
+  font-family: var(--font-serif);
+  font-size: 48.83px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.heading-1 {
+  font-family: var(--font-serif);
+  font-size: 39.06px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.heading-2 {
+  font-family: var(--font-serif);
+  font-size: 31.25px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.heading-3 {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.body-large {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-serif);
+  font-size: 12.8px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.readout {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}

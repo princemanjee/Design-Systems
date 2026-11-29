@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script><meta charset="utf-8"><title>Table preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(D.Table, { caption: 'Arrivals', selectable: true, selectedIndex: 4, rowStates: ['rest', 'hover', 'pressed', 'focus', 'selected', 'disabled'],
+      columns: [{ key: 'guest', label: 'Guest' }, { key: 'suite', label: 'Suite' }, { key: 'state', label: 'State', render: function (r) { return r.state; } }, { key: 'nights', label: 'Nights', numeric: true }],
+      rows: [
+        { guest: 'Rest: Eleanor Vance', suite: 'Tower', state: 'Confirmed', nights: 2 },
+        { guest: 'Hover: Julian Ash', suite: 'Garden', state: 'Confirmed', nights: 3 },
+        { guest: 'Pressed: Mira Lowe', suite: 'Penthouse', state: 'Held', nights: 1 },
+        { guest: 'Focus: Theo Grant', suite: 'Tower', state: 'Awaiting deposit', nights: 4 },
+        { guest: 'Selected: Ada Moreau', suite: 'Garden', state: 'Confirmed', nights: 2 },
+        { guest: 'Disabled: Sol Reyes', suite: 'Library', state: 'Cancelled', nights: 0 }] }));
+</script>
+</body>
+</html>

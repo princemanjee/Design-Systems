@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=600 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tabs preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null, h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover (Amenities)', pressed: 'Pressed (Amenities)', focus: 'Focus (Amenities)', disabled: 'Disabled (Policies)', selected: 'Selected (Amenities)' }, render: function (s) { return h(D.Tabs, { 'aria-label': 'Suite details', hidePanels: true, forceIndex: 1, state: s === 'selected' ? undefined : s, defaultIndex: s === 'selected' ? 1 : 0, tabs: [{ label: 'Overview' }, { label: 'Amenities' }, { label: 'Policies', disabled: s === 'disabled' }] }); } }), h('h3', { className: 'cm-variant-title' }, "Working tabs"), h(D.Tabs, { 'aria-label': 'Suite', tabs: [{ label: 'Overview', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Ninety square metres above the garden, with a private terrace.') }, { label: 'Amenities', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Steam room, cellar access, a butler on call.') }, { label: 'Policies', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Check-in from three. Quiet hours after eleven.') }] })));
+</script>
+</body>
+</html>

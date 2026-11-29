@@ -1,0 +1,147 @@
+{
+  "manifestVersion": 3,
+  "name": "Organic",
+  "namespace": "Organic",
+  "files": [
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/Checkbox/README.md",
+    "components/Dialog/README.md",
+    "components/ListRow/README.md",
+    "components/NavigationBar/README.md",
+    "components/Panel/README.md",
+    "components/Prism/README.md",
+    "components/Radio/README.md",
+    "components/Section/README.md",
+    "components/SegmentedControl/README.md",
+    "components/Select/README.md",
+    "components/Showcase/README.md",
+    "components/Slider/README.md",
+    "components/Switch/README.md",
+    "components/Table/README.md",
+    "components/Tabs/README.md",
+    "components/TextInput/README.md",
+    "components/Textarea/README.md",
+    "components/Toast/README.md",
+    "components/Tooltip/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Badge",
+      "group": "Status",
+      "summary": "One or two words of status in a small pill with the leaf rim."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "A pebble with the 1px leaf rim and the inner glow: one of the four uneven shape-control shapes, so a row of buttons never repeats a shape."
+    },
+    {
+      "name": "Card",
+      "group": "Surfaces",
+      "summary": "An opaque pane on card-fill with the uneven shape-card corners, the 1px leaf rim, shadow-card with glow-card, and a faint fibre."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Forms",
+      "summary": "A 24px box with uneven shape-small corners and the leaf rim; checked, it fills with primary and takes a tick in on-primary."
+    },
+    {
+      "name": "Dialog",
+      "group": "Overlays",
+      "summary": "A panel with a title bar, centred on the scrim."
+    },
+    {
+      "name": "ListRow",
+      "group": "Data",
+      "summary": "A row inside a card: a main line, an optional muted second line, and a right-hand value."
+    },
+    {
+      "name": "NavigationBar",
+      "group": "Navigation",
+      "summary": "A pill bar on the panel material."
+    },
+    {
+      "name": "Panel",
+      "group": "Surfaces",
+      "summary": "The largest pane: uneven corners from shape-panel, shape-panel-2 or shape-panel-3 in turn, the 1px leaf rim, shadow-panel with glow-panel, and a faint fibre."
+    },
+    {
+      "name": "Prism",
+      "group": "Theme",
+      "summary": "The live theme control shared by the whole family."
+    },
+    {
+      "name": "Radio",
+      "group": "Forms",
+      "summary": "A 24px disc with the leaf rim; selected, it fills with primary and takes a dot in on-primary."
+    },
+    {
+      "name": "Section",
+      "group": "Surfaces",
+      "summary": "A quiet grouping inside a panel: a pane on section-fill with the 1px leaf rim and no shadow of its own."
+    },
+    {
+      "name": "SegmentedControl",
+      "group": "Navigation",
+      "summary": "A pill track holding two to four choices."
+    },
+    {
+      "name": "Select",
+      "group": "Forms",
+      "summary": "A native select inside the pill well, with a drawn chevron."
+    },
+    {
+      "name": "Showcase",
+      "group": "Pages",
+      "summary": "The whole system on one page: a composed screen (navigation bar, hero panel, three cards, a form and a table), then the tokens, then every component in every s…",
+      "page": true
+    },
+    {
+      "name": "Slider",
+      "group": "Forms",
+      "summary": "A native range input: an 8px pill track that fills with primary up to the value, and a round thumb in on-primary with the leaf rim."
+    },
+    {
+      "name": "Switch",
+      "group": "Forms",
+      "summary": "A pill track with a thumb in on-primary."
+    },
+    {
+      "name": "Table",
+      "group": "Data",
+      "summary": "A plain table inside a card."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Pill tabs over a wavy divider."
+    },
+    {
+      "name": "TextInput",
+      "group": "Forms",
+      "summary": "A pebble-shaped well with the leaf rim."
+    },
+    {
+      "name": "Textarea",
+      "group": "Forms",
+      "summary": "The text input's taller sibling: same well and rim, with the uneven shape-card corners instead of a pill."
+    },
+    {
+      "name": "Toast",
+      "group": "Overlays",
+      "summary": "A card pane on shadow-panel that reports what just happened."
+    },
+    {
+      "name": "Tooltip",
+      "group": "Overlays",
+      "summary": "A small inverted pane (tooltip-fill with tooltip-text) with the uneven shape-small corners and the leaf rim."
+    }
+  ],
+  "assetGroups": []
+}

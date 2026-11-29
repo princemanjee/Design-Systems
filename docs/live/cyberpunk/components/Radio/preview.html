@@ -1,0 +1,12 @@
+<!-- @dsCard group="Inputs" height=210 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Radio preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.Cyberpunk, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover', pressed: 'Pressed', focus: 'Focus', disabled: 'Disabled', selected: 'Selected (checked)' }, render: function (s) { return h(D.Radio, { name: 'r-' + s, label: 'Express lane', state: s }); } }));
+</script>
+</body>
+</html>

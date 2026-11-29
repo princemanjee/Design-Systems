@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script><meta charset="utf-8"><title>Tabs preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.Cyberpunk, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null, h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover (Routes)', pressed: 'Pressed (Routes)', focus: 'Focus (Routes)', disabled: 'Disabled (Logs)', selected: 'Selected (Routes)' }, render: function (s) { return h(D.Tabs, { 'aria-label': 'Courier', hidePanels: true, forceIndex: 1, state: s === 'selected' ? undefined : s, defaultIndex: s === 'selected' ? 1 : 0, tabs: [{ label: 'Live' }, { label: 'Routes' }, { label: 'Logs', disabled: s === 'disabled' }] }); } }), h('h3', { className: 'cm-variant-title' }, "Working tabs"), h(D.Tabs, { 'aria-label': 'Courier', tabs: [{ label: 'Live', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Vanta-7 is two blocks from the drop.') }, { label: 'Routes', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Three routes cleared for tonight.') }, { label: 'Logs', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Last sync 00:42.') }] })));
+</script>
+</body>
+</html>

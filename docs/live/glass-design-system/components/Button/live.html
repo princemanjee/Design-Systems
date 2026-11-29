@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script><meta charset="utf-8"><title>Button — preview</title><style>body{padding:20px;min-height:0}.r{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.sw{display:flex;flex-direction:column;gap:6px;font:var(--type-caption);color:var(--text-secondary);width:92px}.sw i{display:block;height:56px;border-radius:var(--radius-md);border:1px solid var(--glass-edge);box-shadow:var(--glass-highlight)}.sw code{color:var(--text-muted);font-size:11px}.m{font:var(--type-caption);color:var(--text-muted);font-family:var(--font-mono)}</style><style>.gl-force-hover.gl-btn{background:var(--control-fill-hover)}.gl-force-hover.gl-btn--primary{background:var(--primary-strong)}.gl-force-focus{outline:2px solid var(--focus-ring);outline-offset:2px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+const { Button } = window.GlassDesignSystem_6bca8c;
+const L = ({ children }) => /* @__PURE__ */ React.createElement("span", { className: "m", style: { width: 64, flex: "none" } }, children);
+const Row = ({ label, children }) => /* @__PURE__ */ React.createElement("div", { className: "r", style: { alignItems: "center", marginBottom: 12 } }, /* @__PURE__ */ React.createElement(L, null, label), children);
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Row, { label: "Variant" }, /* @__PURE__ */ React.createElement(Button, { variant: "primary" }, "Primary"), /* @__PURE__ */ React.createElement(Button, null, "Secondary"), /* @__PURE__ */ React.createElement(Button, { variant: "ghost" }, "Ghost"), /* @__PURE__ */ React.createElement(Button, { variant: "danger" }, "Danger")), /* @__PURE__ */ React.createElement(Row, { label: "Size" }, /* @__PURE__ */ React.createElement(Button, { variant: "primary", size: "sm" }, "Small"), /* @__PURE__ */ React.createElement(Button, { variant: "primary" }, "Medium"), /* @__PURE__ */ React.createElement(Button, { variant: "primary", size: "lg" }, "Large")), /* @__PURE__ */ React.createElement(Row, { label: "Hover" }, /* @__PURE__ */ React.createElement(Button, { variant: "primary", className: "gl-force-hover" }, "Primary"), /* @__PURE__ */ React.createElement(Button, { className: "gl-force-hover" }, "Secondary")), /* @__PURE__ */ React.createElement(Row, { label: "Focus" }, /* @__PURE__ */ React.createElement(Button, { variant: "primary", className: "gl-force-focus" }, "Primary"), /* @__PURE__ */ React.createElement(Button, { className: "gl-force-focus" }, "Secondary")), /* @__PURE__ */ React.createElement(Row, { label: "Selected" }, /* @__PURE__ */ React.createElement(Button, { selected: true }, "Selected"), /* @__PURE__ */ React.createElement(Button, { selected: false }, "Not selected")), /* @__PURE__ */ React.createElement(Row, { label: "Disabled" }, /* @__PURE__ */ React.createElement(Button, { variant: "primary", disabled: true }, "Primary"), /* @__PURE__ */ React.createElement(Button, { disabled: true }, "Secondary"), /* @__PURE__ */ React.createElement(Button, { variant: "danger", disabled: true }, "Danger"))));
+</script>
+</body>
+</html>

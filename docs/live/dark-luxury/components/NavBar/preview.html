@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=530 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>NavBar preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null, h(D.NavBar, { brand: 'Maison Noir', items: [{ label: 'Suites', current: true }, { label: 'Dining' }, { label: 'Spa' }, { label: 'Journal' }], end: h(D.Button, { variant: 'primary', size: 'sm' }, 'Reserve') }), h('h3', { className: 'cm-variant-title' }, "Link states"), h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover', pressed: 'Pressed', focus: 'Focus', disabled: 'Disabled', selected: 'Selected (current page)' }, render: function (s) { return h(D.NavBar, { brand: 'MN', forceIndex: 0, state: s, items: [{ label: 'Suites', current: s === 'selected', disabled: s === 'disabled' }] }); } })));
+</script>
+</body>
+</html>

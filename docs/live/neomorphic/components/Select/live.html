@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script>
+<meta charset="utf-8">
+<title>Select preview</title>
+<style>
+html,body{margin:0;min-height:100%}
+.pv{padding:32px;display:flex;flex-wrap:wrap;gap:24px 28px;align-items:flex-start}
+.pv-grid{display:grid;gap:22px 26px;align-items:start}
+.pv-col{display:flex;flex-direction:column;gap:22px;align-items:flex-start;width:100%}
+.pv-row{display:flex;flex-wrap:wrap;gap:24px 28px;align-items:center}
+.pv-cell{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:0}
+.pv-cap{font:500 12px/1.3 var(--font-body);color:var(--text-muted);align-self:center}
+.pv-cell > .pv-cap{align-self:flex-start}
+</style>
+</head>
+<body class="neo-env">
+<div id="root" class="pv neo-page"></div>
+<script>
+var N=window.Neomorphic,h=React.createElement,PFX="neo";
+function cell(c,el){return h('div',{className:'pv-cell'},h('span',{className:'pv-cap'},c),el);}
+function render(el){ReactDOM.createRoot(document.getElementById('root')).render(el);}
+var o=['Design review','Research synthesis','Launch checklist'];
+render(h('div',{className:'pv-grid',style:{gridTemplateColumns:'repeat(4,230px)'}},
+  cell('Rest',h(N.Select,{label:'Project',options:o})),
+  cell('Hover',h(N.Select,{label:'Project',options:o,state:'hover'})),
+  cell('Focus',h(N.Select,{label:'Project',options:o,state:'focus',defaultValue:o[1]})),
+  cell('Disabled',h(N.Select,{label:'Project',options:o,disabled:true}))));
+</script>
+</body>
+</html>

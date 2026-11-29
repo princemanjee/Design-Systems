@@ -1,0 +1,228 @@
+{
+  "manifestVersion": 3,
+  "name": "Glass Design System",
+  "namespace": "GlassDesignSystem_6bca8c",
+  "files": [
+    "assets/notes/COMPONENTS.md",
+    "assets/notes/MIGRATION-REPORT.md",
+    "assets/notes/SKILL.from-standalone.md",
+    "components/Badge/Badge.d.ts",
+    "components/Badge/README.md",
+    "components/Button/Button.d.ts",
+    "components/Button/README.md",
+    "components/Card/Card.d.ts",
+    "components/Card/README.md",
+    "components/Checkbox/Checkbox.d.ts",
+    "components/Checkbox/README.md",
+    "components/Dialog/Dialog.d.ts",
+    "components/Dialog/README.md",
+    "components/Input/Input.d.ts",
+    "components/Input/README.md",
+    "components/ListRow/ListRow.d.ts",
+    "components/ListRow/README.md",
+    "components/NavBar/NavBar.d.ts",
+    "components/NavBar/README.md",
+    "components/Panel/Panel.d.ts",
+    "components/Panel/README.md",
+    "components/PrismPanel/PrismPanel.d.ts",
+    "components/PrismPanel/README.md",
+    "components/Radio/README.md",
+    "components/Radio/Radio.d.ts",
+    "components/Section/README.md",
+    "components/Section/Section.d.ts",
+    "components/SegmentedControl/README.md",
+    "components/SegmentedControl/SegmentedControl.d.ts",
+    "components/Select/README.md",
+    "components/Select/Select.d.ts",
+    "components/Slider/README.md",
+    "components/Slider/Slider.d.ts",
+    "components/Switch/README.md",
+    "components/Switch/Switch.d.ts",
+    "components/Table/README.md",
+    "components/Table/Table.d.ts",
+    "components/Tabs/README.md",
+    "components/Tabs/Tabs.d.ts",
+    "components/Textarea/README.md",
+    "components/Textarea/Textarea.d.ts",
+    "components/Toast/README.md",
+    "components/Toast/Toast.d.ts",
+    "components/Tooltip/README.md",
+    "components/Tooltip/Tooltip.d.ts",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "components/prism/prism-boot.js",
+    "tokens.css",
+    "ui_kits/showcase/Dashboard.jsx",
+    "ui_kits/showcase/Home.jsx",
+    "ui_kits/showcase/Kyc.jsx",
+    "ui_kits/showcase/Library.jsx",
+    "ui_kits/showcase/README.md",
+    "ui_kits/showcase/index.html"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Glass button for actions; one primary per view, secondary glass chips for the rest."
+    },
+    {
+      "name": "Badge",
+      "group": "Feedback",
+      "summary": "Small status or count label."
+    },
+    {
+      "name": "Dialog",
+      "group": "Feedback",
+      "summary": "Modal dialog on a blurred scrim, for decisions that block the page."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "Transient confirmation or alert."
+    },
+    {
+      "name": "Tooltip",
+      "group": "Feedback",
+      "summary": "Short hint shown on hover or keyboard focus of its child."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Forms",
+      "summary": "Checkbox for independent on/off choices."
+    },
+    {
+      "name": "Field"
+    },
+    {
+      "name": "Input",
+      "group": "Forms",
+      "summary": "Single-line text input with optional label, hint and error."
+    },
+    {
+      "name": "Radio",
+      "group": "Forms",
+      "summary": "Radio for one choice from a short list; group with a shared name."
+    },
+    {
+      "name": "SegmentedControl",
+      "group": "Forms",
+      "summary": "Radio group drawn as one glass track; the selected segment carries the three-stop primary gradient with white text."
+    },
+    {
+      "name": "Select",
+      "group": "Forms",
+      "summary": "Native select styled as a glass control."
+    },
+    {
+      "name": "Slider",
+      "group": "Forms",
+      "summary": "Range slider with a filled track and an 18px white thumb ringed in primary."
+    },
+    {
+      "name": "Switch",
+      "group": "Forms",
+      "summary": "Switch for settings that apply immediately."
+    },
+    {
+      "name": "Textarea",
+      "group": "Forms",
+      "summary": "Multi-line text input with optional label, hint and error."
+    },
+    {
+      "name": "NavBar",
+      "group": "Navigation",
+      "summary": "Top navigation bar: a floating glass strip with brand, links and actions."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Tabs for switching between sibling views inside a panel or page."
+    },
+    {
+      "name": "PrismTheme"
+    },
+    {
+      "name": "PrismPanel",
+      "group": "Prism",
+      "summary": "The Prism control panel: the live theme control every Glass page carries (mode, mixing model, hue, contrast, swatches, palettes, reset)."
+    },
+    {
+      "name": "Card",
+      "group": "Surfaces",
+      "summary": "Glass card: the panel veil at a higher alpha, for grouped content inside a page or panel."
+    },
+    {
+      "name": "ListRow",
+      "group": "Surfaces",
+      "summary": "A row in a list: title, optional subtitle, leading and trailing slots."
+    },
+    {
+      "name": "Panel",
+      "group": "Surfaces",
+      "summary": "The main frosted pane, with an optional glass title bar."
+    },
+    {
+      "name": "Section",
+      "group": "Surfaces",
+      "summary": "Unframed page section: heading, description and content, separated from siblings by a hairline."
+    },
+    {
+      "name": "Table",
+      "group": "Surfaces",
+      "summary": "Data table on a glass card with hairline rows."
+    },
+    {
+      "name": "BrandName",
+      "group": "Brand"
+    },
+    {
+      "name": "BrandPrismMark",
+      "group": "Brand"
+    },
+    {
+      "name": "ColorsHue"
+    },
+    {
+      "name": "ColorsModes",
+      "group": "Colors"
+    },
+    {
+      "name": "ColorsPrimary",
+      "group": "Colors"
+    },
+    {
+      "name": "MaterialsEdge",
+      "group": "Materials"
+    },
+    {
+      "name": "MaterialsEnvironment",
+      "group": "Materials"
+    },
+    {
+      "name": "MaterialsShadow",
+      "group": "Materials"
+    },
+    {
+      "name": "MaterialsSurfaces",
+      "group": "Materials"
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "notes"
+    }
+  ]
+}

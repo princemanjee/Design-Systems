@@ -1,0 +1,13 @@
+<!-- @dsCard group="Feedback" height=284 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dialog — preview</title><style>body{padding:20px;min-height:0}.r{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.sw{display:flex;flex-direction:column;gap:6px;font:var(--type-caption);color:var(--text-secondary);width:92px}.sw i{display:block;height:56px;border-radius:var(--radius-md);border:1px solid var(--glass-edge);box-shadow:var(--glass-highlight)}.sw code{color:var(--text-muted);font-size:11px}.m{font:var(--type-caption);color:var(--text-muted);font-family:var(--font-mono)}</style><style>.gl-force-hover.gl-btn{background:var(--control-fill-hover)}.gl-force-hover.gl-btn--primary{background:var(--primary-strong)}.gl-force-focus{outline:2px solid var(--focus-ring);outline-offset:2px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+const { Dialog, Button } = window.GlassDesignSystem_6bca8c;
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Dialog, { inline: true, title: "Delete this document?", onClose: () => {
+}, footer: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Button, null, "Cancel"), /* @__PURE__ */ React.createElement(Button, { variant: "danger" }, "Delete")) }, "This removes the file from your application. It cannot be undone.")));
+</script>
+</body>
+</html>

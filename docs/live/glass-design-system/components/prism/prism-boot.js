@@ -1,0 +1,2 @@
+/* Load synchronously in <head> to restore the saved Prism state before first paint. */
+(function(){try{var s=JSON.parse(localStorage.getItem('glass-prism-state')||'null');if(!s||!s.applied)return;var r=document.documentElement,a=s.applied;for(var k in a.attrs){if(a.attrs[k]==null)r.removeAttribute(k);else r.setAttribute(k,a.attrs[k]);}for(var v in a.vars)r.style.setProperty(v,a.vars[v]);}catch(e){}})();

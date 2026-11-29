@@ -1,0 +1,20 @@
+:root{
+--font-sans:"Segoe UI Variable Text","Segoe UI","Open Sans",system-ui,sans-serif;
+--font-display:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI","Open Sans",system-ui,sans-serif;
+--font-mono:ui-monospace,monospace;
+/* Scale ratio 1.25 from 1rem; sm is the half step. */
+--text-xs:.8rem;--text-sm:.894rem;--text-base:1rem;--text-lg:1.25rem;--text-xl:1.563rem;--text-2xl:1.953rem;--text-3xl:2.441rem;--text-4xl:3.052rem;--text-5xl:3.815rem;
+--weight-regular:400;--weight-medium:500;--weight-display:600;
+--leading-body:1.5;--leading-display:1.15;--leading-ui:1.25;
+--tracking-display:-.01em;
+--type-display:var(--weight-display) var(--text-4xl)/var(--leading-display) var(--font-display);
+--type-h1:var(--weight-display) var(--text-3xl)/var(--leading-display) var(--font-display);
+--type-h2:var(--weight-display) var(--text-2xl)/var(--leading-display) var(--font-display);
+--type-h3:var(--weight-display) var(--text-xl)/var(--leading-display) var(--font-display);
+--type-title:var(--weight-display) var(--text-lg)/var(--leading-ui) var(--font-sans);
+--type-body:var(--weight-regular) var(--text-base)/var(--leading-body) var(--font-sans);
+--type-body-sm:var(--weight-regular) var(--text-sm)/var(--leading-body) var(--font-sans);
+--type-label:var(--weight-display) var(--text-sm)/var(--leading-ui) var(--font-sans);
+--type-caption:var(--weight-regular) var(--text-xs)/var(--leading-body) var(--font-sans);
+--type-mono:var(--weight-regular) var(--text-sm)/var(--leading-body) var(--font-mono);
+}

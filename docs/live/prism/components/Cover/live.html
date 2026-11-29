@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script>
+<meta charset="utf-8">
+<title>Prism cover</title>
+<style>
+html,body{margin:0;height:100%}
+body{background:var(--bg);overflow:hidden}
+.cv{position:relative;width:960px;height:288px;overflow:hidden;background:var(--bg)}
+.cv svg{position:absolute;inset:0}
+.b-primary{fill:var(--primary)}.b-accent{fill:var(--accent)}.b-text{fill:var(--text)}.b-soft{fill:var(--primary-soft)}.b-s3{fill:var(--surface-3)}
+.b-primary2{fill:var(--primary-strong)}
+.b-cut{fill:var(--bg)}.b-ring{fill:none;stroke:var(--surface-1);stroke-width:1.5}.b-rule{fill:none;stroke:var(--border-strong);stroke-width:1}
+.b-pside-top{fill:var(--primary-hover)}.b-pside-left{fill:var(--primary-strong)}
+.b-aside-top{fill:var(--accent)}.b-aside-left{fill:var(--text-2)}
+.b-tside-top{fill:var(--text-2)}.b-tside-left{fill:var(--text-muted)}
+.b-sside-top{fill:var(--surface-3)}.b-sside-left{fill:var(--border-strong)}
+.b-aside-top{fill:var(--primary-soft)}
+.name{position:absolute;left:40px;bottom:36px;max-width:440px;margin:0}
+.name h1{margin:0;font-family:var(--font-display);font-weight:500;font-size:120px;line-height:0.92;color:var(--text)}
+.name p{margin:14px 0 0;font:400 14px/1.4 var(--font-body);color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="cv">
+<svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+<!-- blocks: primary triangle 260 wide, accent band, primary-soft band, text (ink) slab, accent-tint band
+     arrangement: one tall prism with a strip of unequal bands leaving its right face and bleeding off the right edge
+     pattern: three hairline rules (the border token) crossing the bands (editorial serif row: Cormorant display, glass edges are hairlines)
+     steps: band heights 48, 32, 24 (space-7, space-6, space-5); slab radius radius-card 18 -->
+<rect class="b-text" x="500" y="-20" width="120" height="180" rx="18"/>
+<rect class="b-accent" x="720" y="112" width="260" height="48"/>
+<rect class="b-soft" x="720" y="160" width="260" height="32"/>
+<rect class="b-primary2" x="720" y="192" width="260" height="24"/>
+<path class="b-primary" d="M560 300 L700 20 L840 300 Z"/>
+<g class="b-rule"><path d="M600 236 H980"/><path d="M640 252 H980"/><path d="M680 268 H980"/></g>
+</svg>
+<div class="name"><h1>Prism</h1><p>Thick bevelled glass under two coloured lights: deep, wet and lit.</p></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,227 @@
+/* Neo Brutalist — generated from tokens.json */
+:root, [data-theme="light"] {
+  --background: oklch(0.97 0.026 95); /* Warm newsprint ground (light), dark newsprint (dark) or the L 0.40 dusk ground (hybrid). Carries the grid paper. */
+  --surface-1: oklch(0.995 0.008 95); /* Paper: opaque fill of panels, fields, nav and tables. */
+  --surface-2: oklch(0.935 0.03 95); /* Hover tint inside panels and lists. */
+  --surface-3: oklch(0.895 0.035 95); /* Pressed and disabled fill. */
+  --border: oklch(0.12 0 0); /* The ink. Every edge, the title bars, the selected fill. Holds 3:1 on every ground (4.5:1 at AAA). */
+  --border-strong: oklch(0.12 0 0); /* Same ink as border; kept as a separate role for the family contract. */
+  --text: oklch(0.12 0 0); /* Ink text on background, surface-1 and surface-2. */
+  --text-secondary: oklch(0.32 0 0); /* Secondary text on background, surface-1 and surface-2. */
+  --text-muted: oklch(0.44 0 0); /* Help text and captions on background, surface-1 and surface-2. */
+  --primary: oklch(0.68 0.168 263); /* Flat brand fill of cards and badges, L about 0.80 to 0.85 where the hue allows, always with on-primary ink text. */
+  --primary-strong: oklch(0.5 0.2 263); /* Brand colour dark enough to read as text and links on background, surface-1 and surface-2. */
+  --primary-soft: oklch(0.92 0.038 263); /* Selected field fill and panel highlight. Never a card fill. */
+  --accent: oklch(0.83 0.17 83); /* Flat fill of controls: buttons, checked boxes, switches, the selected segment and tab. Complement of the brand hue by default. */
+  --success: oklch(0.85 0.202 157); /* Success fill (hue 145 leaning toward the brand) with on-success ink text. */
+  --warning: oklch(0.76 0.173 63); /* Warning fill (hue 75 leaning toward the brand) with on-warning ink text. */
+  --danger: oklch(0.71 0.185 15); /* Danger fill (hue 27 leaning toward the brand) with on-danger ink text. */
+  --on-primary: oklch(0.12 0 0); /* Ink text on primary fills. */
+  --on-primary-strong: oklch(1 0 0); /* Text on a primary-strong fill: white or ink, whichever holds more contrast. */
+  --on-primary-soft: oklch(0.12 0 0); /* Text on primary-soft. */
+  --on-accent: oklch(0.12 0 0); /* Ink text on accent fills. */
+  --on-success: oklch(0.12 0 0); /* Text on a success fill. */
+  --on-warning: oklch(0.12 0 0); /* Text on a warning fill. */
+  --on-danger: oklch(0.12 0 0); /* Text on a danger fill. */
+  --focus: oklch(0.5 0.2 263); /* Focus outline: 3px solid, 3px offset; at least 3:1 on every ground. */
+  --scrim: oklch(0.12 0 0 / 0.55); /* Overlay behind dialogs. */
+  --shadow-ink: oklch(0.12 0 0); /* Colour of every hard offset shadow: ink in light and dark, near-black in hybrid. */
+  --env-line: oklch(0.12 0 0 / 0.3); /* Minor grid-paper line: ink at 30%, 24px pitch. */
+  --env-major: oklch(0.12 0 0 / 0.5); /* Major grid-paper line: ink at 50%, every fourth line (96px). */
+  --segment-bright: oklch(0.575 0.2 263); /* Prism only: first stop of the selected-segment gradient; white text holds 4.5:1 (7:1 at AAA). */
+  --segment: oklch(0.505 0.2 263); /* Prism only: middle stop of the selected-segment gradient. */
+  --segment-deep: oklch(0.435 0.2 263); /* Prism only: last stop of the selected-segment gradient. */
+  --panel-fill: var(--surface-1); /* Panel material fill: opaque paper. */
+  --panel-edge: var(--border); /* Panel material edge: 3px solid ink. */
+  --panel-highlight: var(--primary-soft); /* Panel material highlight: hover and active tint inside a panel. */
+  --card-fill: var(--primary); /* Card material fill: the flat brand colour. */
+  --card-edge: var(--border); /* Card material edge: 2px solid ink. */
+  --card-highlight: var(--accent); /* Selected card fill. */
+  --control-fill: var(--accent); /* Control material fill: the flat accent colour. */
+  --control-edge: var(--border); /* Control material edge: 2px solid ink. */
+  --control-highlight: var(--surface-1); /* Control highlight: paper, for secondary controls. */
+  --titlebar-fill: var(--border); /* Title bar material fill: solid ink. */
+  --titlebar-edge: var(--border); /* Title bar material edge. */
+  --titlebar-text: var(--background); /* Title bar text: the ground colour on ink. */
+  --titlebar-highlight: var(--accent); /* Title bar highlight for an active window. */
+  --panel-shadow: 6px 6px 0 oklch(0.12 0 0); /* Hard 6px 6px offset, no blur. */
+  --card-shadow: 4px 4px 0 oklch(0.12 0 0); /* Hard 4px 4px offset, no blur. */
+  --control-shadow: 4px 4px 0 oklch(0.12 0 0); /* Hard 4px 4px offset that appears on hover; the control moves into it when pressed. */
+  --titlebar-shadow: none; /* None. */
+}
+[data-theme="dark"] {
+  --background: oklch(0.18 0.015 95);
+  --surface-1: oklch(0.225 0.015 95);
+  --surface-2: oklch(0.27 0.017 95);
+  --surface-3: oklch(0.31 0.02 95);
+  --border: oklch(0.96 0.02 95);
+  --border-strong: oklch(0.96 0.02 95);
+  --text: oklch(0.96 0.02 95);
+  --text-secondary: oklch(0.84 0.02 95);
+  --text-muted: oklch(0.74 0.02 95);
+  --primary: oklch(0.68 0.168 263);
+  --primary-strong: oklch(0.82 0.089 263);
+  --primary-soft: oklch(0.32 0.07 263);
+  --accent: oklch(0.83 0.17 83);
+  --success: oklch(0.85 0.202 157);
+  --warning: oklch(0.76 0.173 63);
+  --danger: oklch(0.71 0.185 15);
+  --on-primary: oklch(0.12 0 0);
+  --on-primary-strong: oklch(0.12 0 0);
+  --on-primary-soft: oklch(0.96 0.02 95);
+  --on-accent: oklch(0.12 0 0);
+  --on-success: oklch(0.12 0 0);
+  --on-warning: oklch(0.12 0 0);
+  --on-danger: oklch(0.12 0 0);
+  --focus: oklch(0.82 0.089 263);
+  --scrim: oklch(0.05 0 0 / 0.72);
+  --shadow-ink: oklch(0.96 0.02 95);
+  --env-line: oklch(0.96 0.02 95 / 0.3);
+  --env-major: oklch(0.96 0.02 95 / 0.5);
+  --segment-bright: oklch(0.575 0.2 263);
+  --segment: oklch(0.505 0.2 263);
+  --segment-deep: oklch(0.435 0.2 263);
+  --panel-fill: var(--surface-1);
+  --panel-edge: var(--border);
+  --panel-highlight: var(--primary-soft);
+  --card-fill: var(--primary);
+  --card-edge: var(--border);
+  --card-highlight: var(--accent);
+  --control-fill: var(--accent);
+  --control-edge: var(--border);
+  --control-highlight: var(--surface-1);
+  --titlebar-fill: var(--border);
+  --titlebar-edge: var(--border);
+  --titlebar-text: var(--background);
+  --titlebar-highlight: var(--accent);
+  --panel-shadow: 6px 6px 0 oklch(0.96 0.02 95);
+  --card-shadow: 4px 4px 0 oklch(0.96 0.02 95);
+  --control-shadow: 4px 4px 0 oklch(0.96 0.02 95);
+}
+[data-theme="hybrid"] {
+  --background: oklch(0.4 0.04 263);
+  --surface-1: oklch(0.35 0.04 263);
+  --surface-2: oklch(0.31 0.04 263);
+  --surface-3: oklch(0.27 0.04 263);
+  --border: oklch(0.985 0.01 95);
+  --border-strong: oklch(0.985 0.01 95);
+  --text: oklch(0.985 0.01 95);
+  --text-secondary: oklch(0.9 0.015 95);
+  --text-muted: oklch(0.84 0.015 95);
+  --primary: oklch(0.68 0.168 263);
+  --primary-strong: oklch(0.9 0.048 263);
+  --primary-soft: oklch(0.5 0.08 263);
+  --accent: oklch(0.83 0.17 83);
+  --success: oklch(0.85 0.202 157);
+  --warning: oklch(0.76 0.173 63);
+  --danger: oklch(0.71 0.185 15);
+  --on-primary: oklch(0.12 0 0);
+  --on-primary-strong: oklch(0.12 0 0);
+  --on-primary-soft: oklch(0.985 0.01 95);
+  --on-accent: oklch(0.12 0 0);
+  --on-success: oklch(0.12 0 0);
+  --on-warning: oklch(0.12 0 0);
+  --on-danger: oklch(0.12 0 0);
+  --focus: oklch(0.9 0.048 263);
+  --scrim: oklch(0.08 0.01 263 / 0.66);
+  --shadow-ink: oklch(0.1 0.01 263);
+  --env-line: oklch(0.985 0.01 95 / 0.3);
+  --env-major: oklch(0.985 0.01 95 / 0.5);
+  --segment-bright: oklch(0.575 0.2 263);
+  --segment: oklch(0.505 0.2 263);
+  --segment-deep: oklch(0.435 0.2 263);
+  --panel-fill: var(--surface-1);
+  --panel-edge: var(--border);
+  --panel-highlight: var(--primary-soft);
+  --card-fill: var(--primary);
+  --card-edge: var(--border);
+  --card-highlight: var(--accent);
+  --control-fill: var(--accent);
+  --control-edge: var(--border);
+  --control-highlight: var(--surface-1);
+  --titlebar-fill: var(--border);
+  --titlebar-edge: var(--border);
+  --titlebar-text: var(--background);
+  --titlebar-highlight: var(--accent);
+  --panel-shadow: 6px 6px 0 oklch(0.1 0.01 263);
+  --card-shadow: 4px 4px 0 oklch(0.1 0.01 263);
+  --control-shadow: 4px 4px 0 oklch(0.1 0.01 263);
+}
+:root {
+  --space-1: 4px; /* Hairline gaps, badge padding. */
+  --space-2: 8px; /* Gap inside controls. */
+  --space-3: 12px; /* Gap between related fields. */
+  --space-4: 16px; /* Panel and card padding. */
+  --space-6: 24px; /* Layout pitch: the grid-paper cell and section gaps. */
+  --space-8: 32px; /* Gap between groups. */
+  --space-12: 48px; /* Gap between page sections. */
+  --space-16: 64px; /* Page margins on wide screens. */
+  --radius-0: 0px; /* Every panel, card, control, segment track and the Prism panel body. */
+  --radius-round: 9999px; /* Only the Prism trigger and swatch chips: the one constant mark of the family. */
+  --panel-edge-width: 3px; /* Panel, nav, table and dialog edge. */
+  --panel-offset: 6px; /* Panel hard shadow offset. */
+  --card-edge-width: 2px; /* Card edge. */
+  --card-offset: 4px; /* Card hard shadow offset. */
+  --control-edge-width: 2px; /* Control edge. */
+  --control-offset: 4px; /* Hover offset; also the press distance. */
+  --grid-pitch: 24px; /* Minor grid-paper line. */
+  --grid-major-pitch: 96px; /* Major grid-paper line. */
+  --font-display: Impact, "Arial Narrow Bold", "Franklin Gothic Demi Cond", "Arial Narrow", sans-serif;
+  --font-body: "Courier New", Courier, monospace;
+  --text-display: 900 67.34px/0.95 var(--font-display); /* Poster headline, one per view. */
+  --text-h1: 900 50.52px/0.95 var(--font-display); /* Page title. */
+  --text-h2: 900 37.9px/0.95 var(--font-display); /* Section title. */
+  --text-h3: 900 28.43px/0.95 var(--font-display); /* Card and panel titles. */
+  --text-lead: 400 21.33px/1.4 var(--font-body); /* Lead paragraph under a headline. */
+  --text-body: 400 16px/1.4 var(--font-body); /* Body copy, fields, tables. */
+  --text-small: 400 12px/1.4 var(--font-body); /* Captions, badges, help text. */
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 67.34px;
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+.h1 {
+  font-family: var(--font-display);
+  font-size: 50.52px;
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+.h2 {
+  font-family: var(--font-display);
+  font-size: 37.9px;
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+.h3 {
+  font-family: var(--font-display);
+  font-size: 28.43px;
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+.lead {
+  font-family: var(--font-body);
+  font-size: 21.33px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}

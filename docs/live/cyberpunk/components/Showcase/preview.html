@@ -1,0 +1,120 @@
+<!-- @dsCard group="Showcase" height=920 page subtitle="Tokens, every component, a composed screen and the Prism control panel" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Cyberpunk showcase</title>
+<style>
+  html, body { height: 100%; overflow: hidden; }
+  .sc-kicker { margin: 0 0 var(--space-2); font-size: 12px; color: var(--text-muted); }
+  .sc-stack { display: flex; flex-direction: column; gap: var(--space-5); }
+  .sc-shadows { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-5); }
+  .sc-shadow { height: 96px; background: var(--surface); display: grid; place-items: center; font-size: 12.8px; color: var(--text-secondary); }
+  .sc-env { height: 180px; border: 2px solid var(--card-line); background-color: var(--bg); background-image: linear-gradient(to top, var(--horizon-primary) 0%, var(--horizon-accent) 55%, oklch(0 0 0 / 0) 100%), repeating-linear-gradient(to bottom, var(--scanline) 0px, var(--scanline) 2px, oklch(0 0 0 / 0) 2px, oklch(0 0 0 / 0) 4px), repeating-linear-gradient(to bottom, var(--rule-line) 0px, var(--rule-line) 1px, oklch(0 0 0 / 0) 1px, oklch(0 0 0 / 0) 32px), repeating-linear-gradient(to right, var(--rule-line) 0px, var(--rule-line) 1px, oklch(0 0 0 / 0) 1px, oklch(0 0 0 / 0) 32px); background-size: 100% 25%, auto, auto, auto; background-position: bottom; background-repeat: no-repeat, repeat, repeat, repeat; }
+  .sc-screen { border: 2px solid var(--border); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); background: oklch(0 0 0 / 0.25); }
+</style>
+</head>
+<body>
+<div id="root" class="sc-app"></div>
+<script>
+  var D = window.Cyberpunk, h = React.createElement;
+  var COLORS = ['bg', 'surface', 'surface-raised', 'surface-sunken', 'border', 'border-strong', 'card-line',
+    'text', 'text-secondary', 'text-muted', 'link', 'focus', 'primary', 'primary-strong', 'primary-soft', 'on-primary', 'on-primary-soft',
+    'accent', 'on-accent', 'accent-soft', 'on-accent-soft', 'success', 'on-success', 'success-soft', 'on-success-soft', 'warning', 'on-warning', 'warning-soft', 'on-warning-soft',
+    'danger', 'danger-strong', 'on-danger', 'danger-soft', 'on-danger-soft', 'seg-bright', 'seg-mid', 'seg-deep', 'on-seg'];
+  var TYPE = [
+    ['Display', 'type-display', 61.04, 'display', 'Night shift', '0.02em'], ['Heading 1', 'type-h1', 48.83, 'display', 'Every run in the city', '0.02em'],
+    ['Heading 2', 'type-h2', 39.06, 'display', 'Tonight', '0.02em'], ['Heading 3', 'type-h3', 31.25, 'display', 'Dispatch vanta-7', '0.02em'],
+    ['Heading 4', 'type-h4', 25, 'display', 'Harbor run', '0.02em'], ['Body', 'type-body', 16, 'sans', 'Six drops, eleven kilometres, clear skies until one.'],
+    ['Small', 'type-small', 12.8, 'sans', 'Last sync 00:42. Gate 4 closed after midnight.']];
+  function useTick() { var s = React.useState(0); React.useEffect(function () { return D.engine.subscribe(function () { s[1](function (n) { return n + 1; }); }); }, []); return s[0]; }
+  function Swatches() {
+    useTick();
+    var cs = getComputedStyle(document.documentElement);
+    return h('div', { className: 'sc-swatches' }, COLORS.map(function (n) {
+      return h('div', { className: 'sc-swatch', key: n }, h('div', { className: 'sc-swatch__chip', style: { background: 'var(--' + n + ')' } }),
+        h('div', { className: 'sc-swatch__name' }, n), h('div', { className: 'sc-swatch__val' }, cs.getPropertyValue('--' + n).trim()));
+    }));
+  }
+  function Tokens() {
+    return h(D.Section, { title: 'Tokens', lead: 'One dark scale, derived from the brand hue. Open Prism, bottom left, and every value below regenerates.' },
+      h('div', { className: 'sc-stack' },
+        h('h3', { className: 'cm-variant-title' }, 'Colour roles'), h(Swatches),
+        h('h3', { className: 'cm-variant-title' }, 'Type: squared industrial display over a console body, ratio 1.25'),
+        h('div', { className: 'sc-scale' }, TYPE.map(function (t) {
+          return h('div', { className: 'sc-scale__row', key: t[1] }, h('span', { className: 'sc-scale__meta' }, t[1] + ' ' + t[2] + 'px'),
+            h('span', { style: { fontFamily: 'var(--font-' + t[3] + ')', fontSize: t[2] + 'px', lineHeight: t[3] === 'sans' ? 1.35 : 1.1, letterSpacing: t[5] || 'normal' } }, t[4]));
+        })),
+        h('h3', { className: 'cm-variant-title' }, 'Spacing'),
+        h('div', { className: 'sc-space' }, [4, 8, 12, 16, 24, 32, 48, 64].map(function (v, i) {
+          return h('div', { key: v, style: { display: 'flex', flexDirection: 'column', gap: 6 } }, h('div', { className: 'sc-space__bar', style: { width: v } }), h('span', { className: 'sc-scale__meta', style: { width: 'auto' } }, 'space-' + (i + 1) + ' ' + v));
+        })),
+        h('h3', { className: 'cm-variant-title' }, 'Radii'),
+        h('div', { className: 'sc-radii' }, [['radius-sharp', 0]].map(function (r) { return h('div', { className: 'sc-radii__item', key: r[0], style: { borderRadius: r[1] } }, r[0] + ' ' + r[1] + 'px'); })),
+        h('h3', { className: 'cm-variant-title' }, 'Material: glow on panels and hovered controls; cards carry a line and no light'),
+        h('div', { className: 'sc-shadows' }, [['Card: accent line, no light', 'none', '2px solid var(--card-line)'], ['Panel: 1px neon and glow', 'var(--shadow-panel)', '1px solid var(--primary)'], ['Control hover glow', 'var(--shadow-control-hover)', '2px solid var(--primary)']].map(function (s) { return h('div', { className: 'sc-shadow', key: s[0], style: { boxShadow: s[1], border: s[2] } }, s[0]); })),
+        h('h3', { className: 'cm-variant-title' }, 'Environment: neon horizon, primary rules at 10%, 2px scanline at 5%'),
+        h('div', { className: 'sc-env', role: 'img', 'aria-label': 'The environment background' })));
+  }
+  function Components() {
+    var g = function (t) { return h('h3', { className: 'cm-variant-title' }, t); };
+    var dlg = React.useState(false);
+    return h(D.Section, { title: 'Components', lead: 'Each component at rest. The component pages show every state.' },
+      h('div', { className: 'sc-stack' },
+        g('Buttons'), h('div', { className: 'cm-row-flex' }, h(D.Button, { variant: 'primary' }, 'Dispatch'), h(D.Button, null, 'Assign route'), h(D.Button, { variant: 'ghost' }, 'Skip'), h(D.Button, { variant: 'danger' }, 'Abort run'), h(D.Button, { disabled: true }, 'Offline')),
+        g('Fields'), h('div', { className: 'sc-form' }, h(D.TextInput, { label: 'Courier handle', placeholder: 'e.g. vanta-7' }), h(D.Select, { label: 'Sector', options: ['Harbor', 'Old town', 'Spire district'] }), h(D.Textarea, { label: 'Drop notes', rows: 2, placeholder: 'Gate codes, hazards, contacts', className: 'sc-form__full' })),
+        g('Choices'), h('div', { className: 'cm-row-flex', style: { gap: 32 } }, h(D.Checkbox, { label: 'Fragile cargo', defaultChecked: true }), h(D.Radio, { name: 'lane', label: 'Express lane', defaultChecked: true }), h(D.Radio, { name: 'lane', label: 'Standard lane' }), h(D.Switch, { label: 'Night routing', defaultChecked: true })),
+        h('div', { className: 'sc-grid2' }, h(D.Slider, { label: 'Signal gain', defaultValue: 60, format: function (v) { return v + '%'; } }), h('div', null, h(D.SegmentedControl, { 'aria-label': 'View', options: ['1h', '6h', '24h'], defaultValue: '6h' }))),
+        g('Tabs'), h(D.Tabs, { 'aria-label': 'Courier', tabs: [{ label: 'Live', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'vanta-7 is two blocks from the drop.') }, { label: 'Routes', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Three routes cleared for tonight.') }, { label: 'Logs', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Last sync 00:42.') }] }),
+        g('List rows and badges'),
+        h('div', { className: 'sc-grid2' },
+          h(D.List, { 'aria-label': 'Couriers' }, h(D.ListRow, { lead: 'V', title: 'vanta-7', meta: 'Harbor run, 2 drops left', trail: '00:42', selected: true }), h(D.ListRow, { lead: 'K', title: 'kite-2', meta: 'Old town, 1 drop left', trail: '00:51' })),
+          h('div', { className: 'cm-row-flex', style: { alignContent: 'flex-start' } }, h(D.Badge, null, 'Idle'), h(D.Badge, { tone: 'primary' }, 'Live'), h(D.Badge, { tone: 'accent' }, 'Open'), h(D.Badge, { tone: 'success' }, 'Delivered'), h(D.Badge, { tone: 'warning' }, 'Delayed'), h(D.Badge, { tone: 'danger' }, 'Signal lost'))),
+        g('Tooltip, dialog and toasts'),
+        h('div', { className: 'cm-row-flex', style: { paddingTop: 8 } }, h(D.Tooltip, { label: 'Sends the nearest courier' }, h(D.Button, { variant: 'ghost' }, 'Hover for a tooltip')), h(D.Button, { onClick: function () { dlg[1](true); } }, 'Open a dialog')),
+        h(D.Dialog, { open: dlg[0], title: 'Abort the harbor run?', onClose: function () { dlg[1](false); }, actions: h(React.Fragment, null, h(D.Button, { variant: 'ghost', onClick: function () { dlg[1](false); } }, 'Keep running'), h(D.Button, { variant: 'danger', onClick: function () { dlg[1](false); } }, 'Abort run')) }, h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Two drops are still in transit.')),
+        h('div', { className: 'sc-grid2' }, h(D.Toast, { tone: 'success', title: 'Drop confirmed' }, 'Pier 9, signed by recipient.'), h(D.Toast, { tone: 'danger', title: 'Signal lost', onClose: function () {} }, 'Last seen in the Spire district.'))));
+  }
+  function Screen() {
+    var sent = React.useState(false);
+    return h(D.Section, { title: 'Composed screen', lead: 'Nightline: a dispatch console for night couriers, built only from the components above.' },
+      h('div', { className: 'sc-screen' },
+        h(D.NavBar, { brand: 'Nightline', items: [{ label: 'Live', current: true }, { label: 'Routes' }, { label: 'Couriers' }, { label: 'Logs' }], end: h(D.Button, { variant: 'primary', size: 'sm' }, 'Dispatch') }),
+        h(D.Panel, { title: 'City grid, 00:42', actions: h(D.Badge, { tone: 'success' }, 'Grid stable') },
+          h('div', { className: 'sc-hero' },
+            h('div', null, h('h3', { className: 'sc-hero__title', style: { textShadow: 'var(--shadow-text-neon)' } }, 'Night shift'),
+              h('p', { className: 'sc-hero__lead' }, 'Fourteen couriers live across three sectors. Four runs are waiting for a rider.'),
+              h('div', { className: 'cm-row-flex' }, h(D.Button, { variant: 'primary' }, 'Dispatch next run'), h(D.Button, null, 'Open the map'))),
+            h('div', { className: 'sc-gauge', role: 'img', 'aria-label': 'Sector load: Harbor 72 percent, Old town 44 percent, Spire 88 percent' },
+              [['Harbor', 72, ''], ['Old town', 44, ' sc-gauge__fill--accent'], ['Spire', 88, '']].map(function (g) {
+                return h('div', { className: 'sc-gauge__row', key: g[0] }, h('span', null, g[0]), h('div', { className: 'sc-gauge__bar' }, h('div', { className: 'sc-gauge__fill' + g[2], style: { width: g[1] + '%' } })), h('span', { style: { textAlign: 'right' } }, g[1] + '%'));
+              })))),
+        h('div', { className: 'sc-grid3' },
+          h(D.Card, { title: 'Harbor run', body: 'Six drops, eleven kilometres, clear skies.', footer: h(React.Fragment, null, h(D.Badge, { tone: 'accent' }, 'Open'), h(D.Button, { size: 'sm', variant: 'ghost' }, 'Details')) }),
+          h(D.Card, { title: 'Old town loop', body: 'Three drops, narrow streets, rain after one.', footer: h(React.Fragment, null, h(D.Badge, { tone: 'warning' }, 'Delayed'), h(D.Button, { size: 'sm', variant: 'ghost' }, 'Details')) }),
+          h(D.Card, { title: 'Spire express', body: 'One drop, forty floors up, signal patchy.', footer: h(React.Fragment, null, h(D.Badge, { tone: 'danger' }, 'Signal lost'), h(D.Button, { size: 'sm', variant: 'ghost' }, 'Locate')) })),
+        h('div', { className: 'sc-grid2' },
+          h(D.Panel, { title: 'New run' },
+            h('form', { className: 'sc-form', onSubmit: function (e) { e.preventDefault(); sent[1](true); } },
+              h(D.TextInput, { label: 'Courier handle', placeholder: 'e.g. vanta-7', required: true }),
+              h(D.Select, { label: 'Sector', options: ['Harbor', 'Old town', 'Spire district'] }),
+              h(D.TextInput, { label: 'Pickup', placeholder: 'Pier 9' }),
+              h(D.TextInput, { label: 'Drops', type: 'number', min: 1, defaultValue: 3 }),
+              h('div', { className: 'sc-form__full' }, h(D.Textarea, { label: 'Drop notes', rows: 2, placeholder: 'Gate codes, hazards, contacts' })),
+              h('div', { className: 'sc-form__full cm-row-flex' }, h(D.Checkbox, { label: 'Fragile cargo' }), h(D.Switch, { label: 'Night routing', defaultChecked: true })),
+              h('div', { className: 'sc-form__full cm-row-flex' }, h(D.Button, { variant: 'primary', type: 'submit' }, 'Dispatch'), h(D.Button, { variant: 'ghost', type: 'reset' }, 'Clear')))),
+          h('div', { className: 'sc-stack' },
+            sent[0] && h(D.Toast, { tone: 'info', title: 'Run dispatched', onClose: function () { sent[1](false); } }, 'The courier has the route.'),
+            h(D.Table, { caption: 'Live runs', selectable: true, selectedIndex: 0, columns: [{ key: 'c', label: 'Courier' }, { key: 'r', label: 'Run' }, { key: 'st', label: 'State', render: function (r) { return h(D.Badge, { tone: r.t }, r.st); } }, { key: 'd', label: 'Drops', numeric: true }],
+              rows: [{ c: 'vanta-7', r: 'Harbor', st: 'Live', t: 'primary', d: 6 }, { c: 'kite-2', r: 'Old town', st: 'Delayed', t: 'warning', d: 3 }, { c: 'lumen-4', r: 'Harbor', st: 'Delivered', t: 'success', d: 0 }, { c: 'echo-3', r: 'Spire', st: 'Signal lost', t: 'danger', d: 1 }] })))));
+  }
+  function App() {
+    return h(React.Fragment, null,
+      h('main', { className: 'sc-wrap' },
+        h('header', null, h('p', { className: 'sc-kicker' }, 'Design system, 11 of 16'), h('h1', { className: 'sc-hero__title' }, 'Cyberpunk'),
+          h('p', { className: 'sc-hero__lead' }, 'The neon rim and its glow, on a night that makes neon possible.')),
+        h(Screen), h(Components), h(Tokens)),
+      h(D.Prism));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

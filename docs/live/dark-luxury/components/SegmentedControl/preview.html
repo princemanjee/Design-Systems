@@ -1,0 +1,12 @@
+<!-- @dsCard group="Inputs" height=355 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SegmentedControl preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null, h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover (Day)', pressed: 'Pressed (Day)', focus: 'Focus (Day)', disabled: 'Disabled', selected: 'Selected (Month)' }, render: function (s) { return h(D.SegmentedControl, { 'aria-label': 'View', options: ['Day', 'Week', 'Month'], defaultValue: s === 'selected' ? 'Month' : 'Week', forceIndex: 0, state: s }); } }), h('h3', { className: 'cm-variant-title' }, "With a disabled option"), h(D.SegmentedControl, { 'aria-label': 'Mode', options: [{ value: 'light', label: 'Light', disabled: true }, { value: 'dark', label: 'Dark' }, { value: 'hybrid', label: 'Hybrid', disabled: true }], defaultValue: 'dark' })));
+</script>
+</body>
+</html>

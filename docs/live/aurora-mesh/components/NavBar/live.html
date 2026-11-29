@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script>
+<meta charset="utf-8">
+<title>NavBar preview</title>
+<style>
+html,body{margin:0;min-height:100%}
+.pv{padding:32px;display:flex;flex-wrap:wrap;gap:24px 28px;align-items:flex-start}
+.pv-grid{display:grid;gap:22px 26px;align-items:start}
+.pv-col{display:flex;flex-direction:column;gap:22px;align-items:flex-start;width:100%}
+.pv-row{display:flex;flex-wrap:wrap;gap:24px 28px;align-items:center}
+.pv-cell{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:0}
+.pv-cap{font:500 12px/1.3 var(--font-body);color:var(--text-muted);align-self:center}
+.pv-cell > .pv-cap{align-self:flex-start}
+</style>
+</head>
+<body class="aur-env">
+<div id="root" class="pv aur-page"></div>
+<script>
+var N=window.AuroraMesh,h=React.createElement,PFX="aur";
+function cell(c,el){return h('div',{className:'pv-cell'},h('span',{className:'pv-cap'},c),el);}
+function render(el){ReactDOM.createRoot(document.getElementById('root')).render(el);}
+render(h('div',{style:{width:'100%'}},h(N.NavBar,{brand:'Workspace',items:[{label:'Overview',current:true},{label:'Projects',state:'hover'},{label:'Reviews',state:'focus'},{label:'People'}],actions:h(N.Button,{variant:'primary',size:'sm'},'New project')})));
+</script>
+</body>
+</html>

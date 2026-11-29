@@ -1,0 +1,50 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neo Brutalist</title>
+<style>
+  html,body{margin:0;height:100%}
+  body{background:var(--background);color:var(--text);font-family:var(--font-body);overflow:hidden}
+  .cover{position:relative;height:288px;overflow:hidden}
+  .art{position:absolute;top:0;left:480px;width:480px;height:288px;overflow:hidden}
+  .art svg{display:block;width:480px;height:288px}
+  .brand{fill:var(--primary);stroke:var(--border);stroke-width:3} .acc{fill:var(--accent);stroke:var(--border);stroke-width:3}
+  .ink{fill:var(--border)} .shadow{fill:var(--shadow-ink)}
+  .blk{rx:var(--radius-0)}
+  .words{position:absolute;left:var(--space-6);bottom:var(--space-6);max-width:440px}
+  .name{margin:0;font-family:var(--font-display);font-weight:900;font-size:80px;line-height:.95;color:var(--text)}
+  .tag{margin:var(--space-2) 0 0 2px;font-size:14px;line-height:20px;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      primary 176x192 with a 6px hard offset (the card colour, largest), accent 136x168 bled off the top (the control colour), ink 120x160 bleeding off the right edge; about two fifths of 960x288
+  arrangement a staggered stack of slabs, each carrying the panel-shadow offset, tops broken by the edge, space-6 gutters
+  pattern     ink stripes at a space-3 pitch, from "loud, bold, poster type": six 6px bars under the accent slab
+  scales      sides in space-2 multiples; gutters space-6; stripe pitch space-3; offset panel-offset 6px; every corner radius-0
+-->
+<rect class="shadow blk" x="30" y="54" width="176" height="192"/>
+<rect class="brand blk" x="24" y="48" width="176" height="192"/>
+<rect class="shadow blk" x="230" y="-4" width="136" height="168"/>
+<rect class="acc blk" x="224" y="-10" width="136" height="168"/>
+<rect class="ink" x="224" y="180" width="136" height="6"/>
+<rect class="ink" x="224" y="192" width="136" height="6"/>
+<rect class="ink" x="224" y="204" width="136" height="6"/>
+<rect class="ink" x="224" y="216" width="136" height="6"/>
+<rect class="ink" x="224" y="228" width="136" height="6"/>
+<rect class="ink" x="224" y="240" width="136" height="6"/>
+<rect class="ink blk" x="384" y="88" width="120" height="152"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Neo<br>Brutalist</h1>
+<p class="tag">Ink borders, hard offsets, flat colour.</p>
+</div>
+</div>
+</body>
+</html>

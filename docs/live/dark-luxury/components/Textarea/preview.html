@@ -1,0 +1,12 @@
+<!-- @dsCard group="Inputs" height=425 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Textarea preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(D.StateGrid, { labels: { rest: 'Rest', hover: 'Hover', pressed: 'Pressed', focus: 'Focus', disabled: 'Disabled', selected: 'Selected (filled)' }, render: function (s) { return h(D.Textarea, { label: 'Requests', placeholder: 'Allergies, arrival time, occasions', rows: 3, defaultValue: s === 'selected' ? 'Late arrival, around eleven.' : undefined, state: s, style: { width: '100%' } }); } }));
+</script>
+</body>
+</html>

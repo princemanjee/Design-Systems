@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="../bundle.js"></script><meta charset="utf-8"><title>Soft Luxe preview</title><style>
+html,body{margin:0;height:100%}
+body{overflow:hidden}
+.cover{position:relative;width:960px;height:288px;overflow:hidden}
+.art{position:absolute;top:0;left:480px;width:480px;height:288px;overflow:hidden}
+.art svg{display:block}
+.brand{fill:var(--primary)}.accent{fill:var(--accent)}.tint{fill:var(--primary-soft)}.deep{fill:var(--text)}
+.pane{fill:var(--surface-1);stroke:var(--rim-control);stroke-width:1;rx:var(--radius-card)}
+.blk{rx:var(--radius-panel)}
+.pill{rx:8px}.pill.cut{fill:var(--env-centre)}.pill.ink{fill:var(--on-primary-soft)}
+.words{position:absolute;left:var(--space-6);bottom:var(--space-6);max-width:440px}
+.name{margin:0;font:600 80px/.95 var(--font-serif);letter-spacing:.005em;color:var(--text)}
+.tag{margin:var(--space-2) 0 0 3px;font:400 14px/20px var(--font-sans);color:var(--text-secondary)}
+</style></head>
+<body>
+<div class="cover"><div class="art" aria-hidden="true"><svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      text 120x216 bled off the top (the deep ink) · primary 144x264 bled off the bottom (the largest) · accent 184x136 bled off the top and right · primary-soft 184x112 bled off the right (the tint) · surface-1 120x56 card pane with the rim: about 36% of 960x288
+  arrangement three staggered columns, space-4 gutters, each column bleeding off a different edge, the way panes float over the vignette
+  pattern     pills, from "Controls: pills with the rim": space-4-tall pills cut out of the blocks in the ground colour, two rows in ink on the tint
+  scales      insets space-5 and space-4; gutters space-4; pill height space-4, pitch space-6; corners radius-panel, the pane radius-card, pill rx half of space-4
+-->
+<rect class="deep blk" x="24" y="-24" width="120" height="216"/>
+<rect class="pane" x="24" y="208" width="120" height="56"/>
+<rect class="brand blk" x="160" y="48" width="144" height="264"/>
+<rect class="accent blk" x="320" y="-24" width="184" height="136"/>
+<rect class="tint blk" x="320" y="128" width="184" height="112"/>
+<rect class="pill cut" x="40" y="16" width="48" height="16"/>
+<rect class="pill cut" x="56" y="48" width="64" height="16"/>
+<rect class="pill cut" x="40" y="80" width="32" height="16"/>
+<rect class="pill cut" x="88" y="80" width="40" height="16"/>
+<rect class="pill cut" x="48" y="144" width="72" height="16"/>
+<rect class="pill cut" x="176" y="72" width="96" height="16"/>
+<rect class="pill cut" x="176" y="104" width="48" height="16"/>
+<rect class="pill cut" x="240" y="104" width="48" height="16"/>
+<rect class="pill cut" x="192" y="168" width="80" height="16"/>
+<rect class="pill cut" x="176" y="232" width="112" height="16"/>
+<rect class="pill ink" x="344" y="152" width="64" height="16"/>
+<rect class="pill ink" x="424" y="152" width="40" height="16"/>
+<rect class="pill ink" x="344" y="184" width="104" height="16"/>
+<rect class="pill cut" x="344" y="16" width="72" height="16"/>
+<rect class="pill cut" x="344" y="64" width="120" height="16"/>
+</svg></div><div class="words"><h1 class="name">Soft Luxe</h1><p class="tag">Warm paper, one glint on each edge.</p></div></div>
+</body>
+</html>

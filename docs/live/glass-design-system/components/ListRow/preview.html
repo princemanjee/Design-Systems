@@ -1,0 +1,14 @@
+<!-- @dsCard group="Surfaces" height=220 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ListRow — preview</title><style>body{padding:20px;min-height:0}.r{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.sw{display:flex;flex-direction:column;gap:6px;font:var(--type-caption);color:var(--text-secondary);width:92px}.sw i{display:block;height:56px;border-radius:var(--radius-md);border:1px solid var(--glass-edge);box-shadow:var(--glass-highlight)}.sw code{color:var(--text-muted);font-size:11px}.m{font:var(--type-caption);color:var(--text-muted);font-family:var(--font-mono)}</style><style>.gl-force-hover.gl-btn{background:var(--control-fill-hover)}.gl-force-hover.gl-btn--primary{background:var(--primary-strong)}.gl-force-focus{outline:2px solid var(--focus-ring);outline-offset:2px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+const { ListRow, Badge } = window.GlassDesignSystem_6bca8c;
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(ListRow, { title: "List row", subtitle: "With a subtitle", trailing: /* @__PURE__ */ React.createElement(Badge, { tone: "success", dot: true }, "Verified"), onClick: () => {
+} }), /* @__PURE__ */ React.createElement(ListRow, { title: "Selected row", subtitle: "aria-selected", selected: true, trailing: "Today", onClick: () => {
+} }), /* @__PURE__ */ React.createElement(ListRow, { title: "Disabled row", disabled: true, trailing: "None" })));
+</script>
+</body>
+</html>

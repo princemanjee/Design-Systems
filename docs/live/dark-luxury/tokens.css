@@ -1,0 +1,157 @@
+/* Dark Luxury — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg: oklch(0.14 0.022 303); /* The ground: L 0.14, C 0.022, hue 40 degrees warmer than the brand hue. Always dark. */
+  --surface: oklch(0.18 0.022 303); /* Panels and cards: opaque, one step lighter than the ground. */
+  --surface-raised: oklch(0.22 0.023 303); /* Title bars, hovered rows, tooltips: the second step up. */
+  --surface-sunken: oklch(0.11 0.022 303); /* Wells: inputs, tracks, the table head. A step below the ground. */
+  --vignette-inner: oklch(0.17 0.022 303); /* Environment vignette, centre tone. */
+  --vignette-outer: oklch(0.04 0.013 303); /* Environment vignette, edge tone: near-black, 0.13 L below the centre, reaching the viewport edge. */
+  --border: oklch(0.512 0.07 77.4); /* Card hairline: a dim gold line. Meets the edge target on bg, surface and surface-raised. */
+  --border-strong: oklch(0.7 0.12 77.4); /* The gold trim (same value as accent): panel rims and every control outline. */
+  --inner-line: oklch(0.55 0.02 303); /* The 1px lighter line just inside a panel rim (about L 0.55). */
+  --text: oklch(0.93 0.014 303); /* Primary text on every ground and surface. */
+  --text-secondary: oklch(0.76 0.017 303); /* Supporting copy, unselected segments and tabs, labels. */
+  --text-muted: oklch(0.62 0.017 303); /* Hints, placeholders, meta. Still meets body contrast on every ground. */
+  --link: oklch(0.76 0.11 263); /* Brand-hued text: links, the hue readout, the current navigation item. */
+  --focus: oklch(0.8 0.1 263); /* Focus ring: 2px solid, 3px offset, brand-hued so it never reads as gold trim. */
+  --primary: oklch(0.44 0.144 263); /* Jewel fill for the one primary action per view. Gold rim, white text. Never a large surface. */
+  --primary-strong: oklch(0.38 0.144 263); /* Pressed and selected primary. */
+  --primary-soft: oklch(0.25 0.058 263); /* Selected rows and the current nav item tint. */
+  --on-primary: oklch(0.985 0.006 263); /* Text on primary and primary-strong. */
+  --on-primary-soft: oklch(0.86 0.03 263); /* Text on primary-soft. */
+  --accent: oklch(0.7 0.12 77.4); /* Gold: the accent (hue + mixing offset) pulled 95% toward hue 85, L 0.70, C 0.12. A line, never a large fill. */
+  --accent-soft: oklch(0.48 0.075 77.4); /* Dim gold for quiet rules and the measure lines. */
+  --on-accent: oklch(0.15 0.02 77.4); /* Text on gold, for the rare small gold mark (a selected chip glyph). Gold never fills a surface. */
+  --success: oklch(0.7 0.12 159.2); /* Success line and text near hue 145, leaning toward the brand hue. Meets body contrast as text. */
+  --on-success: oklch(0.15 0.02 159.2); /* Text on a success fill (beads, small marks). */
+  --success-soft: oklch(0.24 0.045 159.2); /* Success badge and toast tint. */
+  --on-success-soft: oklch(0.84 0.05 159.2); /* Text on success-soft. */
+  --warning: oklch(0.7 0.12 54.4); /* Warning line and text near hue 75, leaning toward the brand hue. */
+  --on-warning: oklch(0.15 0.02 54.4); /* Text on a warning fill. */
+  --warning-soft: oklch(0.24 0.045 54.4); /* Warning tint. */
+  --on-warning-soft: oklch(0.84 0.05 54.4); /* Text on warning-soft. */
+  --danger: oklch(0.7 0.144 12.1); /* Danger line and text near hue 27, leaning toward the brand hue: danger buttons are danger-lined. */
+  --danger-strong: oklch(0.75 0.144 12.1); /* Pressed danger. */
+  --on-danger: oklch(0.15 0.02 12.1); /* Text on a danger fill (pressed danger button). */
+  --danger-soft: oklch(0.24 0.045 12.1); /* Danger tint: danger button hover, badge, toast. */
+  --on-danger-soft: oklch(0.84 0.05 12.1); /* Text on danger-soft. */
+  --seg-bright: oklch(0.52 0.144 263); /* Selected segment, top stop of the three-stop primary gradient. */
+  --seg-mid: oklch(0.45 0.144 263); /* Selected segment, middle stop. */
+  --seg-deep: oklch(0.38 0.144 263); /* Selected segment, bottom stop. */
+  --on-seg: oklch(0.985 0.006 263); /* White text on the selected segment; meets body contrast on all three stops. */
+  --shade: oklch(0.03 0.01 303); /* Shadow tone for every layered shadow (alpha never above 0.6). */
+  --scrim: oklch(0.03 0.01 303 / 0.6); /* Dialog backdrop. */
+  --measure-line: oklch(0.7 0.12 77.4 / 0.07); /* The page measure: one hairline every 48px. */
+  --material-panel-fill: var(--surface); /* Panel fill. */
+  --material-panel-edge: var(--border-strong); /* Panel rim: gold hairline. */
+  --material-panel-highlight: var(--inner-line); /* Panel inner line. */
+  --material-card-fill: var(--surface); /* Card fill. */
+  --material-card-edge: var(--border); /* Card hairline. */
+  --material-card-highlight: var(--inner-line); /* Card highlight (used at the top gloss). */
+  --material-control-fill: var(--bg); /* Controls carry no fill of their own: the ground shows through. */
+  --material-control-edge: var(--border-strong); /* Control outline: gold line. */
+  --material-control-highlight: var(--inner-line); /* Control inner line on hover. */
+  --material-titlebar-fill: var(--surface-raised); /* Title bar fill. */
+  --material-titlebar-edge: var(--border); /* Title bar underline. */
+  --material-titlebar-highlight: var(--inner-line); /* Title bar gloss line. */
+  --shadow-panel: 0 1px 2px oklch(0.03 0.01 303 / 0.5), 0 10px 24px oklch(0.03 0.01 303 / 0.45), 0 30px 70px oklch(0.03 0.01 303 / 0.4), inset 0 20px 30px -20px oklch(1 0 0 / 0.08), inset 0 0 0 1px oklch(0.55 0.02 303); /* Panels: layered drops (alpha 0.5 / 0.45 / 0.4), the lacquer gloss (inset 0 20px 30px -20px white at 8%) and the 1px inner line. */
+  --shadow-card: 0 1px 2px oklch(0.03 0.01 303 / 0.45), 0 8px 20px oklch(0.03 0.01 303 / 0.35), inset 0 16px 24px -18px oklch(1 0 0 / 0.06); /* Cards: two shallow layers and a fainter gloss. */
+  --shadow-card-hover: 0 2px 4px oklch(0.03 0.01 303 / 0.5), 0 14px 32px oklch(0.03 0.01 303 / 0.45), inset 0 16px 24px -18px oklch(1 0 0 / 0.08); /* Interactive card on hover. */
+  --shadow-control: inset 0 12px 16px -12px oklch(1 0 0 / 0.06); /* Gold-line controls: only a faint gloss; no drop. */
+  --shadow-control-pressed: inset 0 2px 6px oklch(0.03 0.01 303 / 0.6); /* Pressed controls: a short inner shadow. */
+  --shadow-well: inset 0 2px 6px oklch(0.03 0.01 303 / 0.55), inset 0 0 0 1px oklch(0.03 0.01 303 / 0.3); /* Inputs and tracks. */
+  --shadow-titlebar: inset 0 20px 30px -20px oklch(1 0 0 / 0.08); /* Title bars: the lacquer gloss. */
+  --shadow-float: 0 1px 2px oklch(0.03 0.01 303 / 0.55), 0 16px 36px oklch(0.03 0.01 303 / 0.5), 0 40px 90px oklch(0.03 0.01 303 / 0.45), inset 0 20px 30px -20px oklch(1 0 0 / 0.08), inset 0 0 0 1px oklch(0.55 0.02 303); /* Dialogs, toasts, tooltips and the Prism panel: the deepest layer. */
+  --shadow-fill-primary: inset 0 14px 20px -14px oklch(1 0 0 / 0.16), 0 6px 16px oklch(0.03 0.01 303 / 0.45); /* The jewel primary fill. */
+}
+:root {
+  --space-1: 4px; /* Hairline gaps. */
+  --space-2: 8px; /* Inside controls. */
+  --space-3: 12px; /* Between chips and badges. */
+  --space-4: 16px; /* Control padding, field gaps. */
+  --space-5: 24px; /* Card padding. */
+  --space-6: 32px; /* Panel padding. */
+  --space-7: 48px; /* Section rhythm, and the measure pitch. */
+  --space-8: 64px; /* Page margins. */
+  --radius-sm: 3px; /* Controls, segments, badges, checkboxes. */
+  --radius-md: 5px; /* Cards, inputs, tooltips, toasts. */
+  --radius-lg: 8px; /* Panels, dialogs, the Prism panel. */
+  --radius-round: 9999px; /* Only the Prism trigger, swatch chips, radios and the slider thumb. */
+  --environment-vignette: radial-gradient(ellipse farthest-corner at 50% 38%, oklch(0.17 0.022 303) 0%, oklch(0.14 0.022 303) 45%, oklch(0.04 0.013 303) 100%); /* Page background, painted on the html element, reaching the viewport edge. */
+  --environment-measure: repeating-linear-gradient(to bottom, oklch(0 0 0 / 0) 0px, oklch(0 0 0 / 0) 47px, oklch(0.7 0.12 77.4 / 0.07) 47px, oklch(0.7 0.12 77.4 / 0.07) 48px); /* One hairline every 48px, laid over the vignette. A measure, not graph paper: horizontal only. */
+  --font-display: Didot, "Bodoni MT", "Bodoni 72", Georgia, serif;
+  --font-sans: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-type-title: 400 67.34px/1.05 var(--font-display); /* The main title only, once per page. The only tracked text in the system. */
+  --text-type-h1: 400 50.52px/1.1 var(--font-display); /* Page headings. */
+  --text-type-h2: 400 37.9px/1.2 var(--font-display); /* Section titles. */
+  --text-type-h3: 400 28.43px/1.2 var(--font-display); /* Dialog titles, the Prism title. */
+  --text-type-h4: 400 21.33px/1.3 var(--font-display); /* Panel, card and table titles; the brand in the nav bar. */
+  --text-type-body: 400 16px/1.6 var(--font-sans); /* Body copy. Leading 1.6. */
+  --text-type-body-strong: 600 16px/1.6 var(--font-sans); /* Button labels, emphasis. */
+  --text-type-small: 400 12px/1.6 var(--font-sans); /* Hints, meta, labels. Sentence case, no tracking. */
+  --text-type-readout: 400 12px/1.4 var(--font-mono); /* Numeric readouts. Tabular figures. */
+}
+.type-title {
+  font-family: var(--font-display);
+  font-size: 67.34px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: 50.52px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: 37.9px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: 28.43px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.type-h4 {
+  font-family: var(--font-display);
+  font-size: 21.33px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.type-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.type-body-strong {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.type-small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.type-readout {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}

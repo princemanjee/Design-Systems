@@ -1,0 +1,60 @@
+<!-- @dsCard group="Showcase" viewport="1280x800" name="Showcase" subtitle="Home, dashboard, verification form and library, with the Prism panel" -->
+<!-- @startingPoint section="Screens" subtitle="Home, dashboard and KYC form on Glass" viewport="1280x800" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glass showcase</title>
+<script src="../../components/prism/prism-boot.js"></script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../components/bundle.css">
+<style>
+.kit{max-width:var(--content-max);margin:0 auto;padding:12px 20px 96px;display:flex;flex-direction:column;gap:var(--space-6)}
+.kit-nav{position:sticky;top:12px;z-index:50}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4)}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4)}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:var(--space-6);align-items:start}
+.form{display:flex;flex-direction:column;gap:var(--space-4)}
+.form-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4)}
+.row{display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center}
+.stat{font:600 var(--text-2xl)/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.muted{color:var(--text-secondary);font:var(--type-body-sm)}
+.toasts{position:fixed;right:20px;bottom:20px;z-index:120;display:flex;flex-direction:column;gap:var(--space-2)}
+.sw{display:flex;flex-direction:column;gap:6px;font:var(--type-caption);color:var(--text-secondary)}
+.sw i{display:block;height:48px;border-radius:var(--radius-md);border:1px solid var(--glass-edge);box-shadow:var(--glass-highlight)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../components/bundle.js"></script>
+<script>window.GL=window.GlassDesignSystem_6bca8c;</script>
+<script type="text/babel" src="Home.jsx"></script>
+<script type="text/babel" src="Dashboard.jsx"></script>
+<script type="text/babel" src="Kyc.jsx"></script>
+<script type="text/babel" src="Library.jsx"></script>
+<script type="text/babel">
+(function(){
+const {NavBar,Button,Toast,PrismPanel}=window.GL;
+const VIEWS=[['home','Home'],['dashboard','Dashboard'],['verify','Verify'],['library','Library']];
+function App(){
+  const [view,setView]=React.useState(()=>localStorage.getItem('glass-kit-view')||'home');
+  const [toasts,setToasts]=React.useState([]);
+  const go=v=>{setView(v);localStorage.setItem('glass-kit-view',v);window.scrollTo(0,0);};
+  const toast=(title,msg,tone='success')=>{const id=Date.now();setToasts(t=>[...t,{id,title,msg,tone}]);setTimeout(()=>setToasts(t=>t.filter(x=>x.id!==id)),4000);};
+  const Screen={home:window.HomeScreen,dashboard:window.DashboardScreen,verify:window.KycScreen,library:window.LibraryScreen}[view]||window.HomeScreen;
+  return <div className="kit" data-screen-label={view}>
+    <NavBar className="kit-nav" brand="Glass" links={VIEWS.map(([id,label])=>({id,label,active:view===id}))} onNavigate={l=>go(l.id)} actions={<><Button variant="ghost" size="sm" onClick={()=>toast('Signed in','This is a sample action.','primary')}>Sign in</Button><Button variant="primary" size="sm" onClick={()=>go('verify')}>Get verified</Button></>} />
+    <Screen go={go} toast={toast} />
+    <div className="toasts">{toasts.map(t=><Toast key={t.id} tone={t.tone} title={t.title} onClose={()=>setToasts(x=>x.filter(y=>y.id!==t.id))}>{t.msg}</Toast>)}</div>
+    <PrismPanel />
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+})();
+</script>
+</body>
+</html>

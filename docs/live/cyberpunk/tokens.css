@@ -1,0 +1,163 @@
+/* Cyberpunk — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg: oklch(0.12 0.024 223); /* The night: L 0.12, C 0.032 (sRGB-mapped), hue 40 degrees cooler than the brand hue. Always dark. */
+  --surface: oklch(0.16 0.031 223); /* Panels and cards: opaque, one step lighter than the ground. */
+  --surface-raised: oklch(0.2 0.032 223); /* Title bars, hovered rows, tooltips. */
+  --surface-sunken: oklch(0.09 0.019 223); /* Wells: inputs, tracks, the table head. */
+  --border: oklch(0.502 0.088 263); /* Quiet line: inputs at rest, table rules, nav bar edge. Meets the edge target on every ground. */
+  --border-strong: oklch(0.61 0.211 263); /* The neon edge (same value as primary): panels and every control. */
+  --card-line: oklch(0.73 0.185 53); /* The plain accent line on cards and sections. No glow, ever. */
+  --text: oklch(0.92 0.02 223); /* Primary text on every ground. */
+  --text-secondary: oklch(0.76 0.03 223); /* Supporting copy, unselected segments and tabs. */
+  --text-muted: oklch(0.6 0.03 223); /* Hints, placeholders, meta. Still meets body contrast. */
+  --link: oklch(0.61 0.211 263); /* Links and readouts: the neon. */
+  --focus: oklch(0.9 0.03 223); /* Focus ring: a 2px near-white ring offset 3px over the ground, so it never reads as neon. */
+  --primary: oklch(0.61 0.211 263); /* The neon: brand hue at the highest chroma the lightness allows, about 1.8 of standard. Meets body contrast as text, so controls can wear it as neon text on dark. */
+  --primary-strong: oklch(0.67 0.174 263); /* Hovered and pressed neon fill. */
+  --primary-soft: oklch(0.24 0.088 263); /* Selected rows and the current nav item tint. */
+  --on-primary: oklch(0.15 0.02 263); /* Ink on a neon fill (primary buttons, checked boxes). */
+  --on-primary-soft: oklch(0.82 0.09 263); /* Text on primary-soft. */
+  --accent: oklch(0.73 0.185 53); /* Second neon at the brand hue plus the mixing offset (+150 by default). Card and section lines; part of the panel glow. */
+  --on-accent: oklch(0.15 0.02 53); /* Ink on an accent fill. */
+  --accent-soft: oklch(0.24 0.062 53); /* Accent tint for badges. */
+  --on-accent-soft: oklch(0.82 0.115 53); /* Text on accent-soft. */
+  --success: oklch(0.76 0.174 159.2); /* Success near hue 145, leaning toward the brand hue. Text and line colour. */
+  --on-success: oklch(0.15 0.02 159.2); /* Ink on success. */
+  --success-soft: oklch(0.24 0.055 159.2); /* Success tint. */
+  --on-success-soft: oklch(0.82 0.1 159.2); /* Text on success-soft. */
+  --warning: oklch(0.76 0.164 54.4); /* Warning near hue 75, leaning toward the brand hue. */
+  --on-warning: oklch(0.15 0.02 54.4); /* Ink on warning. */
+  --warning-soft: oklch(0.24 0.06 54.4); /* Warning tint. */
+  --on-warning-soft: oklch(0.82 0.1 54.4); /* Text on warning-soft. */
+  --danger: oklch(0.76 0.146 12.1); /* Danger near hue 27, leaning toward the brand hue. */
+  --danger-strong: oklch(0.81 0.11 12.1); /* Pressed danger. */
+  --on-danger: oklch(0.15 0.02 12.1); /* Ink on danger. */
+  --danger-soft: oklch(0.24 0.06 12.1); /* Danger tint. */
+  --on-danger-soft: oklch(0.82 0.1 12.1); /* Text on danger-soft. */
+  --seg-bright: oklch(0.57 0.236 263); /* Selected segment, top stop of the primary gradient (the lightest neon white text still meets body contrast on). */
+  --seg-mid: oklch(0.5 0.252 263); /* Selected segment, middle stop. */
+  --seg-deep: oklch(0.43 0.217 263); /* Selected segment, bottom stop. */
+  --on-seg: oklch(0.985 0.006 263); /* White text on the selected segment. */
+  --shade: oklch(0.04 0.02 223); /* Shadow tone. */
+  --primary-metal-band: oklch(0.435 0.132 263); /* Brightest band of metal-primary (reference for contrast checks). */
+  --accent-metal-band: oklch(0.435 0.111 53); /* Brightest band of metal-accent. */
+  --success-metal-band: oklch(0.43 0.099 159.2); /* Brightest band of metal-success. */
+  --warning-metal-band: oklch(0.435 0.099 54.4); /* Brightest band of metal-warning. */
+  --danger-metal-band: oklch(0.44 0.121 12.1); /* Brightest band of metal-danger. */
+  --scrim: oklch(0.04 0.02 223 / 0.7); /* Dialog backdrop. */
+  --rule-line: oklch(0.61 0.211 263 / 0.1); /* The page rules: primary at 10%. */
+  --scanline: oklch(1 0 0 / 0.05); /* The 2px scanline: white at 5%. */
+  --horizon-primary: oklch(0.61 0.211 263 / 0.42); /* Floor of the neon horizon. */
+  --horizon-accent: oklch(0.73 0.185 53 / 0.22); /* Top of the neon horizon, where it fades out at 25% of the height. */
+  --material-panel-fill: var(--surface); /* Panel fill. */
+  --material-panel-edge: var(--primary); /* Panel edge: 1px neon. */
+  --material-panel-highlight: var(--accent); /* Panel glow, outer ring (accent at 25%). */
+  --material-card-fill: var(--surface); /* Card fill. */
+  --material-card-edge: var(--card-line); /* Card edge: a plain 2px accent line. */
+  --material-card-highlight: var(--card-line); /* Cards carry no light; the line is the highlight. */
+  --material-control-fill: var(--bg); /* Controls are dark. */
+  --material-control-edge: var(--primary); /* Control edge: 2px neon. */
+  --material-control-highlight: var(--primary); /* Control glow on hover. */
+  --material-titlebar-fill: var(--surface-raised); /* Title bar fill. */
+  --material-titlebar-edge: var(--primary); /* Title bar underline. */
+  --material-titlebar-highlight: var(--primary); /* Title bar underline glow. */
+  --shadow-panel: 0 0 14px oklch(0.61 0.211 263 / 0.55), 0 0 32px oklch(0.73 0.185 53 / 0.25); /* Panel glow: 0 0 14px primary at 55%, 0 0 32px accent at 25%. */
+  --shadow-card: none; /* Cards and sections: no light. */
+  --shadow-control: none; /* Controls at rest: no light. */
+  --shadow-control-hover: 0 0 10px oklch(0.61 0.211 263 / 0.55), 0 0 22px oklch(0.73 0.185 53 / 0.2); /* Controls glow on hover (and keyboard focus shows the focus ring as well). */
+  --shadow-control-pressed: inset 0 0 0 2px oklch(0.04 0.02 223 / 0.6), 0 0 6px oklch(0.61 0.211 263 / 0.45); /* Pressed: an inner shadow and a smaller glow. */
+  --shadow-well: inset 0 2px 0 oklch(0.04 0.02 223 / 0.6); /* Inputs and tracks. */
+  --shadow-titlebar: inset 0 -2px 0 oklch(0.61 0.211 263 / 0.35); /* Title bar underline glow. */
+  --shadow-float: 0 0 14px oklch(0.61 0.211 263 / 0.55), 0 0 32px oklch(0.73 0.185 53 / 0.25), 0 18px 40px oklch(0.04 0.02 223 / 0.6); /* Dialogs, toasts, tooltips and the Prism panel: the panel glow plus a drop. */
+  --shadow-text-neon: 0 0 8px oklch(0.61 0.211 263 / 0.6); /* Optional neon text glow for the one display headline on a hero panel. */
+}
+:root {
+  --space-1: 4px; /* Hairline gaps. */
+  --space-2: 8px; /* Inside controls. */
+  --space-3: 12px; /* Between chips and badges. */
+  --space-4: 16px; /* Control padding, field gaps. */
+  --space-5: 24px; /* Card padding. */
+  --space-6: 32px; /* Panel padding, the rule pitch. */
+  --space-7: 48px; /* Section rhythm. */
+  --space-8: 64px; /* Page margins. */
+  --radius-sharp: 0px; /* Everything: panels, cards, controls, segments, the Prism panel. Corners are sharp. */
+  --radius-round: 9999px; /* Only the Prism trigger, the swatch chips and radios: the family mark. */
+  --border-thick: 2px; /* Controls, cards, sections, inputs. */
+  --border-neon: 1px; /* The panel edge, under its glow. */
+  --metal-primary: linear-gradient(165deg, oklch(0.328 0.12 263) 0%, oklch(0.24 0.102 263) 38%, oklch(0.435 0.132 263) 50%, oklch(0.21 0.096 263) 62%, oklch(0.299 0.12 263) 100%); /* Anodised neon: primary tags and selected buttons. Text is on-primary-soft. */
+  --metal-accent: linear-gradient(165deg, oklch(0.328 0.084 53) 0%, oklch(0.24 0.062 53) 38%, oklch(0.435 0.111 53) 50%, oklch(0.21 0.054 53) 62%, oklch(0.299 0.076 53) 100%); /* Copper: accent tags and selected cards. Text is on-accent-soft. */
+  --metal-success: linear-gradient(165deg, oklch(0.326 0.075 159.2) 0%, oklch(0.24 0.055 159.2) 38%, oklch(0.43 0.099 159.2) 50%, oklch(0.21 0.049 159.2) 62%, oklch(0.297 0.068 159.2) 100%); /* Success tags. Text is on-success-soft. */
+  --metal-warning: linear-gradient(165deg, oklch(0.328 0.082 54.4) 0%, oklch(0.24 0.061 54.4) 38%, oklch(0.435 0.099 54.4) 50%, oklch(0.21 0.053 54.4) 62%, oklch(0.299 0.075 54.4) 100%); /* Warning tags. Text is on-warning-soft. */
+  --metal-danger: linear-gradient(165deg, oklch(0.33 0.11 12.1) 0%, oklch(0.24 0.094 12.1) 38%, oklch(0.44 0.121 12.1) 50%, oklch(0.21 0.085 12.1) 62%, oklch(0.3 0.11 12.1) 100%); /* Danger tags and the danger button hover. Text is on-danger-soft. */
+  --metal-sheen: inset 0 1px 0 oklch(1 0 0 / 0.22), inset 0 -1px 0 oklch(0 0 0 / 0.45); /* The edge catchlight that goes with every metal finish: a light line on top, a dark line beneath. */
+  --environment-horizon: linear-gradient(to top, oklch(0.61 0.211 263 / 0.42) 0%, oklch(0.73 0.185 53 / 0.22) 55%, oklch(0 0 0 / 0) 100%); /* Painted over the bottom 25% of the viewport. */
+  --environment-rules: repeating-linear-gradient(to bottom, oklch(0.61 0.211 263 / 0.1) 0px, oklch(0.61 0.211 263 / 0.1) 1px, oklch(0 0 0 / 0) 1px, oklch(0 0 0 / 0) 32px); /* Horizontal rules every 32px (a vertical set runs at the same pitch). */
+  --environment-scanline: repeating-linear-gradient(to bottom, oklch(1 0 0 / 0.05) 0px, oklch(1 0 0 / 0.05) 2px, oklch(0 0 0 / 0) 2px, oklch(0 0 0 / 0) 4px); /* The 2px scanline at 5%. */
+  --font-display: Bahnschrift, Eurostile, "Arial Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  --font-sans: Consolas, "Lucida Console", "DejaVu Sans Mono", monospace;
+  --font-mono: Consolas, "Lucida Console", "DejaVu Sans Mono", monospace;
+  --text-type-display: 700 48.83px/1.05 var(--font-display); /* Hero headline. */
+  --text-type-h1: 700 39.06px/1.1 var(--font-display); /* Page headings. */
+  --text-type-h2: 700 31.25px/1.15 var(--font-display); /* Section titles. */
+  --text-type-h3: 700 25px/1.2 var(--font-display); /* Dialog titles, the Prism title. */
+  --text-type-h4: 700 20px/1.25 var(--font-display); /* Panel, card and table titles. */
+  --text-type-body: 400 16px/1.35 var(--font-sans); /* Body copy. Leading 1.35. */
+  --text-type-body-strong: 700 16px/1.35 var(--font-sans); /* Button labels, emphasis. */
+  --text-type-small: 400 12.8px/1.35 var(--font-sans); /* Hints, meta, labels. Sentence case, no tracking. */
+}
+.type-display {
+  font-family: var(--font-display);
+  font-size: 48.83px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: 39.06px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: 31.25px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.type-h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.type-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.type-body-strong {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.type-small {
+  font-family: var(--font-sans);
+  font-size: 12.8px;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: 0;
+}

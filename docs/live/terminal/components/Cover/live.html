@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script src="../bundle.js"></script>
+<meta charset="utf-8">
+<title>Terminal</title>
+<style>
+  html,body{margin:0;height:100%}
+  body{background-color:var(--background);color:var(--text);font-family:var(--font-mono);overflow:hidden}
+  .cover{position:relative;height:288px;overflow:hidden}
+  .art{position:absolute;top:0;left:480px;width:480px;height:288px;overflow:hidden}
+  .art svg{display:block;width:480px;height:288px}
+  .phos{fill:var(--primary)} .dim{fill:var(--text-secondary)} .soft{fill:var(--primary-soft)} .dot{fill:var(--primary)} .edge{fill:none;stroke:var(--border-strong);stroke-width:1}
+  .blk{rx:var(--radius-0)}
+  .words{position:absolute;left:var(--space-6);bottom:var(--space-6);max-width:440px}
+  .name{margin:0;font-size:88px;line-height:.9;font-weight:400;color:var(--primary-strong)}
+  .tag{margin:var(--space-2) 0 0 4px;font-size:14px;line-height:20px;color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      primary 168x232 bled off the top (the phosphor, the identity) , text-secondary 72x104 (the second brightness), primary-soft 184x176 bleeding off the right edge (the dim wash); about a third of 960x288
+  arrangement one tall phosphor slab with two satellites, bottoms on one line at space-6 above the edge, space-6 gutters
+  pattern     dot grid at the space-6 pitch, from "precise, technical, mono, a grid": 36 phosphor dots over the soft block, the page's own environment
+  scales      sides in space-6 multiples; gutters space-6; dot pitch space-6; every corner radius-0
+-->
+<rect class="phos blk" x="24" y="-8" width="168" height="232"/>
+<rect class="dim blk" x="216" y="120" width="72" height="104"/>
+<rect class="soft blk" x="312" y="48" width="184" height="176"/>
+<rect class="dot" x="334" y="70" width="4" height="4"/>
+<rect class="dot" x="334" y="94" width="4" height="4"/>
+<rect class="dot" x="334" y="118" width="4" height="4"/>
+<rect class="dot" x="334" y="142" width="4" height="4"/>
+<rect class="dot" x="334" y="166" width="4" height="4"/>
+<rect class="dot" x="334" y="190" width="4" height="4"/>
+<rect class="dot" x="358" y="70" width="4" height="4"/>
+<rect class="dot" x="358" y="94" width="4" height="4"/>
+<rect class="dot" x="358" y="118" width="4" height="4"/>
+<rect class="dot" x="358" y="142" width="4" height="4"/>
+<rect class="dot" x="358" y="166" width="4" height="4"/>
+<rect class="dot" x="358" y="190" width="4" height="4"/>
+<rect class="dot" x="382" y="70" width="4" height="4"/>
+<rect class="dot" x="382" y="94" width="4" height="4"/>
+<rect class="dot" x="382" y="118" width="4" height="4"/>
+<rect class="dot" x="382" y="142" width="4" height="4"/>
+<rect class="dot" x="382" y="166" width="4" height="4"/>
+<rect class="dot" x="382" y="190" width="4" height="4"/>
+<rect class="dot" x="406" y="70" width="4" height="4"/>
+<rect class="dot" x="406" y="94" width="4" height="4"/>
+<rect class="dot" x="406" y="118" width="4" height="4"/>
+<rect class="dot" x="406" y="142" width="4" height="4"/>
+<rect class="dot" x="406" y="166" width="4" height="4"/>
+<rect class="dot" x="406" y="190" width="4" height="4"/>
+<rect class="dot" x="430" y="70" width="4" height="4"/>
+<rect class="dot" x="430" y="94" width="4" height="4"/>
+<rect class="dot" x="430" y="118" width="4" height="4"/>
+<rect class="dot" x="430" y="142" width="4" height="4"/>
+<rect class="dot" x="430" y="166" width="4" height="4"/>
+<rect class="dot" x="430" y="190" width="4" height="4"/>
+<rect class="dot" x="454" y="70" width="4" height="4"/>
+<rect class="dot" x="454" y="94" width="4" height="4"/>
+<rect class="dot" x="454" y="118" width="4" height="4"/>
+<rect class="dot" x="454" y="142" width="4" height="4"/>
+<rect class="dot" x="454" y="166" width="4" height="4"/>
+<rect class="dot" x="454" y="190" width="4" height="4"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Terminal</h1>
+<p class="tag">One phosphor, three brightnesses, one black.</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,4677 @@
+/*
+ * Prism Design: component stylesheet.
+ * Composed from princemanjee/princerehman.com@398689e:
+ *   1. theme values the token file cannot carry (per-theme blur and
+ *      saturation, SVG filter references, color-mix popover surface),
+ *      copied from src/styles/tokens.css;
+ *   2. src/styles/global.css verbatim (@imports removed);
+ *   3. every <style> block of src/components/*.astro, with Astro's
+ *      :global(...) wrappers unwrapped. Selectors are otherwise unchanged.
+ */
+
+:root {
+  --surface-popover: color-mix(in oklch, var(--bg-2) 95%, transparent);
+}
+:root[data-theme="light"] {
+  --glass-blur: 12px;
+  --glass-saturate: 160%;
+  --brand-filter-xs: url(#prism-polished-small);
+}
+:root[data-theme="hybrid"] {
+  --glass-blur: 10px;
+  --glass-saturate: 150%;
+  --brand-filter-xs: url(#prism-polished-small-bright);
+}
+:root[data-theme="neomorphic"] {
+  --glass-blur: 0px;
+  --glass-saturate: 100%;
+  --brand-filter-xs: url(#prism-polished-small);
+}
+
+/* ===== src/styles/global.css (verbatim, @imports removed) ===== */
+/*
+ * Global styles. Imports tokens and typography, applies them.
+ * Component-specific styles live inside .astro files via scoped CSS.
+ */
+
+
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  /*
+   * Palette presets set --bg-gradient to a full multi-color gradient that
+   * flows through their assigned background colors; when set it wins. Mono
+   * swatches leave it unset, falling back to the bg-1..4 stops + overlays.
+   */
+  background: var(--bg-gradient,
+    radial-gradient(ellipse at 20% 0%, var(--bg-overlay-1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, var(--bg-overlay-2) 0%, transparent 55%),
+    linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 35%, var(--bg-3) 70%, var(--bg-4) 100%));
+  background-attachment: fixed;
+  color: var(--color-fg-primary);
+  font-family: var(--font-body);
+  transition: background-color var(--duration-base) var(--easing-out),
+              color var(--duration-base) var(--easing-out);
+}
+
+main {
+  max-width: var(--content-width-xl);
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-lg) var(--space-4xl);
+}
+
+a {
+  color: var(--accent-royal-bright);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-fast) var(--easing-out),
+              color var(--duration-fast) var(--easing-out);
+}
+
+a:hover {
+  color: var(--color-fg-primary);
+  border-bottom-color: var(--color-fg-primary);
+}
+
+::selection {
+  background: var(--accent-royal);
+  color: var(--color-fg-primary);
+}
+
+/*
+ * .oz alternate accent — the Emerald City CTA class.
+ *
+ * Use on CTAs that need to break out from the active accent palette,
+ * giving them a distinct emerald signature regardless of theme. The
+ * runtime in src/lib/prism-runtime.ts sets `--oz-color` based on the
+ * active base hue: emerald by default, but ruby red when the active
+ * hue lands in the green band (~100-180°) so the alt accent still
+ * reads as distinct on a green-keyed palette (Dorothy's ruby slippers
+ * when the world is the Emerald City).
+ *
+ * Applied to text, borders, and glows. Doesn't change layout.
+ */
+.oz {
+  color: var(--oz-color, var(--accent-emerald));
+}
+.oz-bg {
+  background-color: var(--oz-color, var(--accent-emerald));
+}
+.oz-border {
+  border-color: var(--oz-color, var(--accent-emerald));
+}
+.oz-glow {
+  box-shadow: 0 0 24px var(--oz-color, var(--accent-emerald));
+}
+
+/*
+ * ─────────────────────────────────────────────────────────────────────
+ * SURFACE FINISH — the material distinction between glass and neomorphic.
+ *
+ * Glass themes (dark, light, hybrid, system): a high-polish glossy sheen
+ * (bright top gloss + diagonal reflection streak) over the frosted
+ * surface. Wet, reflective.
+ *
+ * Neomorphic: NO gloss, NO backdrop blur. A dry, coarse sandpaper grain
+ * (SVG fractal noise) over a soft matte surface. This grain is the key
+ * cue that separates neomorphic from the light glass theme, which
+ * otherwise share a light background.
+ *
+ * Applies to EVERY part regardless of color scheme, keyed only on
+ * data-theme (so it is identical for mono swatches and palette presets):
+ *   - Full finish (gloss/grit ::after): .glass-panel (Hero, FactsPanel,
+ *     CaseStudy, contact), .case-study-card, .nav-bar, .nav-dropdown-menu,
+ *     .mobile-nav-panel, .prism-panel.
+ *   - Buttons / trigger (gloss ::after, matte in neo; no grain so bare-text
+ *     labels stay crisp per the WCAG hard rule): .glass-btn, .prism-trigger.
+ *   - Form controls (can't host pseudo-elements): kept frosted in glass,
+ *     forced matte (no blur) in neo via the matte rule below.
+ * ─────────────────────────────────────────────────────────────────────
+ */
+
+/* Only set position on surfaces that are statically positioned. The
+ * floating ones (.nav-dropdown-menu, .mobile-nav-panel, .prism-panel,
+ * .prism-trigger) are already absolute/fixed, so their ::after is
+ * contained without us touching position. .glass-btn / .nav-bar are
+ * already position:relative. */
+.glass-panel,
+.case-study-card,
+.mobile-nav-trigger {
+  position: relative;
+}
+
+/* Finish overlay. ::after matches the box (border-radius: inherit) so it
+ * never spills past rounded corners and needs no overflow clip (which
+ * would cut ambient drop shadows). Sits below content. */
+.glass-panel::after,
+.case-study-card::after,
+.nav-bar::after,
+.nav-dropdown-menu::after,
+.mobile-nav-panel::after,
+.prism-panel::after,
+.glass-btn::after,
+.prism-trigger::after,
+.mobile-nav-trigger::after,
+.glass-field-shell::after,
+.case-study-download-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Keep each surface's content above the finish overlay. */
+.glass-panel > *,
+.case-study-card > *,
+.nav-bar > *,
+.nav-dropdown-menu > *,
+.mobile-nav-panel > *,
+.prism-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass high-polish — every theme except neomorphic. Large surfaces get
+ * the diagonal reflection + top gloss; buttons/trigger get a softer top
+ * sheen (their bare-text labels sit in the transparent zone). */
+:root:not([data-theme="neomorphic"]) .glass-panel::after,
+:root:not([data-theme="neomorphic"]) .case-study-card::after,
+:root:not([data-theme="neomorphic"]) .nav-bar::after,
+:root:not([data-theme="neomorphic"]) .nav-dropdown-menu::after,
+:root:not([data-theme="neomorphic"]) .mobile-nav-panel::after,
+:root:not([data-theme="neomorphic"]) .prism-panel::after {
+  background:
+    linear-gradient(125deg,
+      oklch(1 0 0 / 0.16) 0%,
+      oklch(1 0 0 / 0.06) 13%,
+      transparent 33%),
+    linear-gradient(180deg,
+      oklch(1 0 0 / 0.10) 0%,
+      oklch(1 0 0 / 0.03) 11%,
+      transparent 28%);
+}
+
+:root:not([data-theme="neomorphic"]) .glass-btn::after,
+:root:not([data-theme="neomorphic"]) .prism-trigger::after,
+:root:not([data-theme="neomorphic"]) .mobile-nav-trigger::after,
+:root:not([data-theme="neomorphic"]) .glass-field-shell::after,
+:root:not([data-theme="neomorphic"]) .case-study-download-icon::after {
+  background: linear-gradient(180deg,
+    oklch(1 0 0 / 0.16) 0%,
+    oklch(1 0 0 / 0.05) 38%,
+    transparent 70%);
+}
+
+/* Neomorphic matte — kill backdrop blur on EVERY glass surface, including
+ * form controls. !important beats the components' own scoped backdrop
+ * rules. Nothing reads as frosted glass in neomorphic. */
+:root[data-theme="neomorphic"] .glass-panel,
+:root[data-theme="neomorphic"] .case-study-card,
+:root[data-theme="neomorphic"] .nav-bar,
+:root[data-theme="neomorphic"] .nav-dropdown-menu,
+:root[data-theme="neomorphic"] .mobile-nav-panel,
+:root[data-theme="neomorphic"] .prism-panel,
+:root[data-theme="neomorphic"] .prism-trigger,
+:root[data-theme="neomorphic"] .mobile-nav-trigger,
+:root[data-theme="neomorphic"] .glass-btn,
+:root[data-theme="neomorphic"] .glass-input,
+:root[data-theme="neomorphic"] .glass-textarea,
+:root[data-theme="neomorphic"] .glass-select {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Neomorphic — soft matte dual-shadow extrusion on the main panel families. */
+:root[data-theme="neomorphic"] .glass-panel,
+:root[data-theme="neomorphic"] .case-study-card {
+  border-color: transparent;
+  box-shadow:
+    7px 7px 16px var(--neo-shadow-dark, oklch(0.40 0.04 80 / 0.20)),
+    -7px -7px 16px var(--neo-shadow-light, oklch(1 0 0 / 0.85)),
+    inset 0 1px 1px var(--neo-shadow-light, oklch(1 0 0 / 0.85));
+}
+
+/* Neomorphic — coarse sandpaper grain over the matte surfaces. Two grain
+ * layers (a larger cloudy tooth + a finer speckle), raw (no blend) so the
+ * dry black-and-white grit reads at full strength. Not applied to buttons
+ * or the trigger so their labels/icons stay crisp. */
+:root[data-theme="neomorphic"] .glass-panel::after,
+:root[data-theme="neomorphic"] .case-study-card::after,
+:root[data-theme="neomorphic"] .nav-bar::after,
+:root[data-theme="neomorphic"] .nav-dropdown-menu::after,
+:root[data-theme="neomorphic"] .mobile-nav-panel::after,
+:root[data-theme="neomorphic"] .prism-panel::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  background-size: 120px 120px, 80px 80px;
+  opacity: 0.32;
+}
+
+/*
+ * ALL inner case-study panels (section cards + feature-bullet cards) AND ALL
+ * badges (availability + tech-stack chips) get the SAME polished-glass finish
+ * as the big panels: a beveled glass body (inset top/bottom highlights) plus a
+ * glossy sheen. Neomorphic swaps the glass for dry grain on the panels.
+ *
+ * --cs-glass-surface : panels + feature cards (full bevel)
+ * --cs-glass-badge   : availability + tech-stack badges (lighter bevel)
+ */
+.case-study--twopane .case-study-section,
+.case-study--multicol .case-study-section,
+.case-study--twopane .case-study-feature-item,
+.case-study--multicol .case-study-feature-item,
+.case-study--twopane .case-study-decision,
+.case-study--multicol .case-study-decision,
+.case-study-availability,
+.case-study-card-availability,
+.case-study-tech-tag {
+  position: relative;
+}
+.case-study--twopane .case-study-section::after,
+.case-study--multicol .case-study-section::after,
+.case-study--twopane .case-study-feature-item::after,
+.case-study--multicol .case-study-feature-item::after,
+.case-study--twopane .case-study-decision::after,
+.case-study--multicol .case-study-decision::after,
+.case-study-availability::after,
+.case-study-card-availability::after,
+.case-study-tech-tag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+.case-study--twopane .case-study-section > *,
+.case-study--multicol .case-study-section > *,
+.case-study--twopane .case-study-decision > *,
+.case-study--multicol .case-study-decision > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass themes: beveled glass body on every panel, card and badge. */
+:root:not([data-theme="neomorphic"]) .case-study--twopane .case-study-section,
+:root:not([data-theme="neomorphic"]) .case-study--multicol .case-study-section,
+:root:not([data-theme="neomorphic"]) .case-study--twopane .case-study-feature-item,
+:root:not([data-theme="neomorphic"]) .case-study--multicol .case-study-feature-item,
+:root:not([data-theme="neomorphic"]) .case-study--twopane .case-study-decision,
+:root:not([data-theme="neomorphic"]) .case-study--multicol .case-study-decision {
+  box-shadow:
+    inset 0 2px 1px var(--highlight-top),
+    inset 0 5px 10px var(--highlight-top-soft),
+    inset 0 -2px 1px var(--highlight-bottom),
+    inset 0 -5px 10px var(--highlight-bottom-soft),
+    0 6px 18px oklch(0 0 0 / 0.18);
+}
+:root:not([data-theme="neomorphic"]) .case-study-availability,
+:root:not([data-theme="neomorphic"]) .case-study-card-availability,
+:root:not([data-theme="neomorphic"]) .case-study-tech-tag {
+  box-shadow:
+    inset 0 1px 1px var(--highlight-top),
+    inset 0 2px 4px var(--highlight-top-soft),
+    inset 0 -1px 1px var(--highlight-bottom),
+    0 2px 6px oklch(0 0 0 / 0.20);
+}
+
+/* Glass themes: glossy sheen overlay on all of the above. */
+:root:not([data-theme="neomorphic"]) .case-study--twopane .case-study-section::after,
+:root:not([data-theme="neomorphic"]) .case-study--multicol .case-study-section::after,
+:root:not([data-theme="neomorphic"]) .case-study--twopane .case-study-feature-item::after,
+:root:not([data-theme="neomorphic"]) .case-study--multicol .case-study-feature-item::after,
+:root:not([data-theme="neomorphic"]) .case-study--twopane .case-study-decision::after,
+:root:not([data-theme="neomorphic"]) .case-study--multicol .case-study-decision::after,
+:root:not([data-theme="neomorphic"]) .case-study-availability::after,
+:root:not([data-theme="neomorphic"]) .case-study-card-availability::after,
+:root:not([data-theme="neomorphic"]) .case-study-tech-tag::after {
+  background:
+    linear-gradient(125deg,
+      oklch(1 0 0 / 0.22) 0%,
+      oklch(1 0 0 / 0.08) 16%,
+      transparent 40%),
+    linear-gradient(180deg,
+      oklch(1 0 0 / 0.16) 0%,
+      oklch(1 0 0 / 0.05) 14%,
+      transparent 36%);
+}
+
+/*
+ * PANEL TINT CLASSES — each tints a panel toward a different colour drawn from
+ * the active palette's OWN colours (--panel-c1..c4, emitted by the generator;
+ * presets use their real palette colours, mono derives them from base-hue
+ * rotations). Applies in EVERY mode (glass and neomorphic). Reusable on any
+ * panel; also auto-cycled across the case-study section panels below.
+ */
+.panel-a { --panel-tint: var(--panel-c1, var(--accent-royal)); }
+.panel-b { --panel-tint: var(--panel-c2, var(--accent-emerald)); }
+.panel-c { --panel-tint: var(--panel-c3, var(--accent-royal)); }
+.panel-d { --panel-tint: var(--panel-c4, var(--accent-emerald)); }
+
+/* Nested-depth variation (NOT a per-section rainbow): the outer panel is the
+ * base glass surface, the section panels step to palette colour 1, and the
+ * feature cards nested inside step to palette colour 2 — so each nested level
+ * visibly differs from the panel it sits in. The actual tint backgrounds are
+ * applied in CaseStudy.astro's scoped styles (so they win the cascade); this
+ * block intentionally no longer sets them here. */
+
+/* Neomorphic: dry grain on the panels AND the badges (so badges are matte-
+ * gritty in neo, not flat — they get the glass bevel/gloss only in glass
+ * themes). */
+:root[data-theme="neomorphic"] .case-study--twopane .case-study-section::after,
+:root[data-theme="neomorphic"] .case-study--multicol .case-study-section::after,
+:root[data-theme="neomorphic"] .case-study--twopane .case-study-feature-item::after,
+:root[data-theme="neomorphic"] .case-study--multicol .case-study-feature-item::after,
+:root[data-theme="neomorphic"] .case-study--twopane .case-study-decision::after,
+:root[data-theme="neomorphic"] .case-study--multicol .case-study-decision::after,
+:root[data-theme="neomorphic"] .case-study-availability::after,
+:root[data-theme="neomorphic"] .case-study-card-availability::after,
+:root[data-theme="neomorphic"] .case-study-tech-tag::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size: 120px 120px, 80px 80px;
+  opacity: 0.3;
+}
+
+/*
+ * PANEL TITLES (case-study section headings in the layout modes): larger than
+ * the body text (they were a tiny uppercase label before — nonsensical),
+ * readable, and a colour distinct from the body — the palette's primary accent
+ * at a lightness tuned per theme (light accent on dark panels, deep accent on
+ * light/neo panels) so it stays legible in EVERY mode.
+ */
+.case-study--twopane .case-study-body .case-study-section-heading,
+.case-study--multicol .case-study-body .case-study-section-heading {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: var(--tracking-tight);
+  /* Accent HUE for distinction from body, but lightness forced near-white on
+   * dark panels so it stays readable even when the panel is tinted the same
+   * hue. */
+  color: color-mix(in oklch, var(--accent-royal-bright) 60%, white 40%);
+  margin-bottom: var(--space-lg);
+}
+/* Light / neomorphic / system-light: force the title near-black instead. */
+:root[data-theme="light"] .case-study--twopane .case-study-body .case-study-section-heading,
+:root[data-theme="light"] .case-study--multicol .case-study-body .case-study-section-heading,
+:root[data-theme="neomorphic"] .case-study--twopane .case-study-body .case-study-section-heading,
+:root[data-theme="neomorphic"] .case-study--multicol .case-study-body .case-study-section-heading {
+  color: color-mix(in oklch, var(--accent-royal-deep) 62%, black 38%);
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] .case-study--twopane .case-study-body .case-study-section-heading,
+  :root[data-theme="system"] .case-study--multicol .case-study-body .case-study-section-heading {
+    color: color-mix(in oklch, var(--accent-royal-deep) 62%, black 38%);
+  }
+}
+
+/*
+ * Remaining card surfaces that must ALSO get the glass finish: the download
+ * cards, the "continue reading" cards, and the work-overview "also" cards.
+ * Glossy sheen in glass themes, dry grit in neomorphic — same as every other
+ * panel. (They keep their own existing drop shadows.)
+ */
+.case-study-download-link,
+.continue-card,
+.also-card {
+  position: relative;
+}
+.case-study-download-link::after,
+.continue-card::after,
+.also-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+.case-study-download-link > *,
+.continue-card > *,
+.also-card > * {
+  position: relative;
+  z-index: 1;
+}
+/* Glass themes: glossy sheen. */
+:root:not([data-theme="neomorphic"]) .case-study-download-link::after,
+:root:not([data-theme="neomorphic"]) .continue-card::after,
+:root:not([data-theme="neomorphic"]) .also-card::after {
+  background:
+    linear-gradient(125deg,
+      oklch(1 0 0 / 0.16) 0%,
+      oklch(1 0 0 / 0.06) 13%,
+      transparent 34%),
+    linear-gradient(180deg,
+      oklch(1 0 0 / 0.12) 0%,
+      oklch(1 0 0 / 0.04) 12%,
+      transparent 32%);
+}
+/* Neomorphic: dry grit, no blur. */
+:root[data-theme="neomorphic"] .case-study-download-link,
+:root[data-theme="neomorphic"] .continue-card,
+:root[data-theme="neomorphic"] .also-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-theme="neomorphic"] .case-study-download-link::after,
+:root[data-theme="neomorphic"] .continue-card::after,
+:root[data-theme="neomorphic"] .also-card::after,
+:root[data-theme="neomorphic"] .glass-field-shell::after,
+:root[data-theme="neomorphic"] .case-study-download-icon::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size: 120px 120px, 80px 80px;
+  opacity: 0.3;
+}
+
+/*
+ * ─────────────────────────────────────────────────────────────────────
+ * TECH TAG — the site's reusable glossy display pill. Matches the
+ * surface treatment used by .case-study-tech-tag (bevel + gloss sheen
+ * in glass themes, gritty matte in neomorphic). Use for non-interactive
+ * skill / tech / tag chips anywhere on the site so they share one
+ * brand-consistent appearance.
+ *
+ * Variants:
+ *   .tech-tag          — neutral surface, secondary text colour
+ *   .tech-tag--accent  — royal-accent tinted surface for "matched" state
+ * ─────────────────────────────────────────────────────────────────────
+ */
+.tech-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-fg-secondary);
+  background: var(--glass-bg-hover);
+  border: 1px solid var(--glass-border);
+}
+.tech-tag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+.tech-tag > * {
+  position: relative;
+  z-index: 1;
+}
+.tech-tag--accent {
+  color: var(--color-fg-primary);
+  background: color-mix(in oklch, var(--accent-royal) 18%, transparent);
+  border-color: color-mix(in oklch, var(--accent-royal) 40%, var(--glass-border));
+}
+
+:root:not([data-theme="neomorphic"]) .tech-tag {
+  box-shadow:
+    inset 0 1px 1px var(--highlight-top),
+    inset 0 2px 4px var(--highlight-top-soft),
+    inset 0 -1px 1px var(--highlight-bottom),
+    0 2px 6px oklch(0 0 0 / 0.20);
+}
+:root:not([data-theme="neomorphic"]) .tech-tag::after {
+  background:
+    linear-gradient(125deg,
+      oklch(1 0 0 / 0.22) 0%,
+      oklch(1 0 0 / 0.08) 16%,
+      transparent 40%),
+    linear-gradient(180deg,
+      oklch(1 0 0 / 0.16) 0%,
+      oklch(1 0 0 / 0.05) 14%,
+      transparent 36%);
+}
+:root[data-theme="neomorphic"] .tech-tag::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  opacity: 0.3;
+}
+
+/* Utility for visually-hidden content (still accessible to screen readers). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ===== src/components/BrandMark.astro <style> ===== */
+
+  /*
+   * Orb frame: a circular container with backdrop blur, layered inset
+   * bevel highlights creating curved arcs at top and bottom edges, and
+   * a strong outer drop shadow grounding it as a 3D object.
+   * Atmospheric royal-blue glow extends beyond the orb.
+   */
+  .brand-mark {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.20) 0%, transparent 50%),
+      rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px) saturate(150%);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    box-shadow:
+      inset 0 4px 2px rgba(255, 255, 255, 1),
+      inset 0 8px 16px rgba(255, 255, 255, 0.35),
+      inset 0 -4px 2px rgba(255, 255, 255, 0.65),
+      inset 0 -8px 16px rgba(255, 255, 255, 0.15),
+      inset 6px 0 14px rgba(0, 0, 0, 0.15),
+      inset -6px 0 14px rgba(0, 0, 0, 0.15),
+      0 12px 32px rgba(0, 0, 0, 0.50),
+      0 32px 80px rgba(0, 0, 0, 0.45),
+      0 0 100px var(--brand-glow);
+    flex-shrink: 0;
+    transition: transform var(--duration-slow) var(--easing-out);
+  }
+
+  /* Subtle lift when the brand mark is inside an interactive parent (a/button). */
+  a:hover .brand-mark,
+  button:hover .brand-mark {
+    transform: translateY(-2px);
+  }
+
+  /* SVG container fills 75% of the orb diameter, centered. */
+  .brand-mark-svg {
+    width: 75%;
+    height: 75%;
+    color: var(--brand-color);
+    filter:
+      url(#prism-embossed-pronounced)
+      drop-shadow(0 6px 10px oklch(0 0 0 / 0.55))
+      drop-shadow(0 12px 24px oklch(0 0 0 / 0.35))
+      drop-shadow(0 0 24px var(--brand-glow));
+  }
+
+  /*
+   * The chevron path itself.
+   * stroke-linecap: round  → soft elegant terminals
+   * stroke-linejoin: round → smooth apex curve
+   * stroke-width: 10       → medium weight, reads clearly at all sizes
+   */
+  .brand-mark-chevron {
+    stroke: currentColor;
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+
+  /* Size variants */
+  .brand-mark--sm   { width: 32px;  height: 32px; }
+  .brand-mark--md   { width: 48px;  height: 48px; }
+  .brand-mark--lg   { width: 96px;  height: 96px; }
+  .brand-mark--xl   { width: 140px; height: 140px; }
+  .brand-mark--hero { width: 280px; height: 280px; }
+
+  /* Reduced shadow weight for tiny sizes to prevent visual mud */
+  .brand-mark--sm {
+    box-shadow:
+      inset 0 2px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -2px 1px rgba(255, 255, 255, 0.55),
+      inset 3px 0 6px rgba(0, 0, 0, 0.12),
+      inset -3px 0 6px rgba(0, 0, 0, 0.12),
+      0 4px 12px rgba(0, 0, 0, 0.40),
+      0 0 30px var(--brand-glow);
+  }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .brand-mark {
+      transition: none;
+    }
+    a:hover .brand-mark,
+    button:hover .brand-mark {
+      transform: none;
+    }
+  }
+
+
+/* ===== src/components/BrandName.astro <style> ===== */
+
+  .brand-name {
+    /* Protected brand styles. !important guards against accidental override. */
+    font-family: var(--font-display) !important;
+    font-weight: 600 !important;
+    letter-spacing: var(--tracking-tight) !important;
+    color: var(--brand-color) !important;
+
+    display: block;
+    line-height: 1;
+    padding-bottom: 0.2em;
+    margin: 0;
+
+    /* Polished glass treatment: SVG filter for rounded specular bevel
+       plus drop-shadows for the ambient ground and the royal blue halo. */
+    filter:
+      url(#prism-polished)
+      drop-shadow(0 12px 24px oklch(0 0 0 / 0.45))
+      drop-shadow(0 24px 48px oklch(0 0 0 / 0.25))
+      drop-shadow(0 0 60px var(--brand-glow))
+      drop-shadow(0 0 140px var(--brand-glow));
+  }
+
+  .brand-name--inline { display: inline-block; }
+
+  /* xs: footer + mobile-nav header. Uses a per-context filter exposed
+     via --brand-filter-xs so dark surfaces get the bright variant and
+     light surfaces get the tinted-subtle variant. Theme defaults are
+     set in tokens.css; the MobileNav panel forces bright via its own
+     scoped variable override since its background is hardcoded dark
+     regardless of active theme. */
+  .brand-name--xs {
+    font-size: 25px;
+    filter:
+      var(--brand-filter-xs, url(#prism-polished-small))
+      drop-shadow(0 3px 6px oklch(0 0 0 / 0.50))
+      drop-shadow(0 6px 12px oklch(0 0 0 / 0.20))
+      drop-shadow(0 0 14px var(--brand-glow));
+  }
+
+  .brand-name--sm { font-size: 32px; }
+  .brand-name--md { font-size: 56px; }
+  .brand-name--lg { font-size: 76px; }
+
+  /* Hero size: bigger letterspacing reduction, stronger glow */
+  .brand-name--xl {
+    font-size: clamp(64px, 8vw + 1rem, 104px);
+    letter-spacing: var(--tracking-tighter) !important;
+    filter:
+      url(#prism-polished)
+      drop-shadow(0 16px 32px oklch(0 0 0 / 0.50))
+      drop-shadow(0 32px 64px oklch(0 0 0 / 0.30))
+      drop-shadow(0 0 70px var(--brand-glow))
+      drop-shadow(0 0 180px var(--brand-glow));
+  }
+
+
+/* ===== src/components/CaseStudy.astro <style> ===== */
+
+  /* Zoomable images invite a click. */
+  .case-study-zoomable {
+    cursor: zoom-in;
+  }
+  .case-study-zoomable:focus-visible {
+    outline: 2px solid var(--accent-royal-bright);
+    outline-offset: 3px;
+  }
+
+  /* ── Lightbox ────────────────────────────────────────────────────── */
+  .cs-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    opacity: 0;
+    transition: opacity var(--duration-base, 240ms) var(--easing-out, ease);
+  }
+  .cs-lightbox.is-open {
+    opacity: 1;
+  }
+  /* The `hidden` attribute must win over display:flex, otherwise the overlay
+   * stays in the layout (invisible at opacity 0) and its backdrop intercepts
+   * every click on the page. */
+  .cs-lightbox[hidden] {
+    display: none;
+  }
+
+  .cs-lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: oklch(0 0 0 / 0.62);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    cursor: zoom-out;
+  }
+
+  /* The stage shrink-wraps the displayed image: its aspect ratio is set from
+   * the image's natural dimensions (--cs-img-aspect, written by the script),
+   * and it grows to the largest box of that ratio that fits within 94vw×92vh.
+   * Because the stage now matches the image bounds exactly, the close button
+   * anchored to the stage corner sits on the image's actual corner (no
+   * letterbox gap). The image still scales UP to fill it. */
+  .cs-lightbox-stage {
+    position: relative;
+    aspect-ratio: var(--cs-img-aspect, 1.7778);
+    width: min(92vw, calc(90vh * var(--cs-img-aspect, 1.7778)));
+    height: auto;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.96);
+    transition: transform var(--duration-base, 240ms) var(--easing-out, ease);
+  }
+  .cs-lightbox.is-open .cs-lightbox-stage {
+    transform: scale(1);
+  }
+
+  .cs-lightbox-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 50px oklch(0 0 0 / 0.55));
+  }
+
+  /* Round close button CENTERED on the image's top-right corner: its center
+   * sits exactly on the corner point, so ~3/4 of it floats in the dark
+   * diagonal outside the image and only its inner edge reaches the corner
+   * (empty image padding, not content). top/right = -(size/2). */
+  .cs-lightbox-close {
+    position: absolute;
+    top: -22px;
+    right: -22px;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid color-mix(in oklch, var(--accent-royal-bright) 70%, white 30%);
+    background: oklch(0.18 0.02 270 / 0.9);
+    color: oklch(1 0 0 / 0.98);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    /* Steady strong accent glow under the radar-ping rings below. */
+    box-shadow:
+      0 4px 14px oklch(0 0 0 / 0.45),
+      0 0 26px color-mix(in oklch, var(--accent-royal-bright) 85%, transparent);
+    transition:
+      transform var(--duration-fast, 150ms) var(--easing-out, ease),
+      background var(--duration-fast, 150ms) var(--easing-out, ease);
+  }
+
+  /* Two staggered "radar ping" rings expand and fade out from the button so
+   * the close affordance is unmistakable. Pseudo-elements (the X itself is an
+   * <svg> child) so their scale animation never conflicts with the button's
+   * own hover/press transforms. */
+  .cs-lightbox-close::before,
+  .cs-lightbox-close::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid color-mix(in oklch, var(--accent-royal-bright) 80%, white 20%);
+    animation: cs-close-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+  .cs-lightbox-close::after {
+    animation-delay: 0.9s;
+  }
+  @keyframes cs-close-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  .cs-lightbox-close:hover {
+    transform: scale(1.12);
+    background: oklch(0.28 0.03 270 / 0.95);
+  }
+  .cs-lightbox-close:active {
+    transform: scale(0.94);
+  }
+  .cs-lightbox-close svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    fill: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs-lightbox,
+    .cs-lightbox-stage,
+    .cs-lightbox-close {
+      transition: none;
+    }
+    /* No ping rings, but keep a strong steady glow so the button is still
+     * easy to find. */
+    .cs-lightbox-close::before,
+    .cs-lightbox-close::after {
+      animation: none;
+      opacity: 0;
+    }
+    .cs-lightbox-close {
+      box-shadow:
+        0 4px 14px oklch(0 0 0 / 0.45),
+        0 0 26px color-mix(in oklch, var(--accent-royal-bright) 85%, transparent);
+    }
+  }
+
+  .case-study {
+    padding: var(--space-3xl);
+    margin-bottom: var(--space-3xl);
+    /* Flex column so the rail (moved before the body in source for the
+     * two-pane float) can be re-ordered back below the body in every OTHER
+     * layout. Two-pane overrides display to block to get a float context. */
+    display: flex;
+    flex-direction: column;
+  }
+  .case-study > .case-study-header { order: 0; }
+  .case-study > .case-study-body   { order: 1; }
+  .case-study > .case-study-rail   { order: 2; }
+
+  /*
+   * Header: project name in display serif, availability badge to the right,
+   * tagline in body sans below. The badge gives an immediate signal whether
+   * the visitor can clone the repo or whether this is a commercial product.
+   */
+  .case-study-header {
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .case-study-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-sm);
+  }
+
+  .case-study-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-4xl);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+    margin: 0;
+  }
+
+  /*
+   * Availability badge: small pill indicating the case study's status.
+   * Open-source variant uses a neutral glass treatment. Commercial
+   * variant uses a warmer amber accent to differentiate without being
+   * loud (these are not warnings, just status indicators).
+   */
+  .case-study-availability {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .case-study-availability--open-source {
+    color: rgba(180, 220, 200, 0.95);
+    background: rgba(80, 180, 130, 0.12);
+    border: 1px solid rgba(80, 180, 130, 0.30);
+  }
+
+  /*
+   * On light-surfaced themes the original pale mint text washes out
+   * against bright backgrounds. Darken to a readable emerald and bump
+   * the surface alpha slightly so the pill still reads as a pill.
+   */
+  :root[data-theme="light"] .case-study-availability--open-source,
+  :root[data-theme="neomorphic"] .case-study-availability--open-source {
+    color: oklch(0.40 0.13 153);
+    background: oklch(0.65 0.18 150 / 0.18);
+    border-color: oklch(0.50 0.15 153 / 0.45);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] .case-study-availability--open-source {
+      color: oklch(0.40 0.13 153);
+      background: oklch(0.65 0.18 150 / 0.18);
+      border-color: oklch(0.50 0.15 153 / 0.45);
+    }
+  }
+
+  .case-study-availability--commercial-preserved {
+    color: rgba(240, 210, 160, 0.95);
+    background: rgba(220, 170, 90, 0.12);
+    border: 1px solid rgba(220, 170, 90, 0.30);
+  }
+
+  /*
+   * Light-surfaced themes: darken the pale-amber text to a deep amber
+   * so the commercial pill stays legible against bright backgrounds.
+   * Mirrors the open-source override pattern above.
+   */
+  :root[data-theme="light"] .case-study-availability--commercial-preserved,
+  :root[data-theme="neomorphic"] .case-study-availability--commercial-preserved {
+    color: oklch(0.42 0.12 75);
+    background: oklch(0.75 0.14 75 / 0.22);
+    border-color: oklch(0.55 0.13 75 / 0.45);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] .case-study-availability--commercial-preserved {
+      color: oklch(0.42 0.12 75);
+      background: oklch(0.75 0.14 75 / 0.22);
+      border-color: oklch(0.55 0.13 75 / 0.45);
+    }
+  }
+
+  .case-study-tagline {
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    color: var(--color-fg-tertiary);
+    letter-spacing: var(--tracking-tight);
+    margin: 0;
+    max-width: 64ch;
+  }
+
+  /*
+   * Body sections: three structural blocks (problem, approach, status).
+   * Each has a small uppercase label and body paragraphs. The label
+   * rhythm makes the structure scannable for someone deciding whether
+   * the project is relevant to their needs.
+   */
+  .case-study-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .case-study-section {
+    margin: 0;
+  }
+
+  .case-study-section-heading {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    margin: 0 0 var(--space-md) 0;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+   * LAYOUT MODES (opt-in via a class on .case-study; the live /work pages
+   * don't set any of these, so their default single-column layout is
+   * unchanged). Used by the /layouts comparison sandbox.
+   * ════════════════════════════════════════════════════════════════════ */
+
+  /* Sections stay full-width and stacked in narrative order in EVERY mode.
+   * What changes is (1) the overall width cap and (2) the long LIST sections
+   * — "What it does" and "Tech decisions" — lay their items into an internal
+   * grid, which is what actually uses the width and cuts the scroll, while
+   * prose stays readable and the story stays in order. */
+  .case-study--multicol .case-study-feature-list,
+  .case-study--twopane .case-study-feature-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-md) var(--space-lg);
+  }
+  .case-study--multicol .case-study-feature-item,
+  .case-study--twopane .case-study-feature-item {
+    max-width: none;
+  }
+  .case-study--multicol .case-study-decisions-list,
+  .case-study--twopane .case-study-decisions-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-lg);
+  }
+  .case-study--multicol .case-study-decision-rationale,
+  .case-study--twopane .case-study-decision-rationale {
+    max-width: none;
+  }
+
+  /* Prose-only sections (problem / approach / status / role — no list, no
+   * media) flow their paragraphs into two readable columns so the narrative
+   * fills the width instead of leaving the right half empty, while each
+   * column stays a comfortable line length. The heading spans both columns. */
+  .case-study--multicol
+    .case-study-section:not(:has(ul)):not(:has(figure)):not(:has(.case-study-screenshots)),
+  .case-study--twopane
+    .case-study-section:not(:has(ul)):not(:has(figure)):not(:has(.case-study-screenshots)) {
+    columns: 2;
+    column-gap: var(--space-2xl);
+  }
+  .case-study--multicol .case-study-section-heading,
+  .case-study--twopane .case-study-section-heading {
+    column-span: all;
+  }
+  .case-study--multicol .case-study-para,
+  .case-study--twopane .case-study-para {
+    max-width: none;
+    /* Allow paragraphs to flow/split across the two columns so the browser
+     * balances column heights. `break-inside: avoid` forced each whole
+     * paragraph into one column, which left the shorter column with a large
+     * empty gap. Auto lets the text fill both columns evenly. */
+    break-inside: auto;
+  }
+
+  /* A · WIDE — readable single column, just a touch wider than the default. */
+  .case-study--wide {
+    max-width: 1344px;
+    margin-inline: auto;
+  }
+
+  /* Each section becomes a full-width PANEL, stacked vertically; the content
+   * INSIDE the panel uses columns (prose flows 2-up, lists grid out). */
+  .case-study--multicol .case-study-section,
+  .case-study--twopane .case-study-section {
+    margin: 0;
+    padding: var(--space-2xl);
+    /* Nesting step 1: section panels tint toward palette colour 1, layered
+     * over the glass surface. Defined here (scoped) so it WINS over the plain
+     * --glass-bg the base rule would apply. Every mode. */
+    background:
+      linear-gradient(0deg,
+        color-mix(in oklch, var(--panel-c1, var(--accent-royal)) 20%, transparent),
+        color-mix(in oklch, var(--panel-c1, var(--accent-royal)) 20%, transparent)),
+      var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+  }
+
+  /* B · MULTI-COLUMN — wider container; panels stack, content columns inside. */
+  .case-study--multicol {
+    max-width: 1632px;
+    margin-inline: auto;
+  }
+  .case-study--multicol .case-study-body {
+    gap: var(--space-lg);
+  }
+
+  /* C · TWO-PANE with FULL-WIDTH BREAK-OUT.
+   *
+   * The meta rail (tech stack, downloads, CTA) floats left at a fixed width and
+   * sits beside the FIRST body sections. Because it's a float, every body panel
+   * whose top falls below the rail's bottom wraps to the FULL panel width —
+   * reclaiming the gutter that used to sit empty beside the lower sections.
+   *
+   * Mechanics: display:block (not grid/flex) so the float establishes its wrap
+   * context; the rail precedes the body in source; each section is its own BFC
+   * (flow-root) so sections beside the float shrink to fit and sections below
+   * it span full width, instead of bleeding their background under the float. */
+  .case-study--twopane {
+    max-width: var(--content-width-3xl);
+    margin-inline: auto;
+    display: block;
+  }
+  .case-study--twopane .case-study-header {
+    margin: 0 0 var(--space-xl) 0;
+  }
+  .case-study--twopane .case-study-rail {
+    float: left;
+    width: 320px;
+    margin: 0 var(--space-2xl) var(--space-lg) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+  .case-study--twopane .case-study-rail .case-study-tech {
+    margin: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .case-study--twopane .case-study-rail .case-study-downloads {
+    margin: 0;
+  }
+  .case-study--twopane .case-study-body {
+    display: block;
+    margin: 0;
+  }
+  /* Each section is a BFC so it shrinks beside the float (narrow) until the
+   * float ends, then spans the full width below it. Vertical rhythm via margin
+   * (block flow, not flex gap). */
+  .case-study--twopane .case-study-body > .case-study-section {
+    display: flow-root;
+    margin-bottom: var(--space-lg);
+  }
+  /* Contain the float so the panel background fully encloses the rail. */
+  .case-study--twopane .case-study-body::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+  /* "My role" stays a single column in two-pane (the extra ancestor selector
+   * outranks the 2-column prose rule above). */
+  .case-study--twopane .case-study-body .case-study-section:has(.case-study-role-timeframe) {
+    columns: 1;
+  }
+
+  /* "What it does" stays a padded glass panel like the others; each bullet is
+   * its own glass card inside it (inset by the panel padding, so cards never
+   * run to the column edge). */
+  .case-study--twopane .case-study-feature-item,
+  .case-study--multicol .case-study-feature-item {
+    padding: var(--space-lg) var(--space-lg);
+    /* Nesting step 2: feature cards tint toward palette colour 2 (a DIFFERENT
+     * palette colour than their parent section's colour 1), at a stronger
+     * mix, so each card clearly reads as a distinct layer inside the section.
+     * Scoped here so it wins over the base --glass-bg. Every mode. */
+    background:
+      linear-gradient(0deg,
+        color-mix(in oklch, var(--panel-c2, var(--accent-emerald)) 36%, transparent),
+        color-mix(in oklch, var(--panel-c2, var(--accent-emerald)) 36%, transparent)),
+      var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+  }
+  .case-study--twopane .case-study-feature-item::before,
+  .case-study--multicol .case-study-feature-item::before {
+    display: none;
+  }
+
+  /* Tech-decision cards are also nested cards inside their section panel, so
+   * they get the SAME palette-color-2 tint as the feature cards (a different
+   * colour than their parent section's colour 1). Scoped here so it wins over
+   * the flat --glass-bg the base .case-study-decision rule would apply. Every
+   * mode; the sheen/grit finish is registered in global.css. */
+  .case-study--twopane .case-study-decision,
+  .case-study--multicol .case-study-decision {
+    background:
+      linear-gradient(0deg,
+        color-mix(in oklch, var(--panel-c2, var(--accent-emerald)) 36%, transparent),
+        color-mix(in oklch, var(--panel-c2, var(--accent-emerald)) 36%, transparent)),
+      var(--glass-bg);
+    border: 1px solid var(--glass-border);
+  }
+
+
+  @media (max-width: 900px) {
+    /* Drop the float and stack: flex column re-applies the base order rules
+     * (header → body → rail) so the meta rail sits at the bottom on mobile. */
+    .case-study--twopane {
+      display: flex;
+      flex-direction: column;
+    }
+    .case-study--twopane .case-study-rail {
+      float: none;
+      width: auto;
+      margin: var(--space-xl) 0 0 0;
+    }
+  }
+
+  .case-study-para {
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--color-fg-secondary);
+    margin: 0 0 var(--space-md) 0;
+    max-width: 72ch;
+  }
+
+  .case-study-para:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Tech stack: scannable row of clean text chips. */
+  .case-study-tech {
+    margin-bottom: var(--space-2xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .case-study-tech-label {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    margin-bottom: var(--space-md);
+  }
+
+  .case-study-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case-study-tech-tag {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-fg-secondary);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+
+  /* Footer: action area for the case-study-appropriate CTA */
+  .case-study-footer {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  /*
+   * ==============================================================
+   * EXTENDED CASE STUDY SECTIONS
+   *
+   * Styles for the conditional sections rendered when a case study
+   * populates the extended fields (features, architectureDiagram,
+   * techDecisions, screenshots, role, downloads). Each section is
+   * designed to fit the design system glass aesthetic without
+   * introducing new visual primitives.
+   * ==============================================================
+   */
+
+  /* Features list: scannable bullets with a small royal-blue glyph */
+  .case-study-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .case-study-feature-item {
+    position: relative;
+    padding-left: 28px;
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--color-fg-secondary);
+    max-width: 72ch;
+  }
+
+  .case-study-feature-item::before {
+    content: "›";
+    position: absolute;
+    left: 8px;
+    top: 0;
+    color: var(--accent-royal-bright);
+    font-weight: 600;
+    font-size: 1.2em;
+    line-height: 1.4;
+  }
+
+  /* Architecture diagram figure: full-width with subtle glass border */
+  .case-study-diagram {
+    margin: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--glass-border-strong);
+    background: rgba(0, 0, 0, 0.20);
+    box-shadow:
+      inset 0 1px 1px var(--highlight-top),
+      0 8px 24px oklch(0 0 0 / 0.30);
+  }
+
+  .case-study-diagram img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Tech decisions: each entry is a labeled rationale block */
+  .case-study-decisions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .case-study-decision {
+    padding: var(--space-lg);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    box-shadow:
+      inset 0 1px 1px var(--highlight-top),
+      inset 0 -1px 1px var(--highlight-bottom);
+  }
+
+  .case-study-decision-choice {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-lg);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+    margin: 0 0 var(--space-sm) 0;
+    line-height: 1.2;
+  }
+
+  .case-study-decision-rationale {
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--color-fg-secondary);
+    margin: 0;
+    max-width: 72ch;
+  }
+
+  /*
+   * Screenshot gallery: responsive 3-column grid on wide screens,
+   * 2 columns on tablet, 1 column on mobile. Each item is a figure
+   * with optional caption underneath.
+   */
+  .case-study-screenshots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .case-study-screenshot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .case-study-screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    background: rgba(0, 0, 0, 0.20);
+    box-shadow:
+      inset 0 1px 1px var(--highlight-top),
+      0 4px 12px oklch(0 0 0 / 0.25),
+      0 12px 32px oklch(0 0 0 / 0.20);
+  }
+
+  .case-study-screenshot-caption {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-fg-tertiary);
+    margin: 0;
+  }
+
+  /* Role section: timeframe caption styled as small muted text */
+  /* Now rendered inline inside the "My role" heading, after a hyphen. Normal
+   * case (the heading itself is uppercased) so the timeframe reads as a
+   * subtitle rather than a shouting label. */
+  .case-study-role-timeframe {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    letter-spacing: var(--tracking-tight);
+    text-transform: none;
+  }
+
+  /*
+   * Downloads section: vertical list of file link rows, each row
+   * showing icon + label + optional description + optional size.
+   * Hover state lifts the row slightly and brightens the border.
+   */
+  .case-study-downloads {
+    margin-bottom: var(--space-2xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .case-study-downloads-label {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    margin-bottom: var(--space-md);
+  }
+
+  .case-study-downloads-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .case-study-download-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: inherit;
+    transition:
+      transform var(--duration-base) var(--easing-out),
+      background var(--duration-base) var(--easing-out),
+      border-color var(--duration-base) var(--easing-out);
+  }
+
+  .case-study-download-link:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--glass-border-strong);
+  }
+
+  /* Floating glass disc holding the glyph — matches the brand-mark / prism
+   * trigger treatment. The finish (sheen/grit) is added in global.css. */
+  .case-study-download-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: var(--text-lg);
+    color: var(--accent-royal-bright);
+    font-weight: 600;
+    line-height: 1;
+    flex-shrink: 0;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 1px var(--highlight-top),
+      inset 0 -1px 1px var(--highlight-bottom),
+      0 4px 12px oklch(0 0 0 / 0.30),
+      0 8px 20px oklch(0 0 0 / 0.20);
+  }
+  .case-study-download-icon > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .case-study-download-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 auto;
+  }
+
+  .case-study-download-label {
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    font-weight: 500;
+    color: var(--color-fg-primary);
+  }
+
+  .case-study-download-description {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-fg-tertiary);
+  }
+
+  .case-study-download-size {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    flex-shrink: 0;
+  }
+
+  /* Tablet adjustments */
+  @media (max-width: 1024px) {
+    .case-study {
+      padding: var(--space-2xl);
+    }
+    .case-study-title {
+      font-size: var(--text-3xl);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .case-study {
+      padding: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+    }
+    .case-study-title {
+      font-size: var(--text-2xl);
+    }
+    .case-study-tagline {
+      font-size: var(--text-md);
+    }
+    .case-study-para {
+      font-size: var(--text-base);
+    }
+    .case-study-body {
+      gap: var(--space-lg);
+    }
+    .case-study-feature-item {
+      font-size: var(--text-base);
+    }
+    .case-study-decision {
+      padding: var(--space-md);
+    }
+    .case-study-decision-choice {
+      font-size: var(--text-md);
+    }
+    .case-study-decision-rationale {
+      font-size: var(--text-base);
+    }
+    .case-study-screenshots {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    .case-study-download-link {
+      padding: var(--space-md);
+    }
+  }
+
+  /* Tablet adjustments for screenshot grid: drop to two columns */
+  @media (max-width: 1024px) and (min-width: 769px) {
+    .case-study-screenshots {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+
+/* ===== src/components/CaseStudyCard.astro <style> ===== */
+
+  /*
+   * Card: glass treatment matching other panels but at a slightly lighter
+   * weight than the full CaseStudy panel. Clickable entire surface with
+   * hover lift to indicate interactivity.
+   */
+  .case-study-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-2xl);
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    text-decoration: none;
+    color: inherit;
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 8px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-bottom),
+      inset 0 -4px 8px var(--highlight-bottom-soft),
+      inset 3px 0 8px var(--shadow-side),
+      inset -3px 0 8px var(--shadow-side),
+      0 6px 16px oklch(0 0 0 / 0.30),
+      0 18px 48px oklch(0 0 0 / 0.35);
+    transition:
+      transform var(--duration-slow) var(--easing-out),
+      background var(--duration-slow) var(--easing-out),
+      box-shadow var(--duration-slow) var(--easing-out);
+  }
+
+  .case-study-card:hover {
+    transform: translateY(-4px);
+    background: var(--glass-bg-hover);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 8px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-bottom),
+      inset 0 -4px 8px var(--highlight-bottom-soft),
+      inset 3px 0 8px var(--shadow-side),
+      inset -3px 0 8px var(--shadow-side),
+      0 12px 28px oklch(0 0 0 / 0.40),
+      0 30px 72px oklch(0 0 0 / 0.45),
+      0 0 100px var(--brand-glow);
+  }
+
+  /* Header: title and availability badge on the same row, tagline below */
+  .case-study-card-header {
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .case-study-card-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-sm);
+  }
+
+  .case-study-card-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-2xl);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-fg-primary);
+    margin: 0;
+  }
+
+  /*
+   * Availability badge: matches the larger version on the full case
+   * study page but at smaller scale appropriate for a card.
+   */
+  .case-study-card-availability {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .case-study-card-availability--open-source {
+    color: rgba(180, 220, 200, 0.95);
+    background: rgba(80, 180, 130, 0.12);
+    border: 1px solid rgba(80, 180, 130, 0.30);
+  }
+
+  /*
+   * Light-surfaced themes: darken text to a readable emerald.
+   * Mirrors the full case-study page override in CaseStudy.astro.
+   */
+  :root[data-theme="light"] .case-study-card-availability--open-source,
+  :root[data-theme="neomorphic"] .case-study-card-availability--open-source {
+    color: oklch(0.40 0.13 153);
+    background: oklch(0.65 0.18 150 / 0.18);
+    border-color: oklch(0.50 0.15 153 / 0.45);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] .case-study-card-availability--open-source {
+      color: oklch(0.40 0.13 153);
+      background: oklch(0.65 0.18 150 / 0.18);
+      border-color: oklch(0.50 0.15 153 / 0.45);
+    }
+  }
+
+  .case-study-card-availability--commercial-preserved {
+    color: rgba(240, 210, 160, 0.95);
+    background: rgba(220, 170, 90, 0.12);
+    border: 1px solid rgba(220, 170, 90, 0.30);
+  }
+
+  /*
+   * Light-surfaced themes: parallel amber fix to the open-source variant.
+   */
+  :root[data-theme="light"] .case-study-card-availability--commercial-preserved,
+  :root[data-theme="neomorphic"] .case-study-card-availability--commercial-preserved {
+    color: oklch(0.42 0.12 75);
+    background: oklch(0.75 0.14 75 / 0.22);
+    border-color: oklch(0.55 0.13 75 / 0.45);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] .case-study-card-availability--commercial-preserved {
+      color: oklch(0.42 0.12 75);
+      background: oklch(0.75 0.14 75 / 0.22);
+      border-color: oklch(0.55 0.13 75 / 0.45);
+    }
+  }
+
+  .case-study-card-tagline {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-snug);
+    color: var(--color-fg-tertiary);
+    letter-spacing: var(--tracking-tight);
+    margin: 0;
+  }
+
+  /* Description paragraph: body copy at standard size */
+  .case-study-card-description {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-fg-secondary);
+    margin: 0 0 var(--space-lg) 0;
+    flex-grow: 1;
+  }
+
+  /* Tech tags: compact pills, truncated to 6 with overflow indicator */
+  .case-study-card-tech {
+    margin-bottom: var(--space-lg);
+  }
+
+  .case-study-card-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case-study-card-tech-tag,
+  .case-study-card-tech-more {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-fg-tertiary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .case-study-card-tech-more {
+    color: var(--color-fg-muted);
+    font-style: italic;
+  }
+
+  /* Footer with CTA */
+  .case-study-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .case-study-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent-royal-bright);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    transition: gap var(--duration-base) var(--easing-out);
+  }
+
+  .case-study-card:hover .case-study-card-cta {
+    gap: 12px;
+  }
+
+  .case-study-card-cta-arrow {
+    width: 16px;
+    height: 12px;
+  }
+
+  /* Tablet adjustments */
+  @media (max-width: 1024px) {
+    .case-study-card {
+      padding: var(--space-xl);
+    }
+    .case-study-card-title {
+      font-size: var(--text-xl);
+    }
+  }
+
+  /* Mobile: smaller padding, smaller display */
+  @media (max-width: 768px) {
+    .case-study-card {
+      padding: var(--space-lg);
+    }
+    .case-study-card-title {
+      font-size: var(--text-xl);
+    }
+    .case-study-card-description {
+      font-size: var(--text-sm);
+    }
+  }
+
+
+/* ===== src/components/Container.astro <style> ===== */
+
+  .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--space-lg);
+  }
+
+  .container--sm  { max-width: var(--content-width-sm); }
+  .container--md  { max-width: var(--content-width-md); }
+  .container--lg  { max-width: var(--content-width-lg); }
+  .container--xl  { max-width: var(--content-width-xl); }
+  .container--2xl { max-width: var(--content-width-2xl); }
+
+  @media (max-width: 600px) {
+    .container {
+      padding-inline: var(--space-md);
+    }
+  }
+
+
+/* ===== src/components/FactsPanel.astro <style> ===== */
+
+  .facts-panel {
+    padding: var(--space-xl);
+  }
+
+  .facts-panel-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-xl);
+    color: var(--color-fg-primary);
+    letter-spacing: var(--tracking-tight);
+    margin: 0 0 var(--space-lg) 0;
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .facts-list {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  /*
+   * Each fact is a stacked label/value pair. Label is small uppercase
+   * Geist UI text, value is body Inter at normal size. The vertical
+   * stack reads better than a horizontal label-colon-value layout when
+   * the values vary in length (some facts are one word, some are
+   * comma-separated lists).
+   */
+  .fact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fact-label {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    margin: 0;
+  }
+
+  .fact-value {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 400;
+    color: var(--color-fg-secondary);
+    line-height: var(--leading-snug);
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .facts-panel {
+      padding: var(--space-lg);
+    }
+    .facts-panel-title {
+      font-size: var(--text-lg);
+    }
+    .facts-list {
+      gap: var(--space-md);
+    }
+  }
+
+
+/* ===== src/components/Footer.astro <style> ===== */
+
+  /*
+   * Footer container: full-width band at the bottom of every page.
+   * Top border creates separation from page content. Internal padding
+   * provides breathing room.
+   */
+  .footer {
+    margin-top: var(--space-4xl);
+    padding: var(--space-3xl) var(--space-xl) var(--space-2xl);
+    border-top: 1px solid var(--glass-border);
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.15) 100%);
+  }
+
+  /*
+   * Inner container constrains content to the same max-width as page
+   * content so the footer aligns visually with the rest of the site.
+   */
+  .footer-inner {
+    max-width: var(--content-width-xl);
+    margin: 0 auto;
+  }
+
+  /*
+   * Three-column grid: brand block on the left gets the most space
+   * (1.5fr), the two link columns are equal (1fr each). On mobile this
+   * collapses to a single column.
+   */
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  /* Brand block: clickable area combining mark and identity text */
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .footer-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-md);
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--duration-base) var(--easing-out);
+    align-self: flex-start;
+  }
+
+  .footer-brand-link:hover {
+    transform: translateY(-1px);
+  }
+
+  .footer-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-lg);
+    line-height: 1;
+    color: var(--color-fg-primary);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .footer-brand-location {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-fg-muted);
+    line-height: 1.2;
+  }
+
+  .footer-brand-tagline {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-fg-tertiary);
+    max-width: 42ch;
+    margin: 0;
+  }
+
+  /*
+   * Column blocks for Connect and Contact: small uppercase heading
+   * over a vertical list of links. Headings match the Geist UI label
+   * styling used elsewhere (FactsPanel labels, case study section
+   * headings) for visual consistency.
+   */
+  .footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .footer-column-heading {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    margin: 0;
+  }
+
+  .footer-link-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  /*
+   * Footer link: subdued color with a hover transition that brightens
+   * and adds an underline. The CTA variant has the royal blue accent
+   * color and an arrow that translates on hover.
+   */
+  .footer-link {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-fg-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+    transition:
+      color var(--duration-base) var(--easing-out),
+      border-color var(--duration-base) var(--easing-out);
+    display: inline-block;
+  }
+
+  .footer-link:hover {
+    color: var(--color-fg-primary);
+    border-bottom-color: var(--color-fg-primary);
+  }
+
+  .footer-link--cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent-royal-bright);
+    border-bottom: none;
+    font-weight: 500;
+    transition: gap var(--duration-base) var(--easing-out);
+  }
+
+  .footer-link--cta:hover {
+    color: var(--accent-royal-bright);
+    border-bottom: none;
+    gap: 10px;
+  }
+
+  .footer-arrow {
+    width: 14px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+
+  /*
+   * Meta strip: small copyright and last-updated line at the very
+   * bottom. Smallest font on the page, muted color.
+   */
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    color: var(--color-fg-muted);
+  }
+
+  .footer-meta-separator {
+    color: var(--color-fg-muted);
+    opacity: 0.6;
+  }
+
+  /* Tablet adjustments */
+  @media (max-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Mobile: single column stack */
+  @media (max-width: 768px) {
+    .footer {
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+    .footer-brand {
+      grid-column: auto;
+    }
+    .footer-brand-tagline {
+      max-width: none;
+    }
+    .footer-meta {
+      flex-direction: column;
+      gap: 4px;
+    }
+    .footer-meta-separator {
+      display: none;
+    }
+  }
+
+
+/* ===== src/components/GlassButton.astro <style> ===== */
+
+  .glass-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    color: var(--color-fg-primary);
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    transform: translateY(0);
+    /* Skeuomorphic timing: easing-out matches physical inertia. */
+    transition:
+      transform var(--duration-slow) var(--easing-out),
+      background var(--duration-slow) var(--easing-out),
+      box-shadow var(--duration-slow) var(--easing-out);
+  }
+
+  /* SIZES */
+  .glass-btn--sm { font-size: 13px; padding: 12px 22px; border-radius: 18px; }
+  .glass-btn--md { font-size: 15px; padding: 18px 36px; border-radius: 24px; }
+  .glass-btn--lg { font-size: 17px; padding: 22px 44px; border-radius: 28px; }
+
+  /* SKEUOMORPHIC PRESS: snap shorter on press for tactile feel. The press
+   * transform itself lives in the .glass-btn:active rule near the end of the
+   * file, placed after the variant :hover rules so it wins the cascade. */
+  .glass-btn:active {
+    transition-duration: 100ms;
+  }
+
+  /* ============ SECONDARY (polished default, lit hover) ============ */
+
+  .glass-btn--secondary {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 6px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-bottom),
+      inset 0 -4px 6px var(--highlight-bottom-soft),
+      inset 3px 0 6px var(--shadow-side),
+      inset -3px 0 6px var(--shadow-side),
+      0 4px 10px oklch(0 0 0 / 0.18),
+      0 16px 38px oklch(0 0 0 / 0.24),
+      0 0 60px var(--brand-glow);
+  }
+
+  .glass-btn--secondary:hover {
+    transform: translateY(-4px) scale(1.06);
+    background: var(--glass-bg-hover);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 6px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-bottom),
+      inset 0 -4px 6px var(--highlight-bottom-soft),
+      inset 3px 0 6px var(--shadow-side),
+      inset -3px 0 6px var(--shadow-side),
+      0 6px 18px oklch(0 0 0 / 0.40),
+      0 20px 48px oklch(0 0 0 / 0.45),
+      0 0 100px var(--brand-glow),
+      0 0 200px var(--brand-glow);
+  }
+
+  /* ============ PRIMARY (royal blue lit) ============ */
+
+  .glass-btn--primary {
+    background: linear-gradient(
+      180deg,
+      var(--accent-royal-bright) 0%,
+      var(--accent-royal) 50%,
+      var(--accent-royal-deep) 100%
+    );
+    border: 1px solid color-mix(in oklch, var(--accent-royal-bright) 55%, transparent);
+    color: white;
+    text-shadow: 0 1px 2px oklch(0 0 0 / 0.40);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 6px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-top-soft),
+      inset 0 -4px 6px oklch(0 0 0 / 0.15),
+      inset 3px 0 6px var(--shadow-side),
+      inset -3px 0 6px var(--shadow-side),
+      0 4px 10px oklch(0 0 0 / 0.20),
+      0 16px 38px color-mix(in oklch, var(--accent-royal-deep) 32%, transparent),
+      0 0 80px color-mix(in oklch, var(--accent-royal-bright) 55%, transparent),
+      0 0 160px color-mix(in oklch, var(--accent-royal-bright) 30%, transparent);
+  }
+
+  .glass-btn--primary:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 6px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-top-soft),
+      inset 0 -4px 6px oklch(0 0 0 / 0.15),
+      inset 3px 0 6px var(--shadow-side),
+      inset -3px 0 6px var(--shadow-side),
+      0 6px 18px color-mix(in oklch, var(--accent-royal-deep) 50%, transparent),
+      0 20px 48px color-mix(in oklch, var(--accent-royal-deep) 55%, transparent),
+      0 0 130px color-mix(in oklch, var(--accent-royal-bright) 80%, transparent),
+      0 0 240px color-mix(in oklch, var(--accent-royal-bright) 45%, transparent);
+  }
+
+  /* ============ EMERALD (alternate, for high-stakes CTAs) ============ */
+
+  /* EMERALD — the THEME's own alternate accent (its secondary accent colour),
+   * so it differs per theme. */
+  .glass-btn--emerald {
+    background: linear-gradient(
+      180deg,
+      var(--accent-emerald-bright) 0%,
+      var(--accent-emerald) 50%,
+      var(--accent-emerald-deep) 100%
+    );
+    border: 1px solid color-mix(in oklch, var(--accent-emerald-bright) 55%, transparent);
+    color: white;
+    text-shadow: 0 1px 2px oklch(0 0 0 / 0.50);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 6px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-top-soft),
+      inset 0 -4px 6px oklch(0 0 0 / 0.20),
+      inset 3px 0 6px var(--shadow-side),
+      inset -3px 0 6px var(--shadow-side),
+      0 4px 10px oklch(0 0 0 / 0.20),
+      0 16px 38px color-mix(in oklch, var(--accent-emerald-deep) 34%, transparent),
+      0 0 80px color-mix(in oklch, var(--accent-emerald) 55%, transparent),
+      0 0 160px color-mix(in oklch, var(--accent-emerald) 30%, transparent);
+  }
+
+  .glass-btn--emerald:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 6px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-top-soft),
+      inset 0 -4px 6px oklch(0 0 0 / 0.20),
+      inset 3px 0 6px var(--shadow-side),
+      inset -3px 0 6px var(--shadow-side),
+      0 6px 18px color-mix(in oklch, var(--accent-emerald-deep) 55%, transparent),
+      0 20px 48px color-mix(in oklch, var(--accent-emerald-deep) 60%, transparent),
+      0 0 130px color-mix(in oklch, var(--accent-emerald) 80%, transparent),
+      0 0 240px color-mix(in oklch, var(--accent-emerald) 45%, transparent);
+  }
+
+  /* ============ OZ (universal alternate, in EVERY theme) ============ */
+  /* Emerald in every theme, switching to ruby in the green band. Driven by
+   * --oz-color (set by the runtime), not the theme's secondary accent, so it
+   * is consistent across themes and never turns purple/blue. */
+  .glass-btn--oz {
+    --ozc: var(--oz-color, oklch(0.58 0.15 152));
+    --ozc-bright: color-mix(in oklch, var(--ozc) 80%, white 20%);
+    --ozc-deep: color-mix(in oklch, var(--ozc) 76%, black 24%);
+    background: linear-gradient(
+      180deg,
+      var(--ozc-bright) 0%,
+      var(--ozc) 50%,
+      var(--ozc-deep) 100%
+    );
+    border: 1px solid color-mix(in oklch, var(--ozc-bright) 60%, transparent);
+    color: white;
+    text-shadow: 0 1px 2px oklch(0 0 0 / 0.50);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 6px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-top-soft),
+      inset 0 -4px 6px oklch(0 0 0 / 0.20),
+      inset 3px 0 6px var(--shadow-side),
+      inset -3px 0 6px var(--shadow-side),
+      0 4px 10px oklch(0 0 0 / 0.20),
+      0 16px 38px color-mix(in oklch, var(--ozc-deep) 34%, transparent),
+      0 0 80px color-mix(in oklch, var(--ozc) 55%, transparent),
+      0 0 160px color-mix(in oklch, var(--ozc) 30%, transparent);
+  }
+
+  .glass-btn--oz:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 6px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-top-soft),
+      inset 0 -4px 6px oklch(0 0 0 / 0.20),
+      inset 3px 0 6px var(--shadow-side),
+      inset -3px 0 6px var(--shadow-side),
+      0 6px 18px color-mix(in oklch, var(--ozc-deep) 55%, transparent),
+      0 20px 48px color-mix(in oklch, var(--ozc-deep) 60%, transparent),
+      0 0 130px color-mix(in oklch, var(--ozc) 80%, transparent),
+      0 0 240px color-mix(in oklch, var(--ozc) 45%, transparent);
+  }
+
+  /* Press: depress / zoom out, overriding the hover lift + zoom. Defined
+   * after the variant :hover rules so it wins the equal-specificity cascade
+   * while pressed (the element is both :hover and :active during a click). */
+  .glass-btn:active {
+    transform: scale(0.92);
+  }
+
+  /* Note: the tactile zoom/lift on hover and depress on press are core to the
+   * button design, so they are intentionally NOT disabled under
+   * prefers-reduced-motion. Under reduced motion the transition is shortened
+   * so the size change is near-instant rather than a slow slide. */
+  @media (prefers-reduced-motion: reduce) {
+    .glass-btn {
+      transition-duration: 60ms;
+    }
+  }
+
+
+/* ===== src/components/GlassField.astro <style> ===== */
+
+  .glass-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /*
+   * Label uses Geist UI at small uppercase to match the section heading
+   * style used in FactsPanel and case study sections. Keeps form labels
+   * visually consistent with other structural labels across the site.
+   */
+  .glass-field-label {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /*
+   * Required asterisk: uses amber/warm color to match the commercial
+   * badge treatment from CaseStudy. Same warm accent, not the alarming
+   * red that would suggest an error.
+   */
+  .glass-field-required {
+    color: rgba(220, 170, 90, 0.95);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  /*
+   * Helper text or error message. Switches color via the error class
+   * on the parent so the same DOM element serves both purposes.
+   */
+  .glass-field-helper {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-fg-muted);
+  }
+
+  .glass-field--error .glass-field-helper {
+    color: rgba(255, 140, 130, 0.95);
+  }
+
+  .glass-field-input {
+    /* Wrapper div around the slotted input. Useful for positioning
+       carets or icons absolutely relative to the input bounds. */
+    position: relative;
+  }
+
+
+/* ===== src/components/GlassInput.astro <style> ===== */
+
+  /*
+   * Recessed glass treatment.
+   * Background slightly darker than surrounding glass panels so the
+   * input feels carved INTO the surface, not floating on top of it.
+   * Inset top shadow creates the depressed appearance.
+   * Subtle bottom inset highlight suggests inner light bouncing up.
+   */
+  /* Shell hosts the glass-finish sheen (::after, added in global.css) over the
+   * field, since an <input> can't carry pseudo-elements itself. */
+  .glass-field-shell {
+    display: block;
+    position: relative;
+    border-radius: 14px;
+  }
+
+  .glass-input {
+    display: block;
+    width: 100%;
+    font-family: var(--font-body);
+    color: var(--color-fg-primary);
+    background: oklch(0 0 0 / 0.20);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    box-shadow:
+      inset 0 1px 2px oklch(0 0 0 / 0.30),
+      inset 0 -1px 0 var(--highlight-bottom-soft);
+    transition:
+      border-color var(--duration-base) var(--easing-out),
+      background var(--duration-base) var(--easing-out),
+      box-shadow var(--duration-base) var(--easing-out);
+    /* Reset native appearance on iOS and Android */
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Size variants */
+  .glass-input--sm {
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  /*
+   * md (default): font-size 16px prevents iOS Safari auto-zoom on focus.
+   * Comfortable padding for typical form fields.
+   */
+  .glass-input--md {
+    padding: 14px 18px;
+    font-size: 16px;
+    border-radius: 14px;
+  }
+
+  .glass-input--lg {
+    padding: 18px 22px;
+    font-size: 17px;
+    border-radius: 16px;
+  }
+
+  .glass-input::placeholder {
+    color: var(--color-fg-muted);
+    opacity: 0.6;
+  }
+
+  /*
+   * Focus state: royal blue border + outer glow ring + inner glow.
+   * Three-layer treatment makes the active input unmistakable without
+   * being aggressive. Box-shadow stacking is additive with the existing
+   * recessed inset shadows.
+   */
+  .glass-input:focus,
+  .glass-input:focus-visible {
+    outline: none;
+    border-color: var(--accent-royal-bright);
+    background: oklch(0 0 0 / 0.25);
+    box-shadow:
+      inset 0 1px 2px oklch(0 0 0 / 0.30),
+      inset 0 -1px 0 var(--highlight-bottom-soft),
+      0 0 0 3px var(--accent-royal-bright),
+      0 0 24px var(--accent-royal-bright);
+  }
+
+  /*
+   * Error state: red border, more intense red glow on focus.
+   * Uses the same warm-tone palette as the commercial badge from
+   * CaseStudy but shifted toward red for clearer "this is a problem"
+   * signaling.
+   */
+  .glass-input--error {
+    border-color: rgba(255, 130, 110, 0.65);
+  }
+
+  .glass-input--error:focus,
+  .glass-input--error:focus-visible {
+    border-color: rgba(255, 130, 110, 0.85);
+    box-shadow:
+      inset 0 1px 2px oklch(0 0 0 / 0.30),
+      inset 0 -1px 0 var(--highlight-bottom-soft),
+      0 0 0 3px rgba(255, 130, 110, 0.18),
+      0 0 24px rgba(255, 130, 110, 0.25);
+  }
+
+  /* Disabled state: dimmed and unclickable */
+  .glass-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .glass-input:read-only {
+    background: oklch(0 0 0 / 0.10);
+    cursor: default;
+  }
+
+  /*
+   * Light-surfaced themes: the rgba(0,0,0,0.20) recess overlay reads
+   * muddy on bright backgrounds and crushes placeholder contrast.
+   * Replace with a much lighter overlay so the input still reads as a
+   * subtle recess without darkening the surface.
+   */
+  :root[data-theme="light"] .glass-input,
+  :root[data-theme="neomorphic"] .glass-input {
+    background: oklch(0 0 0 / 0.05);
+  }
+  :root[data-theme="light"] .glass-input:focus,
+  :root[data-theme="light"] .glass-input:focus-visible,
+  :root[data-theme="neomorphic"] .glass-input:focus,
+  :root[data-theme="neomorphic"] .glass-input:focus-visible {
+    background: oklch(0 0 0 / 0.08);
+  }
+  :root[data-theme="light"] .glass-input:read-only,
+  :root[data-theme="neomorphic"] .glass-input:read-only {
+    background: oklch(0 0 0 / 0.03);
+  }
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] .glass-input {
+      background: oklch(0 0 0 / 0.05);
+    }
+    :root[data-theme="system"] .glass-input:focus,
+    :root[data-theme="system"] .glass-input:focus-visible {
+      background: oklch(0 0 0 / 0.08);
+    }
+    :root[data-theme="system"] .glass-input:read-only {
+      background: oklch(0 0 0 / 0.03);
+    }
+  }
+
+  /*
+   * Chrome autofill override.
+   * Chrome forces a yellow background on autofilled inputs which would
+   * break the design. The large inset box-shadow technique overrides
+   * the background, and -webkit-text-fill-color sets the text color.
+   * Transition delay keeps the override active long enough that the
+   * yellow flash doesn't appear briefly during autofill.
+   */
+  .glass-input:-webkit-autofill,
+  .glass-input:-webkit-autofill:hover,
+  .glass-input:-webkit-autofill:focus,
+  .glass-input:-webkit-autofill:active {
+    -webkit-box-shadow:
+      0 0 0 1000px var(--bg-2) inset,
+      inset 0 1px 2px oklch(0 0 0 / 0.30),
+      inset 0 -1px 0 var(--highlight-bottom-soft) !important;
+    -webkit-text-fill-color: var(--color-fg-primary) !important;
+    caret-color: var(--color-fg-primary) !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  /* Remove number input spinner buttons (cleaner look) */
+  .glass-input[type="number"]::-webkit-inner-spin-button,
+  .glass-input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .glass-input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  /* Remove search input cancel button */
+  .glass-input[type="search"]::-webkit-search-decoration,
+  .glass-input[type="search"]::-webkit-search-cancel-button,
+  .glass-input[type="search"]::-webkit-search-results-button,
+  .glass-input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+  }
+
+  /* Reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    .glass-input {
+      transition: none;
+    }
+  }
+
+
+/* ===== src/components/GlassPanel.astro <style> ===== */
+
+  /* ORIGINAL GLASS PANEL STYLES - unchanged */
+  .glass-panel {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 8px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-bottom),
+      inset 0 -4px 8px var(--highlight-bottom-soft),
+      inset 3px 0 8px var(--shadow-side),
+      inset -3px 0 8px var(--shadow-side),
+      0 8px 24px oklch(0 0 0 / 0.35),
+      0 24px 64px oklch(0 0 0 / 0.45),
+      0 48px 120px oklch(0 0 0 / 0.25);
+  }
+
+  .glass-panel--sm { border-radius: var(--radius-md); }
+  .glass-panel--md { border-radius: var(--radius-lg); }
+  .glass-panel--lg { border-radius: var(--radius-2xl); }
+  .glass-panel--xl { border-radius: var(--radius-3xl); }
+
+  /*
+   * Default internal padding, scaled by panel size. Applies only when the
+   * `padded` prop is true (which is the default). Callers that manage
+   * their own padding via a custom class should set `padded={false}` to
+   * opt out, preventing this baseline from overriding their own values.
+   * Specificity here (.glass-panel--padded.glass-panel--<size>) is two
+   * classes, equal to the size selector alone after Astro scoping; the
+   * compound class on the same element wins via source order.
+   */
+  .glass-panel--padded.glass-panel--sm { padding: var(--space-md); }
+  .glass-panel--padded.glass-panel--md { padding: var(--space-lg); }
+  .glass-panel--padded.glass-panel--lg { padding: var(--space-xl); }
+  .glass-panel--padded.glass-panel--xl { padding: var(--space-2xl); }
+
+  /*
+   * Wrapper margin: matches the "almost there" thin-frame version,
+   * sized just enough for the thin box-shadow ring plus visible drop
+   * shadow to not collide with neighboring page content.
+   */
+  .glass-panel-framed {
+    position: relative;
+    display: block;
+  }
+
+  .glass-panel-framed--sm { margin: 8px; }
+  .glass-panel-framed--md { margin: 10px; }
+  .glass-panel-framed--lg { margin: 12px; }
+  .glass-panel-framed--xl { margin: 14px; }
+
+  /*
+   * ==============================================================
+   * GLASS SHINE — EDGE-ONLY HIGHLIGHTS via ::before pseudo-element.
+   *
+   * Previous diagonal streak crossed the entire panel and showed
+   * through the content. This version places shine ONLY at the
+   * edges/corners using radial gradients that fade out long before
+   * reaching the middle of the panel, so content stays clean.
+   *
+   * Layers:
+   *   1. Top-left corner glint (brightest, simulates light source)
+   *   2. Top edge soft horizontal highlight (rim light)
+   *   3. Bottom-right corner subtle counter-glint
+   *
+   * Each radial gradient is sized as a small ellipse anchored to
+   * the corresponding corner, with stops that go transparent by
+   * 30-40% of the panel dimensions.
+   * ==============================================================
+   */
+  .glass-panel--framed-inner {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .glass-panel--framed-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      /* Top-left corner glint — primary light catch */
+      radial-gradient(
+        ellipse 32% 24% at 0% 0%,
+        oklch(1 0 0 / 0.22) 0%,
+        oklch(1 0 0 / 0.10) 28%,
+        oklch(1 0 0 / 0.03) 55%,
+        transparent 78%
+      ),
+      /* Bottom-right counter-glint — subtle */
+      radial-gradient(
+        ellipse 26% 20% at 100% 100%,
+        oklch(1 0 0 / 0.10) 0%,
+        oklch(1 0 0 / 0.04) 30%,
+        oklch(1 0 0 / 0.01) 55%,
+        transparent 78%
+      ),
+      /* Top edge rim light — fades down within 14% of height */
+      linear-gradient(
+        180deg,
+        oklch(1 0 0 / 0.07) 0%,
+        oklch(1 0 0 / 0.02) 8%,
+        transparent 14%
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glass-panel--framed-inner > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /*
+   * ==============================================================
+   * METALLIC FRAME — THIN, BRIGHT, HIGH CONTRAST.
+   *
+   * Reverted to thin frame thickness from the "almost there" version
+   * (around 11-13px total). The brightness is what gives it presence,
+   * not the thickness. Bright stops use #f5f7fa (near white) and
+   * #c8ccd2 (light silver) so the frame reads clearly against the
+   * dark navy page background.
+   * ==============================================================
+   */
+
+  /* SM: ~5px total frame thickness */
+  .glass-panel--framed-inner--sm {
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 8px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-bottom),
+      inset 0 -4px 8px var(--highlight-bottom-soft),
+      inset 3px 0 8px var(--shadow-side),
+      inset -3px 0 8px var(--shadow-side),
+      0 0 0 1px rgba(255, 255, 255, 0.85),
+      0 0 0 2px #d8dce2,
+      0 0 0 4px #909498,
+      0 0 0 5px rgba(0, 0, 0, 0.60),
+      0 0 0 6px rgba(255, 255, 255, 0.20),
+      0 8px 20px oklch(0 0 0 / 0.45),
+      0 20px 48px oklch(0 0 0 / 0.50);
+  }
+
+  /* MD: ~7px total frame thickness */
+  .glass-panel--framed-inner--md {
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 8px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-bottom),
+      inset 0 -4px 8px var(--highlight-bottom-soft),
+      inset 3px 0 8px var(--shadow-side),
+      inset -3px 0 8px var(--shadow-side),
+      0 0 0 1px rgba(255, 255, 255, 0.85),
+      0 0 0 3px #d8dce2,
+      0 0 0 5px #909498,
+      0 0 0 6px rgba(0, 0, 0, 0.60),
+      0 0 0 7px rgba(255, 255, 255, 0.20),
+      0 12px 28px oklch(0 0 0 / 0.45),
+      0 28px 64px oklch(0 0 0 / 0.50);
+  }
+
+  /* LG: ~8px total frame thickness */
+  .glass-panel--framed-inner--lg {
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 8px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-bottom),
+      inset 0 -4px 8px var(--highlight-bottom-soft),
+      inset 3px 0 8px var(--shadow-side),
+      inset -3px 0 8px var(--shadow-side),
+      0 0 0 1px rgba(255, 255, 255, 0.85),
+      0 0 0 3px #d8dce2,
+      0 0 0 6px #909498,
+      0 0 0 7px rgba(0, 0, 0, 0.60),
+      0 0 0 8px rgba(255, 255, 255, 0.20),
+      0 14px 32px oklch(0 0 0 / 0.50),
+      0 36px 80px oklch(0 0 0 / 0.55);
+  }
+
+  /* XL: ~9px total frame thickness */
+  .glass-panel--framed-inner--xl {
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 8px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-bottom),
+      inset 0 -4px 8px var(--highlight-bottom-soft),
+      inset 3px 0 8px var(--shadow-side),
+      inset -3px 0 8px var(--shadow-side),
+      0 0 0 1px rgba(255, 255, 255, 0.85),
+      0 0 0 4px #d8dce2,
+      0 0 0 7px #909498,
+      0 0 0 8px rgba(0, 0, 0, 0.60),
+      0 0 0 9px rgba(255, 255, 255, 0.20),
+      0 16px 36px oklch(0 0 0 / 0.50),
+      0 42px 96px oklch(0 0 0 / 0.55);
+  }
+
+  /*
+   * ==============================================================
+   * CHROME SCREWS — polished with pinpoint specular highlight.
+   *
+   * Two-layer radial gradient:
+   *   Top layer: tiny intense white "hotspot" simulating reflection
+   *     of a sharp light source — the key visual cue for chrome
+   *   Bottom layer: main chrome gradient with 7 stops from white
+   *     through silver tones to near-black, with aggressive falloff
+   *     for high-contrast reflective appearance
+   *
+   * Inset bevels create the 3D dome. Thin inner chrome rim gives
+   * the edge a polished bezel look. Three-layer drop shadow stack
+   * lifts the screw off the glass surface.
+   * ==============================================================
+   */
+  .glass-panel-screw {
+    position: absolute;
+    z-index: 3;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle at 30% 25%,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.60) 8%,
+        rgba(255, 255, 255, 0.20) 18%,
+        transparent 28%
+      ),
+      radial-gradient(
+        circle at 32% 30%,
+        #ffffff 0%,
+        #f5f7fa 6%,
+        #d8dce2 18%,
+        #a8acb2 35%,
+        #6e7278 60%,
+        #3c3f44 85%,
+        #1c1e22 100%
+      );
+    box-shadow:
+      inset 2px 2px 2px rgba(255, 255, 255, 0.95),
+      inset -2px -2px 2px rgba(0, 0, 0, 0.65),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+      0 1px 2px rgba(0, 0, 0, 0.70),
+      0 3px 6px rgba(0, 0, 0, 0.50),
+      0 6px 12px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+  }
+
+  /*
+   * Sizes and positions per user's manual CSS edits:
+   *   xl: 25px × 25px screws at top:30px / left:40px (and symmetric)
+   *   Other sizes scaled proportionally.
+   */
+  .glass-panel-framed--sm .glass-panel-screw { width: 14px; height: 14px; }
+  .glass-panel-framed--md .glass-panel-screw { width: 18px; height: 18px; }
+  .glass-panel-framed--lg .glass-panel-screw { width: 22px; height: 22px; }
+  .glass-panel-framed--xl .glass-panel-screw { width: 25px; height: 25px; }
+
+  /* SM positions */
+  .glass-panel-framed--sm .glass-panel-screw--tl { top: 18px; left: 22px; }
+  .glass-panel-framed--sm .glass-panel-screw--tr { top: 18px; right: 22px; }
+  .glass-panel-framed--sm .glass-panel-screw--bl { bottom: 18px; left: 22px; }
+  .glass-panel-framed--sm .glass-panel-screw--br { bottom: 18px; right: 22px; }
+
+  /* MD positions */
+  .glass-panel-framed--md .glass-panel-screw--tl { top: 22px; left: 28px; }
+  .glass-panel-framed--md .glass-panel-screw--tr { top: 22px; right: 28px; }
+  .glass-panel-framed--md .glass-panel-screw--bl { bottom: 22px; left: 28px; }
+  .glass-panel-framed--md .glass-panel-screw--br { bottom: 22px; right: 28px; }
+
+  /* LG positions */
+  .glass-panel-framed--lg .glass-panel-screw--tl { top: 26px; left: 34px; }
+  .glass-panel-framed--lg .glass-panel-screw--tr { top: 26px; right: 34px; }
+  .glass-panel-framed--lg .glass-panel-screw--bl { bottom: 26px; left: 34px; }
+  .glass-panel-framed--lg .glass-panel-screw--br { bottom: 26px; right: 34px; }
+
+  /* XL positions: user's exact values (top:30px, left:40px and symmetric) */
+  .glass-panel-framed--xl .glass-panel-screw--tl { top: 30px; left: 40px; }
+  .glass-panel-framed--xl .glass-panel-screw--tr { top: 30px; right: 40px; }
+  .glass-panel-framed--xl .glass-panel-screw--bl { bottom: 30px; left: 40px; }
+  .glass-panel-framed--xl .glass-panel-screw--br { bottom: 30px; right: 40px; }
+
+
+/* ===== src/components/GlassSelect.astro <style> ===== */
+
+  .glass-select-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  /*
+   * Same recessed glass treatment as GlassInput.
+   * Extra right padding (44px) leaves room for the custom chevron.
+   * Native appearance fully removed via -webkit-appearance and
+   * appearance: none so the styled wrapper takes full visual control.
+   */
+  .glass-select {
+    display: block;
+    width: 100%;
+    font-family: var(--font-body);
+    color: var(--color-fg-primary);
+    background: oklch(0 0 0 / 0.20);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    box-shadow:
+      inset 0 1px 2px oklch(0 0 0 / 0.30),
+      inset 0 -1px 0 var(--highlight-bottom-soft);
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    transition:
+      border-color var(--duration-base) var(--easing-out),
+      background var(--duration-base) var(--easing-out),
+      box-shadow var(--duration-base) var(--easing-out);
+  }
+
+  /* Size variants */
+  .glass-select--sm {
+    padding: 10px 38px 10px 14px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  .glass-select--md {
+    padding: 14px 44px 14px 18px;
+    font-size: 16px;
+    border-radius: 14px;
+  }
+
+  .glass-select--lg {
+    padding: 18px 50px 18px 22px;
+    font-size: 17px;
+    border-radius: 16px;
+  }
+
+  /*
+   * Option styling.
+   * Most browsers do not allow much styling on <option> elements inside
+   * native selects, but we can set background and color so the dropdown
+   * does not flash white when opened. The actual rendering of the open
+   * dropdown is mostly controlled by the OS on mobile and by the browser
+   * on desktop.
+   */
+  .glass-select option {
+    background: var(--bg-2);
+    color: var(--color-fg-primary);
+    padding: 8px;
+  }
+
+  .glass-select option:disabled {
+    color: var(--color-fg-muted);
+  }
+
+  /*
+   * Placeholder-shown variant: when the disabled placeholder option is
+   * selected, dim the displayed text so it visually reads as a placeholder
+   * rather than a chosen value.
+   */
+  .glass-select--placeholder-shown {
+    color: var(--color-fg-muted);
+  }
+
+  /* Custom chevron caret */
+  .glass-select-caret {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 8px;
+    color: var(--color-fg-muted);
+    pointer-events: none;
+    transition: color var(--duration-base) var(--easing-out);
+  }
+
+  .glass-select--sm + .glass-select-caret,
+  .glass-select--sm ~ .glass-select-caret {
+    right: 14px;
+  }
+
+  .glass-select--lg + .glass-select-caret,
+  .glass-select--lg ~ .glass-select-caret {
+    right: 22px;
+  }
+
+  /*
+   * Focus state matches GlassInput.
+   * Caret color shifts to royal blue when the select is focused to
+   * signal the active state.
+   */
+  .glass-select:focus,
+  .glass-select:focus-visible {
+    outline: none;
+    border-color: var(--accent-royal-bright);
+    background: oklch(0 0 0 / 0.25);
+    box-shadow:
+      inset 0 1px 2px oklch(0 0 0 / 0.30),
+      inset 0 -1px 0 var(--highlight-bottom-soft),
+      0 0 0 3px var(--accent-royal-bright),
+      0 0 24px var(--accent-royal-bright);
+    color: var(--color-fg-primary);
+  }
+
+  .glass-select:focus + .glass-select-caret,
+  .glass-select:focus-visible + .glass-select-caret,
+  .glass-select:focus ~ .glass-select-caret,
+  .glass-select:focus-visible ~ .glass-select-caret {
+    color: var(--accent-royal-bright);
+  }
+
+  /* Light-surfaced themes: lighten the recess overlay. See GlassInput. */
+  :root[data-theme="light"] .glass-select,
+  :root[data-theme="neomorphic"] .glass-select {
+    background: oklch(0 0 0 / 0.05);
+  }
+  :root[data-theme="light"] .glass-select:focus,
+  :root[data-theme="light"] .glass-select:focus-visible,
+  :root[data-theme="neomorphic"] .glass-select:focus,
+  :root[data-theme="neomorphic"] .glass-select:focus-visible {
+    background: oklch(0 0 0 / 0.08);
+  }
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] .glass-select {
+      background: oklch(0 0 0 / 0.05);
+    }
+    :root[data-theme="system"] .glass-select:focus,
+    :root[data-theme="system"] .glass-select:focus-visible {
+      background: oklch(0 0 0 / 0.08);
+    }
+  }
+
+  /* Error state */
+  .glass-select--error {
+    border-color: rgba(255, 130, 110, 0.65);
+  }
+
+  .glass-select--error:focus,
+  .glass-select--error:focus-visible {
+    border-color: rgba(255, 130, 110, 0.85);
+    box-shadow:
+      inset 0 1px 2px oklch(0 0 0 / 0.30),
+      inset 0 -1px 0 var(--highlight-bottom-soft),
+      0 0 0 3px rgba(255, 130, 110, 0.18),
+      0 0 24px rgba(255, 130, 110, 0.25);
+  }
+
+  /* Disabled state */
+  .glass-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    .glass-select,
+    .glass-select-caret {
+      transition: none;
+    }
+  }
+
+
+/* ===== src/components/GlassTextarea.astro <style> ===== */
+
+  .glass-textarea {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-fg-primary);
+    background: oklch(0 0 0 / 0.20);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    box-shadow:
+      inset 0 1px 2px oklch(0 0 0 / 0.30),
+      inset 0 -1px 0 var(--highlight-bottom-soft);
+    transition:
+      border-color var(--duration-base) var(--easing-out),
+      background var(--duration-base) var(--easing-out),
+      box-shadow var(--duration-base) var(--easing-out);
+    -webkit-appearance: none;
+    appearance: none;
+    /* Prevent textarea from breaking out of container */
+    box-sizing: border-box;
+    min-height: 120px;
+  }
+
+  /* Resize variants */
+  .glass-textarea--resize-none {
+    resize: none;
+  }
+  .glass-textarea--resize-vertical {
+    resize: vertical;
+  }
+  .glass-textarea--resize-horizontal {
+    resize: horizontal;
+  }
+  .glass-textarea--resize-both {
+    resize: both;
+  }
+
+  .glass-textarea::placeholder {
+    color: var(--color-fg-muted);
+    opacity: 0.6;
+  }
+
+  /* Focus state matches GlassInput */
+  .glass-textarea:focus,
+  .glass-textarea:focus-visible {
+    outline: none;
+    border-color: var(--accent-royal-bright);
+    background: oklch(0 0 0 / 0.25);
+    box-shadow:
+      inset 0 1px 2px oklch(0 0 0 / 0.30),
+      inset 0 -1px 0 var(--highlight-bottom-soft),
+      0 0 0 3px var(--accent-royal-bright),
+      0 0 24px var(--accent-royal-bright);
+  }
+
+  /* Error state matches GlassInput */
+  .glass-textarea--error {
+    border-color: rgba(255, 130, 110, 0.65);
+  }
+
+  .glass-textarea--error:focus,
+  .glass-textarea--error:focus-visible {
+    border-color: rgba(255, 130, 110, 0.85);
+    box-shadow:
+      inset 0 1px 2px oklch(0 0 0 / 0.30),
+      inset 0 -1px 0 var(--highlight-bottom-soft),
+      0 0 0 3px rgba(255, 130, 110, 0.18),
+      0 0 24px rgba(255, 130, 110, 0.25);
+  }
+
+  /* Disabled and readonly states */
+  .glass-textarea:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .glass-textarea:read-only {
+    background: oklch(0 0 0 / 0.10);
+    cursor: default;
+  }
+
+  /* Light-surfaced themes: lighten the recess overlay. See GlassInput. */
+  :root[data-theme="light"] .glass-textarea,
+  :root[data-theme="neomorphic"] .glass-textarea {
+    background: oklch(0 0 0 / 0.05);
+  }
+  :root[data-theme="light"] .glass-textarea:focus,
+  :root[data-theme="light"] .glass-textarea:focus-visible,
+  :root[data-theme="neomorphic"] .glass-textarea:focus,
+  :root[data-theme="neomorphic"] .glass-textarea:focus-visible {
+    background: oklch(0 0 0 / 0.08);
+  }
+  :root[data-theme="light"] .glass-textarea:read-only,
+  :root[data-theme="neomorphic"] .glass-textarea:read-only {
+    background: oklch(0 0 0 / 0.03);
+  }
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] .glass-textarea {
+      background: oklch(0 0 0 / 0.05);
+    }
+    :root[data-theme="system"] .glass-textarea:focus,
+    :root[data-theme="system"] .glass-textarea:focus-visible {
+      background: oklch(0 0 0 / 0.08);
+    }
+    :root[data-theme="system"] .glass-textarea:read-only {
+      background: oklch(0 0 0 / 0.03);
+    }
+  }
+
+  /* Autofill override (matches GlassInput) */
+  .glass-textarea:-webkit-autofill,
+  .glass-textarea:-webkit-autofill:hover,
+  .glass-textarea:-webkit-autofill:focus,
+  .glass-textarea:-webkit-autofill:active {
+    -webkit-box-shadow:
+      0 0 0 1000px var(--bg-2) inset,
+      inset 0 1px 2px oklch(0 0 0 / 0.30),
+      inset 0 -1px 0 var(--highlight-bottom-soft) !important;
+    -webkit-text-fill-color: var(--color-fg-primary) !important;
+    caret-color: var(--color-fg-primary) !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  /* Reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    .glass-textarea {
+      transition: none;
+    }
+  }
+
+
+/* ===== src/components/Grid.astro <style> ===== */
+
+  .grid {
+    display: grid;
+    width: 100%;
+  }
+
+  .grid--auto {
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min, 16rem), 100%), 1fr));
+  }
+
+  .grid--cols-1 { grid-template-columns: 1fr; }
+  .grid--cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid--cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid--cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid--cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .grid--cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+  .grid--gap-2xs { gap: var(--space-2xs); }
+  .grid--gap-xs  { gap: var(--space-xs); }
+  .grid--gap-sm  { gap: var(--space-sm); }
+  .grid--gap-md  { gap: var(--space-md); }
+  .grid--gap-lg  { gap: var(--space-lg); }
+  .grid--gap-xl  { gap: var(--space-xl); }
+  .grid--gap-2xl { gap: var(--space-2xl); }
+  .grid--gap-3xl { gap: var(--space-3xl); }
+  .grid--gap-4xl { gap: var(--space-4xl); }
+
+  /*
+   * Mobile collapse: fixed-column grids fall back to single column on
+   * narrow viewports. Auto-fit grids handle their own responsive flow
+   * via minmax(min(var(--grid-min), 100%), 1fr) so no media query needed.
+   */
+  @media (max-width: 768px) {
+    .grid--cols-2,
+    .grid--cols-3,
+    .grid--cols-4,
+    .grid--cols-5,
+    .grid--cols-6 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .grid--cols-3,
+    .grid--cols-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid--cols-5,
+    .grid--cols-6 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+
+/* ===== src/components/Hero.astro <style> ===== */
+
+  .hero {
+    padding: 96px 56px;
+    margin-bottom: 64px;
+  }
+
+  /*
+   * Hero lockup: brand mark inline LEFT of the wordmark, vertically
+   * centered with it. The mark and wordmark read as one composed
+   * identity unit at the top of the hero. On narrow mobile screens
+   * falls back to stacked column so the wordmark doesn't get squeezed.
+   */
+  .hero-lockup {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 36px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hero-tagline {
+    margin-top: 36px;
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--color-fg-secondary);
+    letter-spacing: var(--tracking-tight);
+    max-width: 56ch;
+  }
+
+  .hero-description {
+    margin-top: 24px;
+    font-family: var(--font-body);
+    font-size: 17px;
+    color: var(--color-fg-tertiary);
+    line-height: var(--leading-relaxed);
+    max-width: 56ch;
+  }
+
+  .hero-actions {
+    margin-top: 48px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-links {
+    margin-top: 56px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    font-family: var(--font-body);
+  }
+
+  .hero-links a {
+    color: var(--color-fg-secondary);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color var(--duration-fast) var(--easing-out),
+      color var(--duration-fast) var(--easing-out);
+  }
+
+  .hero-links a:hover {
+    color: var(--color-fg-primary);
+    border-bottom-color: var(--color-fg-primary);
+  }
+
+  .hero-links span {
+    color: var(--color-fg-muted);
+  }
+
+  /* Responsive: stack tighter on mobile, smaller mark */
+  @media (max-width: 768px) {
+    .hero {
+      padding: 64px 28px;
+    }
+    .hero-lockup {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .hero-tagline { font-size: 18px; }
+    .hero-description { font-size: 15px; }
+  }
+
+
+/* ===== src/components/MobileNav.astro <style> ===== */
+
+  /*
+   * Hide the mobile nav entirely on desktop. The pill Nav component
+   * (top center) handles navigation at 768px and up.
+   */
+  @media (min-width: 769px) {
+    .mobile-nav {
+      display: none;
+    }
+  }
+
+  /*
+   * Floating disc trigger.
+   * Uses the hovering disc visual language from the brand mark
+   * exploration: thin minimal frame with a strong royal-blue ambient
+   * glow extending beyond the disc itself. Fixed bottom-right for
+   * thumb-friendly tap access on mobile.
+   *
+   * Z-index 1000 keeps it above the panel content (998) so the user
+   * can see the trigger transform between hamburger and X states while
+   * the menu is open.
+   */
+  .mobile-nav-trigger {
+    position: fixed;
+    bottom: max(24px, env(safe-area-inset-bottom, 24px));
+    right: max(24px, env(safe-area-inset-right, 24px));
+    width: 64px;
+    height: 64px;
+    z-index: 1000;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border-strong);
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-shadow:
+      inset 0 1px 0 var(--highlight-top),
+      inset 0 -1px 0 var(--highlight-bottom-soft),
+      0 6px 16px oklch(0 0 0 / 0.40),
+      0 16px 40px oklch(0 0 0 / 0.32),
+      0 0 60px var(--brand-glow),
+      0 0 140px var(--brand-glow);
+    transition:
+      transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1),
+      background 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-nav-trigger:hover,
+  .mobile-nav-trigger:focus-visible {
+    background: var(--glass-bg-hover);
+    transform: scale(1.05);
+    box-shadow:
+      inset 0 1px 0 var(--highlight-top),
+      inset 0 -1px 0 var(--highlight-bottom),
+      0 8px 22px oklch(0 0 0 / 0.50),
+      0 20px 52px oklch(0 0 0 / 0.42),
+      0 0 80px var(--accent-royal),
+      0 0 180px var(--brand-glow);
+    outline: none;
+  }
+
+  .mobile-nav-trigger:active {
+    transform: scale(0.96);
+  }
+
+  /*
+   * Hamburger icon: three horizontal lines that animate to X when the
+   * menu is open. Stroke style matches the chevron mark's round line
+   * caps for visual consistency with the brand mark.
+   */
+  .mobile-nav-icon {
+    position: relative;
+    width: 24px;
+    height: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .mobile-nav-icon-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--color-fg-primary);
+    border-radius: 2px;
+    transform-origin: center;
+    transition:
+      transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-nav-trigger[aria-expanded="true"] .mobile-nav-icon-line--top {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .mobile-nav-trigger[aria-expanded="true"] .mobile-nav-icon-line--middle {
+    opacity: 0;
+  }
+
+  .mobile-nav-trigger[aria-expanded="true"] .mobile-nav-icon-line--bottom {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /*
+   * Backdrop: full-viewport overlay that dims and blurs the page content
+   * behind the glass panel. Click-outside-to-close handler attaches here
+   * (when the user taps the backdrop directly, not the panel content).
+   *
+   * Default state: hidden via opacity + pointer-events.
+   * Open state: opacity 1, pointer-events auto, transitions in over
+   * 300ms with a smooth ease-out.
+   *
+   * Closing uses a faster 250ms transition for snappy dismissal.
+   */
+  .mobile-nav-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    /* Theme-neutral dim of the page content behind the panel. Stays a
+       generic dark veil regardless of active theme since the role here
+       is "dim behind modal," not surface coloring. */
+    background: oklch(0 0 0 / 0.45);
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms cubic-bezier(0.4, 0, 0.7, 0);
+  }
+
+  .mobile-nav-panel[data-open="true"] {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /*
+   * Glass panel content container.
+   * Positioned at the same bottom-right offset as the disc trigger so
+   * the disc sits visually inside the panel's bottom-right corner when
+   * open. Transform-origin at bottom right means the panel grows from
+   * the disc location during the open animation.
+   *
+   * Sizing uses min() to cap dimensions on tablets while ensuring the
+   * panel never touches viewport edges on phones (always 24px+ margin).
+   * Uses 100dvh (dynamic viewport height) so iOS Safari's address bar
+   * showing/hiding does not cause height jumps.
+   */
+  .mobile-nav-panel-content {
+    position: absolute;
+    bottom: max(24px, env(safe-area-inset-bottom, 24px));
+    right: max(24px, env(safe-area-inset-right, 24px));
+    width: min(380px, calc(100vw - 48px - max(0px, env(safe-area-inset-left, 0px)) - max(0px, env(safe-area-inset-right, 0px))));
+    height: min(720px, calc(100dvh - 48px - max(0px, env(safe-area-inset-top, 0px)) - max(0px, env(safe-area-inset-bottom, 0px))));
+    z-index: 998;
+
+    border-radius: 28px;
+    /* Theme-adaptive popover surface: near-opaque so page content does
+       not bleed through the menu. Adapts per theme (dark navy on dark,
+       off-white on light, sand on neomorphic). */
+    background: var(--surface-popover);
+    backdrop-filter: blur(28px) saturate(170%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    border: 1px solid var(--glass-border-strong);
+    overflow: hidden;
+
+    /* Glass treatment matching GlassPanel.astro. Outer drop shadows
+       stay neutral dark for elevation; brand-glow halo at the outer
+       ring picks up the theme's royal-blue glow token. */
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 4px 8px var(--highlight-top-soft),
+      inset 0 -2px 1px var(--highlight-bottom),
+      inset 0 -4px 8px var(--highlight-bottom-soft),
+      inset 3px 0 8px var(--shadow-side),
+      inset -3px 0 8px var(--shadow-side),
+      0 12px 28px oklch(0 0 0 / 0.40),
+      0 32px 80px oklch(0 0 0 / 0.50),
+      0 0 100px var(--brand-glow);
+
+    /* Default state (closed): scaled to 0 at bottom-right origin */
+    transform: scale(0);
+    transform-origin: bottom right;
+    opacity: 0;
+
+    /* Closing transition: 250ms ease-in for snappy dismissal */
+    transition:
+      transform 250ms cubic-bezier(0.4, 0, 0.7, 0),
+      opacity 200ms cubic-bezier(0.4, 0, 0.7, 0);
+  }
+
+  /*
+   * Open state for the glass panel:
+   * 600ms scale from 0 to 1 with ease-out-expo for a smooth premium
+   * deceleration. The panel expands from the disc location toward
+   * top-left. Opacity ramp is faster (300ms) so the panel is visible
+   * during most of the scale animation rather than fading in late.
+   */
+  .mobile-nav-panel[data-open="true"] .mobile-nav-panel-content {
+    transform: scale(1);
+    opacity: 1;
+    transition:
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /*
+   * Inner scrollable content area inside the glass panel.
+   * Reserved bottom padding (88px) ensures the last item is not
+   * hidden behind the disc which sits at bottom-right.
+   * Custom subtle scrollbar for the content overflow case.
+   */
+  .mobile-nav-panel-inner {
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 32px 24px 88px 24px;
+    display: flex;
+    flex-direction: column;
+
+    /* Subtle scrollbar styling for content overflow */
+    scrollbar-width: thin;
+    scrollbar-color: var(--glass-border-strong) transparent;
+  }
+
+  .mobile-nav-panel-inner::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .mobile-nav-panel-inner::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .mobile-nav-panel-inner::-webkit-scrollbar-thumb {
+    background: var(--glass-border-strong);
+    border-radius: 2px;
+  }
+
+  /*
+   * Content stagger animation.
+   * Each major section (header, nav list, external links) starts
+   * invisible and slightly translated down. When the panel opens,
+   * staggered transition-delays bring them in sequentially during
+   * the 200-700ms window of the open animation, so the user sees
+   * the panel expand and then the content reveal in a layered way.
+   */
+  .mobile-nav-header,
+  .mobile-nav-list,
+  .mobile-nav-external {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-nav-panel[data-open="true"] .mobile-nav-header {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 200ms;
+  }
+
+  .mobile-nav-panel[data-open="true"] .mobile-nav-list {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 280ms;
+  }
+
+  .mobile-nav-panel[data-open="true"] .mobile-nav-external {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 360ms;
+  }
+
+  /* Brand block at top of panel: small orb + identity */
+  .mobile-nav-header {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .mobile-nav-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .mobile-nav-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-nav-brand-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--color-fg-primary);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .mobile-nav-brand-meta {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--color-fg-tertiary);
+    line-height: 1.3;
+  }
+
+  /*
+   * Primary nav list: display serif at moderate size sized for the
+   * 380px panel width. Reduced from full-viewport 28px to 24px to
+   * fit comfortably with the panel constraint.
+   */
+  .mobile-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 32px;
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--color-fg-secondary);
+    text-decoration: none;
+    letter-spacing: var(--tracking-tight);
+    border: 1px solid transparent;
+    transition:
+      background var(--duration-base) var(--easing-out),
+      color var(--duration-base) var(--easing-out);
+  }
+
+  .mobile-nav-item:hover,
+  .mobile-nav-item:focus-visible {
+    background: var(--glass-bg-hover);
+    color: var(--color-fg-primary);
+    outline: none;
+  }
+
+  .mobile-nav-item--active {
+    background: linear-gradient(
+      180deg,
+      var(--accent-royal-bright) 0%,
+      var(--accent-royal) 50%,
+      var(--accent-royal-deep) 100%
+    );
+    border: 1px solid var(--accent-royal-bright);
+    color: oklch(1 0 0 / 0.98);
+    text-shadow: 0 1px 2px oklch(0 0 0 / 0.40);
+    box-shadow:
+      inset 0 1px 1px var(--highlight-top),
+      inset 0 -1px 1px oklch(0 0 0 / 0.15),
+      0 2px 8px var(--accent-royal-deep),
+      0 0 24px var(--brand-glow);
+  }
+
+  .mobile-nav-item--active:hover {
+    color: oklch(1 0 0 / 0.98);
+  }
+
+  .mobile-nav-sub-list {
+    margin: 4px 0 8px 20px;
+    padding-left: 16px;
+    border-left: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mobile-nav-sub-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.2;
+    color: var(--color-fg-tertiary);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition:
+      background var(--duration-base) var(--easing-out),
+      color var(--duration-base) var(--easing-out);
+  }
+
+  .mobile-nav-sub-item:hover,
+  .mobile-nav-sub-item:focus-visible {
+    background: var(--glass-bg-hover);
+    color: var(--color-fg-secondary);
+    outline: none;
+  }
+
+  .mobile-nav-sub-item--active {
+    background: linear-gradient(
+      180deg,
+      var(--accent-royal-bright) 0%,
+      var(--accent-royal) 50%,
+      var(--accent-royal-deep) 100%
+    );
+    border: 1px solid var(--accent-royal-bright);
+    color: oklch(1 0 0 / 0.98);
+    text-shadow: 0 1px 2px oklch(0 0 0 / 0.40);
+    box-shadow:
+      inset 0 1px 1px var(--highlight-top-soft),
+      0 2px 8px var(--accent-royal-deep);
+  }
+
+  /*
+   * External links section: sits at bottom of panel content via
+   * margin-top: auto so it occupies the natural bottom space rather
+   * than being pushed off the visible area.
+   */
+  .mobile-nav-external {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mobile-nav-external-heading {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    margin: 0 0 10px 0;
+    padding-left: 16px;
+  }
+
+  .mobile-nav-external-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-fg-secondary);
+    text-decoration: none;
+    transition:
+      background var(--duration-base) var(--easing-out),
+      color var(--duration-base) var(--easing-out);
+  }
+
+  .mobile-nav-external-link:hover,
+  .mobile-nav-external-link:focus-visible {
+    background: var(--glass-bg-hover);
+    color: var(--color-fg-primary);
+    outline: none;
+  }
+
+  .mobile-nav-external-link--email {
+    color: var(--accent-royal-bright);
+  }
+
+  .mobile-nav-external-link--email:hover,
+  .mobile-nav-external-link--email:focus-visible {
+    color: var(--accent-royal-bright);
+    background: var(--glass-bg-hover);
+  }
+
+  /*
+   * Lock body scroll when menu is open. Applied via JS on the body
+   * element. CSS rule lives here for proximity to related styles.
+   */
+  body.mobile-nav-open {
+    overflow: hidden;
+  }
+
+  /*
+   * Reduced motion: disable all transitions on the panel and content
+   * so users with vestibular sensitivity get instant state changes
+   * rather than animated ones.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-nav-trigger,
+    .mobile-nav-icon-line,
+    .mobile-nav-panel,
+    .mobile-nav-panel-content,
+    .mobile-nav-header,
+    .mobile-nav-list,
+    .mobile-nav-external,
+    .mobile-nav-item,
+    .mobile-nav-sub-item,
+    .mobile-nav-external-link {
+      transition: none !important;
+    }
+  }
+
+
+/* ===== src/components/Nav.astro <style> ===== */
+
+  /*
+   * Nav container: sticky to viewport top, centered. The bar floats inside
+   * with its own glass treatment. The container itself is transparent so
+   * the page background shows through behind the bar.
+   */
+  .nav {
+    position: sticky;
+    top: 16px;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    padding: 0 16px;
+    margin-bottom: var(--space-xl);
+  }
+
+  /*
+   * The pill bar: thick glass treatment matching GlassPanel, but at the
+   * radius of a full pill (border-radius: 999px). Pointer events re-enabled
+   * here so the bar itself is interactive while the container is not.
+   */
+  .nav-bar {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 -2px 1px var(--highlight-bottom),
+      inset 0 4px 8px var(--highlight-top-soft),
+      0 4px 16px oklch(0 0 0 / 0.30),
+      0 16px 40px oklch(0 0 0 / 0.35),
+      0 0 80px var(--brand-glow);
+  }
+
+  /*
+   * Individual nav item (top-level): pill-shaped link with hover and active
+   * states. Active gets the royal blue lit treatment matching primary
+   * GlassButton. Hover gets a polished glass treatment.
+   */
+  .nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 30px;
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-fg-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition:
+      background var(--duration-base) var(--easing-out),
+      color var(--duration-base) var(--easing-out),
+      transform var(--duration-base) var(--easing-out),
+      box-shadow var(--duration-base) var(--easing-out);
+  }
+
+  .nav-item:hover {
+    background: var(--glass-bg-hover);
+    color: var(--color-fg-primary);
+  }
+
+  /*
+   * Active state: royal blue lit pill. Matches the primary button visual
+   * language so "you are here" reads as clearly as "this is the primary
+   * action" elsewhere in the system.
+   */
+  .nav-item--active {
+    background: linear-gradient(
+      180deg,
+      var(--accent-royal-bright) 0%,
+      var(--accent-royal) 50%,
+      var(--accent-royal-deep) 100%
+    );
+    border: 1px solid var(--accent-royal-bright);
+    color: white;
+    text-shadow: 0 1px 2px oklch(0 0 0 / 0.40);
+    box-shadow:
+      inset 0 1px 1px var(--highlight-top),
+      inset 0 -1px 1px oklch(0 0 0 / 0.15),
+      0 2px 8px var(--accent-royal-deep),
+      0 0 30px var(--accent-royal-bright);
+  }
+
+  .nav-item--active:hover {
+    color: white;
+  }
+
+  /*
+   * Caret icon for the dropdown trigger. Rotates 180 degrees when the
+   * dropdown is open (on hover or focus-within) to indicate state.
+   */
+  .nav-caret {
+    width: 11px;
+    height: 7px;
+    flex-shrink: 0;
+    transition: transform var(--duration-base) var(--easing-out);
+  }
+
+  .nav-dropdown:hover .nav-caret,
+  .nav-dropdown:focus-within .nav-caret {
+    transform: rotate(180deg);
+  }
+
+  /*
+   * Dropdown container: relative positioning so the menu can anchor below.
+   * The menu itself is absolutely positioned.
+   */
+  .nav-dropdown {
+    position: relative;
+    display: inline-flex;
+  }
+
+  /*
+   * Dropdown menu: glass panel floating below the bar. Hidden by default,
+   * shown on hover of the parent dropdown or focus-within (for keyboard
+   * users tabbing through child items).
+   */
+  .nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    background: var(--surface-popover);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 -2px 1px var(--highlight-bottom),
+      0 8px 24px oklch(0 0 0 / 0.50),
+      0 24px 64px oklch(0 0 0 / 0.55),
+      0 0 100px var(--brand-glow);
+
+    /* Hidden by default via opacity + pointer-events; revealed on hover */
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-base) var(--easing-out),
+      transform var(--duration-base) var(--easing-out);
+  }
+
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .nav-dropdown:focus-within .nav-dropdown-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /*
+   * Invisible bridge between trigger and menu so the menu does not close
+   * when the cursor crosses the gap on its way from the bar to the menu.
+   */
+  .nav-dropdown-menu::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    height: 14px;
+  }
+
+  /*
+   * Dropdown sub-items: two-line layout with title on top and meta below.
+   * Pill-shaped like the top-level items but with more vertical room since
+   * they carry secondary text.
+   */
+  .nav-sub-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--color-fg-secondary);
+    border: 1px solid transparent;
+    transition:
+      background var(--duration-base) var(--easing-out),
+      color var(--duration-base) var(--easing-out);
+  }
+
+  .nav-sub-item:hover {
+    background: var(--glass-bg-hover);
+    color: var(--color-fg-primary);
+  }
+
+  .nav-sub-item--active {
+    background: linear-gradient(
+      180deg,
+      var(--accent-royal-bright) 0%,
+      var(--accent-royal) 50%,
+      var(--accent-royal-deep) 100%
+    );
+    border: 1px solid var(--accent-royal-bright);
+    color: white;
+    text-shadow: 0 1px 2px oklch(0 0 0 / 0.40);
+    box-shadow:
+      inset 0 1px 1px var(--highlight-top),
+      0 2px 8px var(--accent-royal-deep);
+  }
+
+  .nav-sub-item--active:hover {
+    color: white;
+  }
+
+  .nav-sub-item-label {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .nav-sub-item-meta {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-fg-muted);
+    line-height: 1.2;
+  }
+
+  .nav-sub-item--active .nav-sub-item-meta {
+    color: oklch(1 0 0 / 0.75);
+  }
+
+  /*
+   * The dropdown menu now uses --surface-popover (a near-opaque,
+   * theme-adaptive surface derived from --bg-2), so the natural theme
+   * text tokens read correctly on it in every theme: light text on the
+   * dark/hybrid popover, dark text on the light/neomorphic popover. No
+   * forced per-theme text overrides needed.
+   */
+
+  /*
+   * Mobile: hide the desktop pill nav entirely. The MobileNav component
+   * (a floating disc trigger + full-viewport menu overlay) takes over
+   * for screens below 768px.
+   */
+  @media (max-width: 768px) {
+    .nav {
+      display: none;
+    }
+  }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    .nav-item,
+    .nav-sub-item,
+    .nav-caret,
+    .nav-dropdown-menu {
+      transition: none;
+    }
+  }
+
+
+/* ===== src/components/PageHeader.astro <style> ===== */
+
+  .page-header {
+    margin-bottom: var(--space-3xl);
+    padding-top: var(--space-2xl);
+  }
+
+  /*
+   * Lockup matches the social card composition: orb left, wordmark right,
+   * vertically center-aligned, generous gap. The wordmark links back to
+   * home so the orb-plus-name reads as a clickable identity element on
+   * every page that isn't home.
+   */
+  .page-header-lockup {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    flex-wrap: wrap;
+  }
+
+  .page-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /*
+   * BrandName wrapped in an anchor links back to home. The anchor itself
+   * has no underline and no color shift so the brand visual treatment
+   * stays exactly as designed; only cursor changes on hover.
+   */
+  .page-header-home-link {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  /*
+   * Page title sits below the wordmark in the same column. Smaller than
+   * the wordmark but larger than meta. Uses the display serif for
+   * visual continuity with the brand name treatment.
+   */
+  .page-header-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-2xl);
+    color: var(--color-fg-secondary);
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.1;
+    margin-top: 4px;
+  }
+
+  /*
+   * Meta line: small descriptive text under the page title. Used for
+   * positioning statements, section descriptors, or one-line summaries.
+   */
+  .page-header-meta {
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    color: var(--color-fg-tertiary);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-snug);
+    max-width: 56ch;
+  }
+
+  /* Mobile: stack the lockup and reduce orb visual weight */
+  @media (max-width: 768px) {
+    .page-header {
+      margin-bottom: var(--space-2xl);
+      padding-top: var(--space-xl);
+    }
+    .page-header-lockup {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+    }
+    .page-header-title {
+      font-size: var(--text-xl);
+    }
+    .page-header-meta {
+      font-size: var(--text-base);
+    }
+  }
+
+
+/* ===== src/components/PrismPanel.astro <style> ===== */
+
+  .prism {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 200;
+  }
+
+  /* Trigger disc */
+  .prism-trigger {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--color-fg-primary);
+    background: var(--glass-bg-hover);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-border-strong);
+    box-shadow:
+      inset 0 1px 1px var(--highlight-top),
+      inset 0 -1px 1px var(--highlight-bottom-soft),
+      0 4px 16px var(--shadow-side),
+      0 8px 32px var(--shadow-side);
+    transition:
+      transform var(--duration-base) var(--easing-out),
+      background var(--duration-base) var(--easing-out),
+      box-shadow var(--duration-base) var(--easing-out);
+  }
+  .prism-trigger:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 1px var(--highlight-top),
+      inset 0 -1px 1px var(--highlight-bottom-soft),
+      0 6px 20px var(--shadow-side),
+      0 12px 40px var(--shadow-side),
+      0 0 30px var(--brand-glow);
+  }
+  .prism-trigger:active { transform: translateY(0); }
+  .prism-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--color-fg-primary);
+  }
+
+  /* Expanded panel */
+  .prism-panel {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 0;
+    width: 360px;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: var(--space-md);
+    background: var(--surface-popover);
+    backdrop-filter: blur(calc(var(--glass-blur) * 2)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 2)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      inset 0 2px 1px var(--highlight-top),
+      inset 0 -2px 1px var(--highlight-bottom),
+      0 8px 24px var(--shadow-side),
+      0 24px 64px var(--shadow-side),
+      0 0 80px var(--brand-glow);
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px) scale(0.97);
+    transform-origin: bottom left;
+    transition:
+      opacity var(--duration-base) var(--easing-out),
+      transform var(--duration-base) var(--easing-out);
+  }
+  .prism--open .prism-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .prism-panel-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 var(--space-xs) var(--space-sm);
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: var(--space-xs);
+  }
+  .prism-panel-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-fg-primary);
+    letter-spacing: var(--tracking-tight);
+  }
+  .prism-panel-subtitle {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+  }
+
+  /* Section */
+  .prism-section {
+    padding: var(--space-sm) var(--space-xs);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .prism-section:last-of-type {
+    border-bottom: none;
+  }
+  /* Axis disabled when a palette preset is active (hue + mixing model
+     don't apply to fixed multi-color schemes). */
+  .prism-section--disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .prism-section-label {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+    margin-bottom: 6px;
+  }
+  .prism-section-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .prism-section-row .prism-section-label { margin-bottom: 0; }
+  .prism-section-value {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-fg-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Segmented selector */
+  .prism-segmented {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 2px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+  }
+  .prism-segment {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 14px;
+    border-radius: var(--radius-full);
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-fg-secondary);
+    white-space: nowrap;
+    transition:
+      background var(--duration-fast) var(--easing-out),
+      color var(--duration-fast) var(--easing-out);
+  }
+  .prism-segment:hover { color: var(--color-fg-primary); }
+  .prism-segment--selected {
+    background: linear-gradient(
+      180deg,
+      var(--accent-royal-bright) 0%,
+      var(--accent-royal) 50%,
+      var(--accent-royal-deep) 100%
+    );
+    color: oklch(1 0 0 / 0.98);
+    box-shadow: inset 0 1px 1px var(--highlight-top);
+  }
+
+  /* Hue slider */
+  .prism-hue-slider {
+    width: 100%;
+    height: 18px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: linear-gradient(
+      to right,
+      oklch(0.65 0.20 0),
+      oklch(0.78 0.18 60),
+      oklch(0.92 0.18 110),
+      oklch(0.78 0.18 145),
+      oklch(0.70 0.18 195),
+      oklch(0.55 0.20 250),
+      oklch(0.50 0.22 305),
+      oklch(0.65 0.20 360)
+    );
+    border-radius: var(--radius-full);
+    outline: none;
+    cursor: ew-resize;
+    border: 1px solid var(--glass-border-strong);
+  }
+  .prism-hue-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: oklch(1 0 0 / 0.95);
+    border: 2px solid var(--accent-royal);
+    cursor: ew-resize;
+    box-shadow: 0 2px 6px oklch(0 0 0 / 0.50);
+  }
+  .prism-hue-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: oklch(1 0 0 / 0.95);
+    border: 2px solid var(--accent-royal);
+    cursor: ew-resize;
+    box-shadow: 0 2px 6px oklch(0 0 0 / 0.50);
+  }
+  .prism-hue-track { display: none; }
+
+  /* Quick-select swatches */
+  .prism-swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 2px;
+  }
+  .prism-quick-swatch {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: transform var(--duration-fast) var(--easing-out);
+  }
+  .prism-quick-swatch:hover { transform: scale(1.1); }
+  .prism-quick-swatch--selected {
+    border-color: var(--color-fg-primary);
+  }
+  .prism-quick-swatch-chip {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-full);
+    border: 1px solid oklch(0 0 0 / 0.20);
+    box-shadow: inset 0 1px 1px oklch(1 0 0 / 0.30);
+  }
+
+  /* Footer with reset */
+  .prism-panel-footer {
+    padding: var(--space-sm) var(--space-xs) 0;
+    border-top: 1px solid var(--glass-border);
+    margin-top: var(--space-xs);
+  }
+  .prism-reset {
+    width: 100%;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-fg-secondary);
+    transition:
+      background var(--duration-fast) var(--easing-out),
+      color var(--duration-fast) var(--easing-out);
+  }
+  .prism-reset:hover {
+    background: var(--glass-bg-hover);
+    color: var(--color-fg-primary);
+  }
+
+  @media (max-width: 768px) {
+    .prism { bottom: 16px; left: 16px; }
+    .prism-trigger { width: 44px; height: 44px; }
+    .prism-panel {
+      width: min(360px, calc(100vw - 32px));
+      max-height: 75vh;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prism-trigger,
+    .prism-panel,
+    .prism-segment,
+    .prism-quick-swatch,
+    .prism-reset {
+      transition: none;
+    }
+  }
+
+
+/* ===== src/components/Stack.astro <style> ===== */
+
+  .stack {
+    display: flex;
+  }
+
+  .stack--vertical   { flex-direction: column; }
+  .stack--horizontal { flex-direction: row; }
+
+  .stack--wrap { flex-wrap: wrap; }
+
+  .stack--gap-2xs { gap: var(--space-2xs); }
+  .stack--gap-xs  { gap: var(--space-xs); }
+  .stack--gap-sm  { gap: var(--space-sm); }
+  .stack--gap-md  { gap: var(--space-md); }
+  .stack--gap-lg  { gap: var(--space-lg); }
+  .stack--gap-xl  { gap: var(--space-xl); }
+  .stack--gap-2xl { gap: var(--space-2xl); }
+  .stack--gap-3xl { gap: var(--space-3xl); }
+  .stack--gap-4xl { gap: var(--space-4xl); }
+
+  .stack--align-start    { align-items: flex-start; }
+  .stack--align-center   { align-items: center; }
+  .stack--align-end      { align-items: flex-end; }
+  .stack--align-stretch  { align-items: stretch; }
+  .stack--align-baseline { align-items: baseline; }
+
+  .stack--justify-start   { justify-content: flex-start; }
+  .stack--justify-center  { justify-content: center; }
+  .stack--justify-end     { justify-content: flex-end; }
+  .stack--justify-between { justify-content: space-between; }
+  .stack--justify-around  { justify-content: space-around; }
+  .stack--justify-evenly  { justify-content: space-evenly; }
+
+
+/* ===== src/components/TokenUsage.astro <style> ===== */
+
+  /*
+   * Component inherits theme tokens via the design system. Keep visual
+   * weight low — this is a developer-affordance, not a primary UI element.
+   */
+  .token-usage {
+    display: block;
+    margin-top: var(--space-xs, 0.25rem);
+    color: var(--color-fg-secondary, inherit);
+  }
+
+  .token-usage-empty {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-family: var(--font-ui, system-ui, sans-serif);
+    opacity: 0.55;
+    font-style: italic;
+  }
+
+  .token-usage-summary {
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-family: var(--font-ui, system-ui, sans-serif);
+    opacity: 0.7;
+    user-select: none;
+    list-style: none;
+    padding: 0.25rem 0;
+  }
+  .token-usage-summary::-webkit-details-marker {
+    display: none;
+  }
+  .token-usage-summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 0.35em;
+    transition: transform var(--duration-fast, 120ms)
+      var(--easing-out, ease-out);
+  }
+  .token-usage[open] > .token-usage-summary::before {
+    transform: rotate(90deg);
+  }
+  .token-usage-summary strong {
+    color: var(--color-fg-primary, inherit);
+    font-weight: 600;
+  }
+
+  .token-usage-list {
+    list-style: none;
+    padding: 0.5rem 0 0;
+    margin: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    border-top: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+  }
+
+  .token-usage-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+    font-size: 0.75rem;
+    border-bottom: 1px solid
+      var(--glass-border-subtle, rgba(255, 255, 255, 0.04));
+  }
+  .token-usage-item:last-child {
+    border-bottom: none;
+  }
+
+  .token-usage-context {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    color: var(--accent-royal, currentColor);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .token-usage-file {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    opacity: 0.6;
+    font-size: 0.7rem;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }

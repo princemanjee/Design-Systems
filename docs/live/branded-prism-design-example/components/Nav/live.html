@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<meta charset="utf-8">
+<title>Nav: static rendition</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300..900&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<style>
+  body { min-height: 0; }
+  .pv { padding: var(--space-lg); }
+  @media (max-width: 768px) { .nav { display: flex; } }
+</style>
+</head>
+<body>
+<div class="pv">
+<nav class="nav" aria-label="Primary navigation"><div class="nav-bar">
+<a href="#" class="nav-item nav-item--active" aria-current="page">Home</a><a href="#" class="nav-item">About</a>
+<div class="nav-dropdown"><a href="#" class="nav-item nav-dropdown-trigger" aria-haspopup="true">Work <svg viewBox="0 0 12 8" class="nav-caret" aria-hidden="true"><path d="M1 1 L6 6 L11 1" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></a></div>
+<a href="#" class="nav-item">CV</a><a href="#" class="nav-item">Contact</a>
+<div class="nav-dropdown"><a href="#" class="nav-item nav-dropdown-trigger" aria-haspopup="true">Styleguide <svg viewBox="0 0 12 8" class="nav-caret" aria-hidden="true"><path d="M1 1 L6 6 L11 1" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></a></div>
+</div></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!-- @dsCard group="Feedback" height=420 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dialog preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  function Demo() {
+    var st = React.useState(false);
+    return h(React.Fragment, null,
+      h(D.Dialog, { inline: true, open: true, title: 'Release the suite?', onClose: function () {}, actions: h(React.Fragment, null, h(D.Button, { variant: 'ghost' }, 'Keep it'), h(D.Button, { variant: 'danger' }, 'Release suite')) },
+        h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'The Tower suite returns to the collection and the guest is told by email.')),
+      h('div', { className: 'cm-row-flex' }, h(D.Button, { onClick: function () { st[1](true); } }, 'Open the live dialog')),
+      h(D.Dialog, { open: st[0], title: 'Confirm the reservation', onClose: function () { st[1](false); }, actions: h(React.Fragment, null, h(D.Button, { variant: 'ghost', onClick: function () { st[1](false); } }, 'Not yet'), h(D.Button, { variant: 'primary', onClick: function () { st[1](false); } }, 'Confirm')) },
+        h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Two nights in the Tower suite, from Friday.')));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

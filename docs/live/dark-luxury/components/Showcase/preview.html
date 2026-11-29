@@ -1,0 +1,117 @@
+<!-- @dsCard group="Showcase" height=920 page subtitle="Tokens, every component, a composed screen and the Prism control panel" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dark Luxury showcase</title>
+<style>
+  html, body { height: 100%; overflow: hidden; }
+  .sc-kicker { margin: 0 0 var(--space-2); font-size: 12px; color: var(--text-muted); }
+  .sc-stack { display: flex; flex-direction: column; gap: var(--space-5); }
+  .sc-shadows { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-5); }
+  .sc-shadow { height: 96px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; font-size: 12px; color: var(--text-secondary); font-family: var(--font-mono); }
+  .sc-env { height: 160px; border-radius: var(--radius-lg); border: 1px solid var(--border-strong); background-image: repeating-linear-gradient(to bottom, oklch(0 0 0 / 0) 0px, oklch(0 0 0 / 0) 47px, var(--measure-line) 47px, var(--measure-line) 48px), radial-gradient(ellipse farthest-corner at 50% 38%, var(--vignette-inner) 0%, var(--bg) 45%, var(--vignette-outer) 100%); }
+  .sc-screen { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-6); }
+</style>
+</head>
+<body>
+<div id="root" class="sc-app"></div>
+<script>
+  var D = window.DarkLuxury, h = React.createElement;
+  var COLORS = ['bg', 'surface', 'surface-raised', 'surface-sunken', 'vignette-inner', 'vignette-outer', 'border', 'border-strong', 'inner-line',
+    'text', 'text-secondary', 'text-muted', 'link', 'focus', 'primary', 'primary-strong', 'primary-soft', 'on-primary', 'on-primary-soft',
+    'accent', 'accent-soft', 'on-accent', 'success', 'on-success', 'success-soft', 'on-success-soft', 'warning', 'on-warning', 'warning-soft', 'on-warning-soft',
+    'danger', 'danger-strong', 'on-danger', 'danger-soft', 'on-danger-soft', 'seg-bright', 'seg-mid', 'seg-deep', 'on-seg'];
+  var TYPE = [
+    ['Title', 'type-title', 67.34, 'display', 'Maison Noir', '0.06em'], ['Heading 1', 'type-h1', 50.52, 'display', 'An evening in the tower'],
+    ['Heading 2', 'type-h2', 37.9, 'display', 'The collection'], ['Heading 3', 'type-h3', 28.43, 'display', 'Confirm the reservation'],
+    ['Heading 4', 'type-h4', 21.33, 'display', 'Tower suite'], ['Body', 'type-body', 16, 'sans', 'Ninety square metres above the garden, with a private terrace.'],
+    ['Small', 'type-small', 12, 'sans', 'Check-in from three. Quiet hours after eleven.']];
+  function useTick() { var s = React.useState(0); React.useEffect(function () { return D.engine.subscribe(function () { s[1](function (n) { return n + 1; }); }); }, []); return s[0]; }
+  function Swatches() {
+    useTick();
+    var cs = getComputedStyle(document.documentElement);
+    return h('div', { className: 'sc-swatches' }, COLORS.map(function (n) {
+      return h('div', { className: 'sc-swatch', key: n }, h('div', { className: 'sc-swatch__chip', style: { background: 'var(--' + n + ')' } }),
+        h('div', { className: 'sc-swatch__name' }, n), h('div', { className: 'sc-swatch__val' }, cs.getPropertyValue('--' + n).trim()));
+    }));
+  }
+  function Tokens() {
+    return h(D.Section, { title: 'Tokens', lead: 'One dark scale, derived from the brand hue. Open Prism, bottom left, and every value below regenerates.' },
+      h('div', { className: 'sc-stack' },
+        h('h3', { className: 'cm-variant-title' }, 'Colour roles'), h(Swatches),
+        h('h3', { className: 'cm-variant-title' }, 'Type: Didone display over Gill Sans, ratio 1.333'),
+        h('div', { className: 'sc-scale' }, TYPE.map(function (t) {
+          return h('div', { className: 'sc-scale__row', key: t[1] }, h('span', { className: 'sc-scale__meta' }, t[1] + ' ' + t[2] + 'px'),
+            h('span', { style: { fontFamily: 'var(--font-' + t[3] + ')', fontSize: t[2] + 'px', lineHeight: t[3] === 'sans' ? 1.6 : 1.1, letterSpacing: t[5] || 'normal' } }, t[4]));
+        })),
+        h('h3', { className: 'cm-variant-title' }, 'Spacing'),
+        h('div', { className: 'sc-space' }, [4, 8, 12, 16, 24, 32, 48, 64].map(function (v, i) {
+          return h('div', { key: v, style: { display: 'flex', flexDirection: 'column', gap: 6 } }, h('div', { className: 'sc-space__bar', style: { width: v } }), h('span', { className: 'sc-scale__meta', style: { width: 'auto' } }, 'space-' + (i + 1) + ' ' + v));
+        })),
+        h('h3', { className: 'cm-variant-title' }, 'Radii'),
+        h('div', { className: 'sc-radii' }, [['radius-sm', 3], ['radius-md', 5], ['radius-lg', 8]].map(function (r) { return h('div', { className: 'sc-radii__item', key: r[0], style: { borderRadius: r[1] } }, r[0] + ' ' + r[1] + 'px'); })),
+        h('h3', { className: 'cm-variant-title' }, 'Material: layered shadows and lacquer gloss'),
+        h('div', { className: 'sc-shadows' }, ['shadow-card', 'shadow-panel', 'shadow-float'].map(function (s) { return h('div', { className: 'sc-shadow', key: s, style: { boxShadow: 'var(--' + s + ')', borderColor: s === 'shadow-card' ? 'var(--border)' : 'var(--border-strong)' } }, s); })),
+        h('h3', { className: 'cm-variant-title' }, 'Environment: vignette and the 48px measure'),
+        h('div', { className: 'sc-env', role: 'img', 'aria-label': 'The environment background' })));
+  }
+  function Components() {
+    var g = function (t) { return h('h3', { className: 'cm-variant-title' }, t); };
+    var dlg = React.useState(false);
+    return h(D.Section, { title: 'Components', lead: 'Each component at rest. The component pages show every state.' },
+      h('div', { className: 'sc-stack' },
+        g('Buttons'), h('div', { className: 'cm-row-flex' }, h(D.Button, { variant: 'primary' }, 'Reserve'), h(D.Button, null, 'View suite'), h(D.Button, { variant: 'ghost' }, 'Later'), h(D.Button, { variant: 'danger' }, 'Cancel booking'), h(D.Button, { disabled: true }, 'Unavailable')),
+        g('Fields'), h('div', { className: 'sc-form' }, h(D.TextInput, { label: 'Guest name', placeholder: 'As on the reservation' }), h(D.Select, { label: 'Suite', options: ['Garden suite', 'Tower suite', 'Penthouse'] }), h(D.Textarea, { label: 'Requests', rows: 2, placeholder: 'Allergies, arrival time, occasions', className: 'sc-form__full' })),
+        g('Choices'), h('div', { className: 'cm-row-flex', style: { gap: 32 } }, h(D.Checkbox, { label: 'Champagne on arrival', defaultChecked: true }), h(D.Radio, { name: 'seat', label: 'Evening seating', defaultChecked: true }), h(D.Radio, { name: 'seat', label: 'Late seating' }), h(D.Switch, { label: 'Turndown service', defaultChecked: true })),
+        h('div', { className: 'sc-grid2' }, h(D.Slider, { label: 'Lighting', defaultValue: 60, format: function (v) { return v + '%'; } }), h('div', null, h(D.SegmentedControl, { 'aria-label': 'View', options: ['Day', 'Week', 'Month'], defaultValue: 'Week' }))),
+        g('Tabs'), h(D.Tabs, { 'aria-label': 'Suite', tabs: [{ label: 'Overview', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Ninety square metres above the garden.') }, { label: 'Amenities', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Steam room, cellar access, a butler on call.') }, { label: 'Policies', content: h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'Check-in from three.') }] }),
+        g('List rows and badges'),
+        h('div', { className: 'sc-grid2' },
+          h(D.List, { 'aria-label': 'Guests' }, h(D.ListRow, { lead: 'E', title: 'Eleanor Vance', meta: 'Tower suite, two nights', trail: 'Tonight', selected: true }), h(D.ListRow, { lead: 'J', title: 'Julian Ash', meta: 'Garden suite, three nights', trail: 'Friday' })),
+          h('div', { className: 'cm-row-flex', style: { alignContent: 'flex-start' } }, h(D.Badge, null, 'Neutral'), h(D.Badge, { tone: 'primary' }, 'Member'), h(D.Badge, { tone: 'accent' }, 'Reserved'), h(D.Badge, { tone: 'success' }, 'Confirmed'), h(D.Badge, { tone: 'warning' }, 'Awaiting deposit'), h(D.Badge, { tone: 'danger' }, 'Overbooked'))),
+        g('Tooltip, dialog and toasts'),
+        h('div', { className: 'cm-row-flex', style: { paddingTop: 8 } }, h(D.Tooltip, { label: 'Opens the suite details' }, h(D.Button, { variant: 'ghost' }, 'Hover for a tooltip')), h(D.Button, { onClick: function () { dlg[1](true); } }, 'Open a dialog')),
+        h(D.Dialog, { open: dlg[0], title: 'Release the suite?', onClose: function () { dlg[1](false); }, actions: h(React.Fragment, null, h(D.Button, { variant: 'ghost', onClick: function () { dlg[1](false); } }, 'Keep it'), h(D.Button, { variant: 'danger', onClick: function () { dlg[1](false); } }, 'Release suite')) }, h('p', { style: { margin: 0, color: 'var(--text-secondary)' } }, 'The Tower suite returns to the collection.')),
+        h('div', { className: 'sc-grid2' }, h(D.Toast, { tone: 'success', title: 'Deposit received' }, 'Eleanor Vance, two nights.'), h(D.Toast, { tone: 'danger', title: 'Payment declined', onClose: function () {} }, 'Ask the guest for another card.'))));
+  }
+  function Screen() {
+    var booked = React.useState(false);
+    return h(D.Section, { title: 'Composed screen', lead: 'A reservations desk for a small hotel, built only from the components above.' },
+      h('div', { className: 'sc-screen' },
+        h(D.NavBar, { brand: 'Maison Noir', items: [{ label: 'Suites', current: true }, { label: 'Dining' }, { label: 'Spa' }, { label: 'Journal' }], end: h(D.Button, { variant: 'primary', size: 'sm' }, 'Reserve') }),
+        h(D.Panel, { title: 'Tonight at Maison Noir', actions: h(D.Badge, { tone: 'accent' }, 'Three suites free') },
+          h('div', { className: 'sc-hero' },
+            h('div', null, h('h3', { className: 'sc-hero__title', style: { fontSize: '50.52px', letterSpacing: 'normal' } }, 'Maison Noir'),
+              h('p', { className: 'sc-hero__lead' }, 'Eleven suites, layered above a quiet garden. Choose by the view, then by the hour.'),
+              h('div', { className: 'cm-row-flex' }, h(D.Button, { variant: 'primary' }, 'Reserve a suite'), h(D.Button, null, 'View the collection'))),
+            h('div', { className: 'sc-depth', 'aria-hidden': true }, h('div', { className: 'sc-depth__pane' }), h('div', { className: 'sc-depth__pane' }), h('div', { className: 'sc-depth__pane' }, 'XI')))),
+        h('div', { className: 'sc-grid3' },
+          h(D.Card, { title: 'Garden suite', body: 'Ground floor, a walled terrace, morning light.', footer: h(React.Fragment, null, h(D.Badge, { tone: 'success' }, 'Available'), h(D.Button, { size: 'sm', variant: 'ghost' }, 'Details')) }),
+          h(D.Card, { title: 'Tower suite', body: 'Floor twelve, west light, a reading room.', footer: h(React.Fragment, null, h(D.Badge, { tone: 'warning' }, 'One night left'), h(D.Button, { size: 'sm', variant: 'ghost' }, 'Details')) }),
+          h(D.Card, { title: 'Penthouse', body: 'The whole top floor, a cellar, a butler on call.', footer: h(React.Fragment, null, h(D.Badge, { tone: 'danger' }, 'Booked'), h(D.Button, { size: 'sm', variant: 'ghost' }, 'Waitlist')) })),
+        h('div', { className: 'sc-grid2' },
+          h(D.Panel, { title: 'New reservation' },
+            h('form', { className: 'sc-form', onSubmit: function (e) { e.preventDefault(); booked[1](true); } },
+              h(D.TextInput, { label: 'Guest name', placeholder: 'As on the passport', required: true }),
+              h(D.Select, { label: 'Suite', options: ['Garden suite', 'Tower suite'] }),
+              h(D.TextInput, { label: 'Arrival', type: 'date' }),
+              h(D.TextInput, { label: 'Nights', type: 'number', min: 1, defaultValue: 2 }),
+              h('div', { className: 'sc-form__full' }, h(D.Textarea, { label: 'Requests', rows: 2, placeholder: 'Anything we should prepare' })),
+              h('div', { className: 'sc-form__full cm-row-flex' }, h(D.Checkbox, { label: 'Champagne on arrival' }), h(D.Switch, { label: 'Turndown service', defaultChecked: true })),
+              h('div', { className: 'sc-form__full cm-row-flex' }, h(D.Button, { variant: 'primary', type: 'submit' }, 'Hold the suite'), h(D.Button, { variant: 'ghost', type: 'reset' }, 'Clear')))),
+          h('div', { className: 'sc-stack' },
+            booked[0] && h(D.Toast, { tone: 'success', title: 'Suite held until noon', onClose: function () { booked[1](false); } }, 'We sent the guest a confirmation.'),
+            h(D.Table, { caption: 'Arrivals this week', selectable: true, selectedIndex: 0, columns: [{ key: 'g', label: 'Guest' }, { key: 's', label: 'Suite' }, { key: 'st', label: 'State', render: function (r) { return h(D.Badge, { tone: r.t }, r.st); } }, { key: 'n', label: 'Nights', numeric: true }],
+              rows: [{ g: 'Eleanor Vance', s: 'Tower', st: 'Confirmed', t: 'success', n: 2 }, { g: 'Julian Ash', s: 'Garden', st: 'Confirmed', t: 'success', n: 3 }, { g: 'Theo Grant', s: 'Tower', st: 'Deposit due', t: 'warning', n: 4 }, { g: 'Sol Reyes', s: 'Library', st: 'Cancelled', t: 'danger', n: 0 }] })))));
+  }
+  function App() {
+    return h(React.Fragment, null,
+      h('main', { className: 'sc-wrap' },
+        h('header', null, h('p', { className: 'sc-kicker' }, 'Design system, 6 of 16'), h('h1', { className: 'sc-hero__title' }, 'Dark Luxury'),
+          h('p', { className: 'sc-hero__lead' }, 'Depth: layers receding into black, trimmed in gold.')),
+        h(Screen), h(Components), h(Tokens)),
+      h(D.Prism));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

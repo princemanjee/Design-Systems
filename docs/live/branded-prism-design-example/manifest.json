@@ -1,0 +1,290 @@
+{
+  "manifestVersion": 3,
+  "name": "Prism Design",
+  "namespace": "Prism",
+  "files": [
+    "assets/Icons/README.md",
+    "assets/Logos/README.md",
+    "components/BrandMark/README.md",
+    "components/BrandName/README.md",
+    "components/CaseStudy/README.md",
+    "components/CaseStudyCard/README.md",
+    "components/Container/README.md",
+    "components/FactsPanel/README.md",
+    "components/Footer/README.md",
+    "components/GlassButton/README.md",
+    "components/GlassField/README.md",
+    "components/GlassInput/README.md",
+    "components/GlassPanel/README.md",
+    "components/GlassSelect/README.md",
+    "components/GlassTextarea/README.md",
+    "components/Grid/README.md",
+    "components/Hero/README.md",
+    "components/MobileNav/README.md",
+    "components/Nav/README.md",
+    "components/PageHeader/README.md",
+    "components/PrismPanel/README.md",
+    "components/Stack/README.md",
+    "components/TechTag/README.md",
+    "components/TokenUsage/README.md",
+    "components/bundle.css",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "BrandMark",
+      "group": "Brand",
+      "summary": "The secondary brand identity: a polished glass orb holding an embossed rounded chevron."
+    },
+    {
+      "name": "BrandName",
+      "group": "Brand",
+      "summary": "The wordmark: \"P."
+    },
+    {
+      "name": "CaseStudy",
+      "group": "Display",
+      "summary": "The full case-study layout: an XL GlassPanel with a header (title, availability, tagline), a rail (tech stack, downloads, CTA) and a body of sections."
+    },
+    {
+      "name": "CaseStudyCard",
+      "group": "Display",
+      "summary": "The overview card for one case study: title, availability badge, tagline, brief description, up to six tech tags, and a \"Read case study\" link row."
+    },
+    {
+      "name": "Container",
+      "group": "Layout",
+      "summary": "A centered max-width wrapper."
+    },
+    {
+      "name": "FactsPanel",
+      "group": "Surfaces",
+      "summary": "A stat and metric callout: a GlassPanel (md, unpadded) holding a definition list of label and value rows."
+    },
+    {
+      "name": "Footer",
+      "group": "Brand",
+      "summary": "The site footer: brand block (orb, xs wordmark, location, tagline), Connect and Contact link columns, and a meta row."
+    },
+    {
+      "name": "GlassButton",
+      "group": "Actions",
+      "summary": "The site's only button: skeuomorphic glass that lifts on hover and depresses on press, with a gloss overlay."
+    },
+    {
+      "name": "GlassField",
+      "group": "Forms",
+      "summary": "The form field wrapper: label, required marker, the control slot, and a helper or error line."
+    },
+    {
+      "name": "GlassInput",
+      "group": "Forms",
+      "summary": "A single-line text input on the frosted glass surface (matte, no blur, in neomorphic)."
+    },
+    {
+      "name": "GlassPanel",
+      "group": "Surfaces",
+      "summary": "The universal surface: thick frosted glass with bevel highlights, inset shadows, a drop shadow and a royal atmospheric glow."
+    },
+    {
+      "name": "GlassSelect",
+      "group": "Forms",
+      "summary": "A native restyled as a glass control with its own caret glyph."
+    },
+    {
+      "name": "GlassTextarea",
+      "group": "Forms",
+      "summary": "A multi-line text field on the glass surface."
+    },
+    {
+      "name": "Grid",
+      "group": "Layout",
+      "summary": "A CSS grid with fixed columns or auto-fit cells and a token gap."
+    },
+    {
+      "name": "Hero",
+      "group": "Brand",
+      "summary": "The landing hero: an XL unpadded GlassPanel with the orb and wordmark lockup, tagline, description, two CTAs and external profile links."
+    },
+    {
+      "name": "MobileNav",
+      "group": "Navigation",
+      "summary": "The mobile navigation: a floating glass disc at bottom-right that opens a full-screen dim with a glass panel growing out of the disc."
+    },
+    {
+      "name": "Nav",
+      "group": "Navigation",
+      "summary": "The desktop navigation: a centered, sticky glass pill bar with Home, About, Work (dropdown of case studies), CV, Contact and Styleguide (dropdown)."
+    },
+    {
+      "name": "PageHeader",
+      "group": "Brand",
+      "summary": "The top-of-page lockup: a hero-size BrandMark beside the wordmark (linking home), a page title and a meta line."
+    },
+    {
+      "name": "PrismPanel",
+      "group": "Navigation",
+      "summary": "The floating palette and theme controller (bottom-left): mode (Light, Dark, Hybrid, System, Neo), mixing model, base hue slider, AA or AAA contrast, mono swatc…"
+    },
+    {
+      "name": "Stack",
+      "group": "Layout",
+      "summary": "A flex layout with a token-driven gap."
+    },
+    {
+      "name": "TechTag",
+      "group": "Display",
+      "summary": "The universal display chip: a non-interactive pill for skills, tech stack, tags and matched-skill markers."
+    },
+    {
+      "name": "TokenUsage",
+      "summary": "A styleguide helper: a collapsible \"Used in N places\" list of every CSS reference to one token, read from src/data/tokenUsage.json (built by npm run scan:token…"
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "favicon.svg",
+        "social-card.png",
+        "apple-touch-icon.png",
+        "android-chrome-192.png",
+        "android-chrome-512.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/favicon.svg",
+          "id": "599c45ee74dc9c4a500328dbb57dd877"
+        },
+        {
+          "path": "assets/Logos/social-card.png",
+          "id": "ff5c501831636dd028af3cd5842d0071"
+        },
+        {
+          "path": "assets/Logos/apple-touch-icon.png",
+          "id": "63128f199b3588a76d1be88aeea8403c"
+        },
+        {
+          "path": "assets/Logos/android-chrome-192.png",
+          "id": "498840f956025cbe4ed9b869d57f6596"
+        },
+        {
+          "path": "assets/Logos/android-chrome-512.png",
+          "id": "b82ed367dd40cdb1620407d97209f416"
+        }
+      ]
+    },
+    {
+      "name": "Icons",
+      "tile": "s",
+      "order": [
+        "chevron-mark.svg",
+        "caret-down.svg",
+        "arrow-right.svg",
+        "arrow-right-small.svg",
+        "prism.svg",
+        "close.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Icons/chevron-mark.svg",
+          "id": "1990b2c581db3149ffe402353d45d6f4"
+        },
+        {
+          "path": "assets/Icons/caret-down.svg",
+          "id": "3510599ce6371d50dc22008869eeca1c"
+        },
+        {
+          "path": "assets/Icons/arrow-right.svg",
+          "id": "4581d321e7d57058abfc11ee49b48ab0"
+        },
+        {
+          "path": "assets/Icons/arrow-right-small.svg",
+          "id": "c0a6879506a881775fd3d947e7cd86df"
+        },
+        {
+          "path": "assets/Icons/prism.svg",
+          "id": "76b421bb13fdefb613d2e57d5a057942"
+        },
+        {
+          "path": "assets/Icons/close.svg",
+          "id": "14b690a237c2cade356cd6ddf4f5b548"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Icons/arrow-right-small.svg": {
+        "store": "blob",
+        "id": "c0a6879506a881775fd3d947e7cd86df",
+        "bytes": 210,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/arrow-right.svg": {
+        "store": "blob",
+        "id": "4581d321e7d57058abfc11ee49b48ab0",
+        "bytes": 211,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/caret-down.svg": {
+        "store": "blob",
+        "id": "3510599ce6371d50dc22008869eeca1c",
+        "bytes": 198,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/chevron-mark.svg": {
+        "store": "blob",
+        "id": "1990b2c581db3149ffe402353d45d6f4",
+        "bytes": 208,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/close.svg": {
+        "store": "blob",
+        "id": "14b690a237c2cade356cd6ddf4f5b548",
+        "bytes": 183,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/prism.svg": {
+        "store": "blob",
+        "id": "76b421bb13fdefb613d2e57d5a057942",
+        "bytes": 399,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/android-chrome-192.png": {
+        "store": "blob",
+        "id": "498840f956025cbe4ed9b869d57f6596",
+        "bytes": 46673,
+        "type": "image/png"
+      },
+      "assets/Logos/android-chrome-512.png": {
+        "store": "blob",
+        "id": "b82ed367dd40cdb1620407d97209f416",
+        "bytes": 204482,
+        "type": "image/png"
+      },
+      "assets/Logos/apple-touch-icon.png": {
+        "store": "blob",
+        "id": "63128f199b3588a76d1be88aeea8403c",
+        "bytes": 42530,
+        "type": "image/png"
+      },
+      "assets/Logos/favicon.svg": {
+        "store": "blob",
+        "id": "599c45ee74dc9c4a500328dbb57dd877",
+        "bytes": 2299,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/social-card.png": {
+        "store": "blob",
+        "id": "ff5c501831636dd028af3cd5842d0071",
+        "bytes": 570137,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 867530
+  }
+}

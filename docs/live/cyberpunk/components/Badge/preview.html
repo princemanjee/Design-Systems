@@ -1,0 +1,12 @@
+<!-- @dsCard group="Feedback" height=150 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Badge preview</title></head>
+<body>
+<div id="root" class="cm-demo"></div>
+<script>
+  var D = window.Cyberpunk, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'cm-row-flex' }, h(D.Badge, null, 'Idle'), h(D.Badge, { tone: 'primary' }, 'Live'), h(D.Badge, { tone: 'accent' }, 'Open'), h(D.Badge, { tone: 'success' }, 'Delivered'), h(D.Badge, { tone: 'warning' }, 'Delayed'), h(D.Badge, { tone: 'danger' }, 'Signal lost'), h(D.Badge, { tone: 'primary', solid: true, bead: false }, 'Selected')));
+</script>
+</body>
+</html>

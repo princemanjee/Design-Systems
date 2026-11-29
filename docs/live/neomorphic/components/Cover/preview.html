@@ -1,0 +1,42 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Neomorphic cover</title>
+<style>
+html,body{margin:0;height:100%}
+body{background:var(--bg);overflow:hidden}
+.cv{position:relative;width:960px;height:288px;overflow:hidden;background:var(--bg)}
+.cv svg{position:absolute;inset:0}
+.b-primary{fill:var(--primary)}.b-accent{fill:var(--accent)}.b-text{fill:var(--text)}.b-soft{fill:var(--primary-soft)}.b-s3{fill:var(--surface-3)}
+.b-primary2{fill:var(--primary-strong)}
+.b-cut{fill:var(--bg)}.b-ring{fill:none;stroke:var(--surface-1);stroke-width:1.5}.b-rule{fill:none;stroke:var(--border-strong);stroke-width:1}
+.b-pside-top{fill:var(--primary-hover)}.b-pside-left{fill:var(--primary-strong)}
+.b-aside-top{fill:var(--accent)}.b-aside-left{fill:var(--text-2)}
+.b-tside-top{fill:var(--text-2)}.b-tside-left{fill:var(--text-muted)}
+.b-sside-top{fill:var(--surface-3)}.b-sside-left{fill:var(--border-strong)}
+.b-aside-top{fill:var(--primary-soft)}
+.name{position:absolute;left:40px;bottom:36px;max-width:440px;margin:0}
+.name h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:72px;line-height:0.92;color:var(--text)}
+.name p{margin:14px 0 0;font:400 14px/1.4 var(--font-body);color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="cv">
+<svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+<!-- blocks: primary 176x196 (radius-panel), accent pill 96 tall, text 120x128 (radius-card), primary-soft 176x112, surface-3 slab
+     arrangement: one tall slab bleeding off the top with satellites to its right, a soft base slab bleeding off the bottom
+     pattern: discs pressed out of the primary slab (soft, large radii row: Neomorphic is moulded, its marks are pressed circles)
+     steps: pitch space-7 (48px), disc r = space-2 (8px); radii radius-panel 30, radius-card 22, pill = half the short side -->
+<rect class="b-primary" x="512" y="-24" width="176" height="200" rx="30"/>
+<rect class="b-accent" x="712" y="40" width="280" height="96" rx="48"/>
+<rect class="b-text" x="712" y="160" width="120" height="152" rx="22"/>
+<rect class="b-soft" x="512" y="200" width="176" height="112" rx="30"/>
+<rect class="b-s3" x="856" y="160" width="128" height="152" rx="22"/>
+<g class="b-cut"><circle cx="552" cy="40" r="8"/><circle cx="600" cy="40" r="8"/><circle cx="648" cy="40" r="8"/><circle cx="552" cy="88" r="8"/><circle cx="600" cy="88" r="8"/><circle cx="648" cy="88" r="8"/><circle cx="552" cy="136" r="8"/><circle cx="600" cy="136" r="8"/><circle cx="648" cy="136" r="8"/></g>
+</svg>
+<div class="name"><h1>Neomorphic</h1><p>Soft extrusion. Nothing is drawn; light does all the modelling.</p></div>
+</div>
+</body>
+</html>
