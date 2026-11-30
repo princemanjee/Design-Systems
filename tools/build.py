@@ -37,6 +37,27 @@ REACT = [
     "https://unpkg.com/react@18.3.1/umd/react.production.min.js",
     "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js",
 ]
+# Google Tag Manager tag, put first in the <head> of every published HTML page (docs/index.html carries it by hand).
+GTM_ID = "GTM-PP83SZB6"
+GTM = (
+    f'<script async src="https://www.googletagmanager.com/gtm.js?id={GTM_ID}"></script>\n'
+    "<script>\n"
+    "window.dataLayer = window.dataLayer || [];\n"
+    "function gtag(){dataLayer.push(arguments);}\n"
+    "gtag('js', new Date());\n"
+    "</script>"
+)
+
+
+def add_gtm(html: str) -> str:
+    """Put the GTM tag first in <head>, once; a fragment with no <head> gets it before its content."""
+    if GTM_ID in html:
+        return html
+    m = re.search(r"<head(\s[^>]*)?>", html, re.I)
+    if m:
+        return html[:m.end()] + "\n" + GTM + html[m.end():]
+    lead = re.match(r"\A\s*(<!--\s*@dsCard[^>]*-->\s*)?", html)
+    return html[:lead.end()] + GTM + "\n" + html[lead.end():]
 
 # One line per system, condensed from the opening of each system's own README.
 TAGLINES = {
@@ -201,6 +222,9 @@ def build_live(sys_dir: Path, slug: str, react: bool, has_js: bool) -> list[str]
             )
         (prev.parent / "live.html").write_text(html, encoding="utf-8")
         wrapped.append(prev.parent.name)
+    for page in dest.rglob("*.htm*"):
+        if page.suffix.lower() in (".html", ".htm"):
+            page.write_text(add_gtm(page.read_text(encoding="utf-8")), encoding="utf-8")
     return wrapped
 
 
